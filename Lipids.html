@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lipids</title>
+<style>
+:root{--pri:#5b5bd6;--pri2:#8b5cf6;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;--txt:#1f2340;--mut:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;background:linear-gradient(180deg,#eef2ff 0%,#fdf4ff 60%,#ecfeff 100%);background-attachment:fixed;color:var(--txt);font-size:17px;line-height:1.75;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 22px rgba(80,80,170,.09);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);color:#fff}
+.hero h1{margin:0 0 4px;font-size:24px}.hero p{margin:0;opacity:.95}
+.en{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.ar{direction:rtl;text-align:right}
+.mut{color:var(--mut);font-size:14.5px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 12px rgba(91,91,214,.3);margin:4px;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fff;color:var(--pri);border:2px solid #c7d2fe;box-shadow:none}
+.btn.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn.orange{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.btn.pink{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.st{cursor:pointer;border:2px solid transparent;transition:.2s;position:relative}
+.st:hover{border-color:#c4b5fd;transform:translateY(-2px)}
+.st .num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.st.done .num{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.stars{font-size:20px;letter-spacing:2px}
+.pg{display:inline-block;background:#fef3c7;color:#92400e;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.bar{height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#5b5bd6);border-radius:8px}
+.bar.g>i{background:linear-gradient(90deg,#22c55e,#16a34a)}.bar.r>i{background:linear-gradient(90deg,#f97316,#dc2626)}.bar.y>i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:110px;border:2px solid #ddd6fe;background:#fff;border-radius:14px;padding:10px;font-size:15.5px;font-weight:700;cursor:pointer;color:#5b21b6;font-family:inherit}
+.tabs button.on{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+.idea{border-right:5px solid #a78bfa;background:#faf5ff;border-radius:12px;padding:10px 14px;margin:8px 0}
+.idea .e{direction:ltr;text-align:left;font-weight:600}
+.idea .a{color:#6d28d9;font-size:14.5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:ltr;margin:10px 0}
+.flow .b{background:#eef2ff;border:2px solid #c7d2fe;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}
+.flow .b small{display:block;font-weight:400;color:#6d28d9;font-size:12.5px}
+.flow .x{color:var(--pri2);font-weight:900;font-size:20px}
+.tblw{overflow-x:auto;margin:10px 0}
+table.t{width:100%;border-collapse:collapse;direction:ltr;font-size:14.5px;min-width:420px}
+table.t th{background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:#3730a3}
+table.t td,table.t th{border:1px solid #ddd6fe;padding:7px 9px;text-align:left;vertical-align:top}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;direction:ltr;margin:10px 0}
+.boxes div{background:#fff7ed;border:2px solid #fed7aa;border-radius:12px;padding:10px;text-align:center;font-weight:700}
+.boxes div small{display:block;font-weight:400;color:#9a3412}
+h3.dg{margin:16px 0 4px;color:#5b21b6;font-size:17px}
+.qhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{background:#ede9fe;color:#5b21b6;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.qtext{direction:ltr;text-align:left;font-size:18px;font-weight:600;margin:6px 0 10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;padding:12px 14px;margin:8px 0;border:2px solid #e5e7eb;border-radius:14px;background:#fff;font-size:16.5px;cursor:pointer;font-family:inherit;color:var(--txt)}
+.opt:hover{border-color:#c4b5fd}
+.opt.sel{border-color:var(--pri);background:#eef2ff}
+.opt.ok{border-color:var(--ok);background:#ecfdf5}
+.opt.bad{border-color:var(--bad);background:#fef2f2}
+.opt b{color:var(--pri);margin-right:6px}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;direction:rtl}
+.fb.ok{background:#ecfdf5;border:2px solid #86efac}
+.fb.bad{background:#fff7ed;border:2px solid #fdba74}
+.fb.show{background:#fef2f2;border:2px solid #fca5a5}
+.fb .big{font-size:18px;font-weight:800}
+input.tx,textarea.tx{width:100%;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #c7d2fe;direction:ltr;text-align:left;font-family:inherit}
+input.name{direction:rtl;text-align:right}
+textarea.tx{min-height:120px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:8px 0;padding:8px;border-radius:12px;background:#f8fafc}
+.mrow .l{flex:1;min-width:150px;font-weight:700}
+select{font-size:15.5px;padding:8px;border-radius:10px;border:2px solid #c7d2fe;max-width:100%;background:#fff;font-family:inherit;direction:ltr}
+select.ok{border-color:var(--ok);background:#ecfdf5}select.bad{border-color:var(--bad);background:#fef2f2}
+.chk{display:flex;gap:10px;align-items:flex-start;direction:ltr;text-align:left;padding:8px;border-radius:10px;background:#f8fafc;margin:6px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:4px;flex:none}
+.fc{perspective:1200px;height:240px;margin:10px 0;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;direction:ltr;font-size:19px;font-weight:600;overflow:auto}
+.fc .front{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff}
+.fc .back{background:#fff;border:3px solid #c4b5fd;transform:rotateY(180deg);color:#3b0764}
+.timer{position:sticky;top:6px;z-index:5;background:#111827;color:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;text-align:center;margin-bottom:10px}
+.timer.low{background:#dc2626}
+.cert{border:6px double #a855f7;background:linear-gradient(135deg,#fffbeb,#fdf4ff);text-align:center;padding:30px 18px}
+.cert h2{font-size:28px;margin:6px 0;color:#7c3aed}
+.cert .nm{font-size:30px;font-weight:900;color:#be185d;margin:10px 0}
+.medal{font-size:64px}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+.center{text-align:center}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:14px;margin:3px}
+.pill.g{background:#dcfce7;color:#166534}.pill.r{background:#fee2e2;color:#991b1b}.pill.y{background:#fef3c7;color:#92400e}
+.navq{display:flex;justify-content:space-between;gap:6px;margin-top:12px;flex-wrap:wrap}
+@media print{.noprint{display:none!important}body{background:#fff}}
+.sheet{background:#fff}
+.sheet-st{border-top:3px solid #a78bfa;padding-top:10px;margin-top:18px}
+.sheet h2{color:#5b21b6;margin:4px 0}
+.sheet table.t{min-width:0;font-size:13.5px}
+.lm-st{border-right:5px solid #a78bfa;background:#faf5ff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.lm-st ul{margin:6px 0 0;padding-left:20px;direction:ltr;text-align:left}
+.lm-st li{margin:3px 0}
+@media print{.sheet-st{page-break-before:always}.sheet-st:first-of-type{page-break-before:auto}.card{box-shadow:none}.wrap{max-width:none;padding:0}}
+
+@media (max-width:520px){body{font-size:16px}.qtext{font-size:17px}.hero h1{font-size:21px}.btn{padding:11px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===================== DATA ===================== */
+function M(p,q,o,a,h,w){return{t:"mcq",p,q,o,a,h,w}}
+function C(p,q,ans,h,w){return{t:"complete",p,q,ans,h,w}}
+function X(p,q,items,h,w){return{t:"match",p,q,items,h,w}}
+function D(p,q,steps,blanks,h,w){return{t:"diagram",p,q,steps,blanks,h,w}}
+function E(p,q,points){return{t:"essay",p,q,points}}
+function P(y,p,q,o,a,h,w){return{t:"mcq",y,p,q,o,a,h,w}}
+
+const DATA={
+id:"bio05_lipids_v1",
+title:"Lipids",
+sub:"بايوكيمستري — المحاضرة 5 (د. هشام عصمت — Zatoona)",
+stations:[
+{ id:"s1", title:"Definition, Importance & Classification", ar:"التعريف والأهمية والتصنيف", pages:"4, 2",
+ideas:[
+["Lipids: organic compounds insoluble in water (hydrophobic) but soluble in fat (non-polar) solvents: benzene, alcohol, chloroform, acetone & ether.","مش بيدوبوا في المية."],
+["Importance: energy source (9.3 kcal/g); source of essential fatty acids & fat-soluble vitamins (K, E, D, A); found in plasma, tissues & membranes.","مصدر طاقة وفيتامينات."],
+["Simple lipids = fatty acid + alcohol by ester bond.","بسيطة: حمض دهني + كحول."],
+["Compound (conjugated) lipids = FA + alcohol + other group: phosphate (phospholipid) or carbohydrate (glycolipid).","مركبة: + مجموعة تانية."],
+["Derived lipids: soluble products of hydrolysis of the first 2 groups (FA, alcohol) or present in association with them (steroids, fat-soluble vitamins KEDA, carotenoids).","مشتقة."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Simple</th><th>Compound (conjugated)</th><th>Derived</th></tr>
+<tr><td>FA + alcohol (ester bond)<br>Neutral fats (TAG), waxes</td><td>FA + alcohol + other group<br>PO₄ → phospholipid<br>CHO → glycolipid</td><td>Hydrolysis products (FA, alcohol)<br>Associated: steroids, vit K E D A, carotenoids</td></tr></table></div>
+<div class="boxes"><div>9.3 kcal/g<small>energy</small></div><div>EFA</div><div>Vitamins K E D A</div></div>`,
+cards:[
+["Define lipids","Organic compounds insoluble in water but soluble in fat (non-polar) solvents"],
+["Examples of fat solvents","Benzene, alcohol, chloroform, acetone, ether"],
+["Energy produced by lipids","9.3 kcal/g"],
+["Fat-soluble vitamins","K, E, D, A"],
+["Classes of lipids","Simple, compound (conjugated), derived"],
+["Why are lipids important dietary constituents?","Energy, found in membranes, formation of fat-soluble vitamins & EFA"]
+],
+qs:[
+M(4,"Lipids are characterized by being:",["Soluble in water","Insoluble in water but soluble in fat solvents","Insoluble in all solvents","Proteins in nature"],1,"Definition.","Hydrophobic وبيدوب في non-polar solvents."),
+M(4,"All of the following are fat solvents EXCEPT:",["Benzene","Chloroform","Ether","Water"],3,"e.g. في Definition.","المية لأ."),
+M(4,"Lipids provide energy of about:",["4 kcal/g","9.3 kcal/g","2 kcal/g","15 kcal/g"],1,"Importance.","9.3 kcal/g."),
+M(4,"Lipids formed of fatty acid + alcohol + phosphate are:",["Simple lipids","Phospholipids (compound)","Derived lipids","Glycolipids"],1,"Compound lipids.","PO₄ → phospholipid."),
+M(4,"Steroids are classified as:",["Simple lipids","Compound lipids","Derived lipids","Glycolipids"],2,"Derived lipids.","Derived (present in association)."),
+M(4,"Simple lipids are formed of fatty acid and alcohol joined by:",["Peptide bond","Ester bond","Glycosidic bond","Amide bond"],1,"Simple lipids.","Ester bond."),
+M(4,"Lipids containing carbohydrate (CHO) as the other group are:",["Phospholipids","Glycolipids","Waxes","Steroids"],1,"المرة دي الوصف جالك وإنت تقول الاسم.","Glycolipids."),
+X(4,"Match each lipid class with its composition:",[["Simple lipids","FA + alcohol"],["Phospholipids","FA + alcohol + PO₄"],["Glycolipids","FA + alcohol + CHO"],["Derived lipids","Hydrolysis products or associated (steroids)"]],"Classification.","تمام."),
+C(4,"Fat-soluble vitamins are vitamins K, E, D and ____.",["a"],"Importance.","A (KEDA)."),
+E(2,"Explain why lipids are important dietary constituents.",["Source of high energy (9.3 kcal/g)","Found in plasma, tissues & biological membranes","Source for fat-soluble vitamins (K, E, D, A) & essential fatty acids"])
+]},
+
+{ id:"s2", title:"Fatty Acids", ar:"الأحماض الدهنية", pages:"4 – 5, 1 – 3",
+ideas:[
+["Fatty acids: monocarboxylic acids with hydrocarbon chains. Numbering: Δ from COOH end, ω from CH₃ end.","تعريف الأحماض الدهنية."],
+["By chain length: short (C2–C6), medium (C8–C10), long (C12–C22), very long (≥ 24). By carbon number: even chain (> 95% of natural FA) or odd.","حسب الطول وعدد الكربون."],
+["Saturated (no double bonds, solid): acetic C2, butyric C4, palmitic C16 (commonest in body), stearic C18. ↑ SFA → ↑ plasma cholesterol → atherosclerosis & CHD.","المشبعة."],
+["Unsaturated: monoenoic (1 =): palmitoleic 16:1 (ω7), oleic 18:1 (ω9); polyenoic (PUFA): linolenic 18:3 (ω3), linoleic 18:2 (ω6), arachidonic 20:4 (ω6, Δ5,8,11,14).","غير المشبعة."],
+["Cis (2 H same side): natural, liquid; trans (opposite sides): from hydrogenation of oils (margarine), solid, compete with EFA → hypercholesterolemia & atherosclerosis.","Cis وTrans."],
+["Essential FA: linoleic (ω6) & α-linolenic (ω3) — not formed → must be in diet. Functions: cell membranes, arachidonic acid → eicosanoids, lipotropic factors. Deficiency: dermatitis, fatty liver, growth retardation. Arachidonic is semi-essential (essential if linoleic is absent).","الأساسية."],
+["Cis UFA & ω3 PUFA: ↓ cholesterol, ↓ TAG, ↓ blood pressure, ↓ thrombosis → ↓ atherosclerosis & CVD.","فوايد غير المشبعة."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Fatty acid</th><th>Carbons : double bonds</th><th>Type</th></tr>
+<tr><td>Acetic / Butyric</td><td>C2 / C4</td><td>Short chain saturated</td></tr>
+<tr><td>Palmitic</td><td>16:0</td><td>Saturated (commonest in body)</td></tr>
+<tr><td>Stearic</td><td>18:0</td><td>Saturated</td></tr>
+<tr><td>Palmitoleic</td><td>16:1 (ω7)</td><td>Monoenoic</td></tr>
+<tr><td>Oleic</td><td>18:1 (ω9)</td><td>Monoenoic</td></tr>
+<tr><td>Linoleic</td><td>18:2 (ω6)</td><td>PUFA — essential</td></tr>
+<tr><td>α-Linolenic</td><td>18:3 (ω3)</td><td>PUFA — essential</td></tr>
+<tr><td>Arachidonic</td><td>20:4 (ω6)</td><td>PUFA — semi-essential, eicosanoids</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th></th><th>Cis</th><th>Trans</th></tr><tr><td>H atoms</td><td>Same side of double bond</td><td>Opposite sides</td></tr><tr><td>Source</td><td>Natural food</td><td>Hydrogenation of oils (margarine)</td></tr><tr><td>State</td><td>Liquid at room temp</td><td>Solid at room temp</td></tr><tr><td>Hazard</td><td>No</td><td>Compete with EFA → hypercholesterolemia, atherosclerosis</td></tr></table></div>
+<div class="boxes"><div>Dermatitis</div><div>Fatty liver</div><div>Growth retardation<small>EFA deficiency (DFR)</small></div></div>`,
+cards:[
+["Two essential fatty acids","Linoleic (ω6) & α-linolenic (ω3)"],
+["Semi-essential fatty acid","Arachidonic acid (essential if linoleic absent)"],
+["Commonest fatty acid in the human body","Palmitic acid"],
+["Two long chain saturated fatty acids","Palmitic (C16) & stearic (C18)"],
+["Carbons & double bonds of arachidonic acid","20:4 (ω6) — Δ5,8,11,14"],
+["Hazards of trans fatty acids","Compete with EFA → obesity, atherosclerosis, hypertension, coronary heart disease"],
+["Symptoms of EFA deficiency","Dermatitis, fatty liver, growth retardation"]
+],
+qs:[
+P(2021,1,"In humans, a dietary essential fatty acid is:",["Palmitic acid","Stearic acid","Oleic acid","Linoleic acid"],3,"Nutritional classification.","Linoleic."),
+P(2021,1,"According to the chemical and nutritional classifications, palmitic acid is:",["Saturated and non-essential","Monounsaturated and non-essential","Saturated and essential","Polyunsaturated and non-essential"],0,"سؤال بخطوتين.","Saturated (16:0) وnon-essential."),
+P(2022,1,"Essential fatty acids are:",["Linoleic and arachidonic acids","α-linolenic and timnodonic acids","Linoleic and α-linolenic acids","Oleic and linoleic acids"],2,"EFA.","Linoleic وα-linolenic."),
+P(2022,1,"An example of a saturated fatty acid is:",["Palmitic acid","Oleic acid","Linoleic acid","Arachidonic acid"],0,"SFA.","Palmitic."),
+P(2024,1,"Linoleic acid is an example for:",["Omega-3 fatty acid","Omega-6 fatty acid","Monoenoic fatty acid","Saturated fatty acid"],1,"ω PUFA.","ω6 (18:2)."),
+P(2026,1,"From the options, select a saturated fatty acid:",["Oleic acid","Palmitic acid","Linoleic acid","Arachidonic acid"],1,"SFA.","Palmitic."),
+P(2026,1,"Among the choices, an ω6 polyunsaturated fatty acid is:",["Linoleic acid","Oleic acid","Palmitic acid","Stearic acid"],0,"ω6.","Linoleic."),
+M(5,"Oleic acid is:",["Saturated C16","Monoenoic 18:1 (ω9)","PUFA ω3","Essential"],1,"Monoenoic acids.","18:1 ω9."),
+M(4,"Most naturally occurring fatty acids (> 95%) are:",["Odd chain","Even chain","Very long chain","Branched"],1,"Number of carbon.","Even chain."),
+M(5,"Trans fatty acids are formed during:",["Digestion","Hydrogenation of oils (manufacturing of margarine)","Lipolysis","β-oxidation"],1,"Cis vs trans.","Hydrogenation (margarine)."),
+M(2,"Trans fatty acids cause health hazards because they:",["Are liquid","Compete with essential fatty acids","Increase EFA","Lower cholesterol"],1,"Explain رقم 4.","Compete with EFA."),
+M(4,"Arachidonic acid becomes essential in the absence of:",["Oleic acid","Linoleic acid","Palmitic acid","Stearic acid"],1,"N.B. في صفحة 4.","Linoleic (منه بيتعمل الأراكيدونيك)."),
+M(4,"Deficiency of essential fatty acids causes all EXCEPT:",["Dermatitis","Fatty liver","Growth retardation","Hypercalcemia"],3,"Deficiency DFR.","Dermatitis, Fatty liver, Retardation of growth."),
+M(2,"ω-3 PUFA is beneficial to health because it lowers all EXCEPT:",["Plasma cholesterol","Plasma TAG","Blood pressure","HDL synthesis"],3,"Explain رقم 18.","↓ cholesterol, TAG, BP, thrombosis."),
+M(5,"Cis double bond fatty acids are characterized by:",["Solid at room temperature","Natural, liquid at room temperature","Formed in margarine","Hazardous"],1,"Cis column.","Natural, liquid."),
+M(4,"Medium chain fatty acids contain:",["C2–C6","C8–C10","C12–C22","≥ 24 C"],1,"Length of the chain.","C8–C10."),
+X(3,"Match (from Match 1 in the file):",[["Palmitic acid","16 C"],["Oleic acid","18 C"],["Arachidonic acid","20 C"],["α-Linolenic acid","18 C"]],"Match (1).","ممتاز."),
+X(3,"Match (from Match 3 in the file):",[["Palmitic acid","Saturated fatty acid"],["Linoleic acid","W6 fatty acid"],["Arachidonic acid","Used for synthesis of eicosanoids"],["α-Linolenic acid","W3 fatty acid"]],"Match (3).","تمام."),
+C(2,"________ acid is the commonest fatty acid in the human body.",["palmitic"],"Complete the following.","Palmitic."),
+E(3,"Compare cis and trans fatty acids.",["Cis: both H atoms on same side; trans: opposite sides","Cis: natural food; trans: hydrogenation of oil (margarine)","Cis: liquid at room temp; trans: solid","Trans hazards: compete with EFA → EFA deficiency → hypercholesterolemia & atherosclerosis"]),
+E(3,"Compare essential and non-essential fatty acids.",["Essential: not synthesized in body, must be taken in diet — linoleic & α-linolenic","Non-essential: formed in body — the rest (monoenoic, saturated, arachidonic)","Arachidonic acid is synthesized from linoleic; in its absence it is essential"])
+]},
+
+{ id:"s3", title:"Simple Lipids: Neutral Fats & Waxes", ar:"الدهون البسيطة: الدهون المتعادلة والشموع", pages:"5, 1 – 2",
+ideas:[
+["Simple lipids = fatty acid + alcohol.","حمض دهني + كحول."],
+["Neutral fats (triacylglycerol, TAG): glycerol + 3 FAs by ester bonds (condensation, − H₂O); MAG → DAG → TAG; usually different FAs (mixed TAG).","الجلسريدات الثلاثية."],
+["Solid fats: glycerol + 3 SFA (solid at room temp, high SFA). Oils: glycerol + 3 USFA (liquid at room temp, high USFA).","الدهون الصلبة والزيوت."],
+["Waxes: long chain FA + long chain monohydroxy alcohol (higher than glycerol) by ester bond: ceramide (FA + sphingosine, 18C) & cholesteryl esters (FA + cholesterol).","الشموع."]
+],
+diagram:`<div class="flow"><div class="b">Glycerol</div><span class="x">+</span><div class="b">3 Fatty acids</div><span class="x">→</span><div class="b">TAG<small>ester bonds, − H₂O</small></div></div>
+<div class="tblw"><table class="t"><tr><th></th><th>Oils</th><th>Solid fat</th></tr><tr><td>State</td><td>Liquid</td><td>Solid</td></tr><tr><td>Content</td><td>High USFA</td><td>High SFA</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th>Wax</th><th>Composition</th></tr><tr><td>Ceramide</td><td>FA + sphingosine (18C)</td></tr><tr><td>Cholesteryl ester</td><td>FA + cholesterol</td></tr></table></div>`,
+cards:[
+["Composition of TAG","Glycerol + 3 fatty acids by ester bonds"],
+["Oils vs solid fats","Oils: liquid, high USFA — solid fats: solid, high SFA"],
+["Define wax","Long chain FA + long chain monohydroxy alcohol (higher than glycerol)"],
+["Ceramide","FA + sphingosine"],
+["Cholesteryl ester","FA + cholesterol"]
+],
+qs:[
+P(2025,1,"Which of the following is a simple lipid?",["Lecithin","Proteolipids","Triacylglycerol","Cephalin"],2,"Simple lipids.","TAG."),
+P(2025,1,"If the fatty acid is esterified with long chain monohydroxy alcohol higher than glycerol, the resulting compound is:",["Inositol","Phosphatidic acid","Wax","Cephalin"],2,"WAX.","Wax."),
+M(5,"Triacylglycerol is formed of:",["Glycerol + 2 FAs + phosphate","Glycerol + 3 FAs by ester bonds","Sphingosine + FA","Cholesterol + FA"],1,"Neutral fats.","Glycerol + 3 FA."),
+M(5,"Oils are liquid at room temperature because they contain high:",["Saturated fatty acids","Unsaturated fatty acids","Cholesterol","Phosphate"],1,"Oils.","USFA."),
+M(5,"Ceramide is formed of:",["FA + glycerol","FA + sphingosine","FA + cholesterol","FA + inositol"],1,"WAX.","FA + sphingosine."),
+M(5,"Cholesteryl esters are examples of:",["Phospholipids","Waxes","Glycolipids","Neutral fats"],1,"WAX.","Waxes: FA + cholesterol."),
+M(5,"TAG is formed by a ____ reaction:",["Hydrolysis","Condensation (removal of water)","Oxidation","Reduction"],1,"Condensation Rxn.","Condensation."),
+X(5,"Match each simple lipid with its composition:",[["Triacylglycerol","Glycerol + 3 FA"],["Ceramide","Sphingosine + FA"],["Cholesteryl ester","Cholesterol + FA"]],"صفحة 5.","تمام."),
+C(5,"Solid fats contain glycerol + 3 ________ fatty acids.",["saturated","sfa"],"Solid fats.","Saturated (SFA)."),
+E(3,"Compare oils and solid fat.",["Oils: liquid at room temperature, high content of USFA","Solid fat: solid at room temperature, high content of SFA","Both: glycerol + 3 FAs (TAG)"])
+]},
+
+{ id:"s4", title:"Phospholipids & Glycolipids", ar:"الفوسفوليبيدات والجليكوليبيدات", pages:"6, 1 – 3",
+ideas:[
+["Compound lipids = alcohol + FA + other group. Phospholipids = alcohol + FA + PO₄: glycerophospholipids (glycerol) or sphingophospholipids (sphingosine).","الفوسفوليبيدات نوعين."],
+["Phosphatidic acid = DAG-P (glycerol + SFA + USFA + PO₄) = parent glycerophospholipid.","الحمض الفوسفاتيدي."],
+["Lecithin = phosphatidyl choline: source of choline → acetylcholine. Dipalmitoyl lecithin = lung surfactant (pneumocytes): prevents alveolar collapse → RDS in premature infants; L/S ratio in amniotic fluid (2:1) = fetal lung maturity.","الليسيثين ومادة السيرفاكتانت."],
+["Cephalin = phosphatidyl ethanolamine → ↑ thrombin → blood clotting. Phosphatidyl inositol (lipositol): PIP₂ → 2nd messenger (IP₃ & DAG) for hormones & growth factors.","السيفالين والإينوزيتول."],
+["Plasmalogens: like lecithin or cephalin but with ether bond to fatty alcohol; choline plasmalogen = PAF → ↑ blood clotting; in nervous & CVS; ↓ in Alzheimer's.","البلازمالوجينات."],
+["Sphingomyelin = sphingosine (18C amino alcohol) + FA (amide bond) + PO₄ + choline — in lung & brain (myelin sheath).","السفينجومايلين."],
+["Glycolipids = sphingosine + FA + CHO (ceramide + sugar), e.g. cerebrosides: in brain, myelin sheath & RBC membranes; cell membrane receptors for hormones.","الجليكوليبيدات."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Glycerophospholipid</th><th>Composition</th><th>Importance</th></tr>
+<tr><td>Phosphatidic acid</td><td>Glycerol + SFA + USFA + PO₄</td><td>Parent glycerophospholipid</td></tr>
+<tr><td>Lecithin</td><td>Phosphatidyl choline</td><td>Choline → acetylcholine; dipalmitoyl lecithin = lung surfactant</td></tr>
+<tr><td>Cephalin</td><td>Phosphatidyl ethanolamine</td><td>↑ Thrombin → blood clotting</td></tr>
+<tr><td>Phosphatidyl inositol</td><td>Lipositol</td><td>2nd messenger (IP₃ + DAG)</td></tr>
+<tr><td>Plasmalogens</td><td>Ether bond to fatty alcohol</td><td>PAF (choline plasmalogen) → clotting; ↓ in Alzheimer's</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th>Sphingolipids (sphingosine + FA = ceramide)</th></tr><tr><td>+ PO₄ + choline → Sphingomyelin (lung, brain myelin)</td></tr><tr><td>+ CHO → Glycolipid (cerebroside): myelin, RBC membrane, receptors</td></tr></table></div>`,
+cards:[
+["Main constituent of lung surfactant","Dipalmitoyl lecithin"],
+["Marker of fetal lung maturity","Lecithin/sphingomyelin (L/S) ratio in amniotic fluid (2:1)"],
+["Phospholipid acting as second messenger","Phosphatidyl inositol (→ IP₃ & DAG)"],
+["Platelet activating factor (PAF) is","Choline plasmalogen"],
+["Phospholipid reduced in Alzheimer's disease","Plasmalogens"],
+["Composition of sphingomyelin","Sphingosine + FA + PO₄ + choline"],
+["Importance of glycolipids","Myelin sheath & RBC membranes; cell membrane receptors"]
+],
+qs:[
+P(2020,1,"Which of the following is a phospholipid?",["Lecithin","Cholesterol","Sterol","Steroid"],0,"Phospholipids.","Lecithin."),
+P(2021,1,"Which of the following is NOT a glycerophospholipid?",["Cardiolipin","Sphingomyelin","Lecithin","Plasmalogen"],1,"Glycero vs sphingo.","Sphingomyelin sphingophospholipid."),
+P(2022,1,"Which of the following is a second hormone messenger?",["Phospholipase C","Inositol-trisphosphate (IP3)","Lecithin","Cerebroside"],1,"Phosphatidyl inositol.","IP₃."),
+P(2022,1,"Which of the following is NOT a phospholipid?",["Sphingomyelin","Lecithin","Cephalin","Cerebroside"],3,"Glycolipids.","Cerebroside glycolipid."),
+P(2024,1,"The decrease of which phospholipid is associated with Alzheimer disease?",["Cardiolipins","Lecithin","Plasmalogens","Cephalin"],2,"Plasmalogens.","Plasmalogens."),
+P(2024,1,"Which of the following are second messengers?",["Phosphatidyl choline","Phosphatidyl serine","Inositol-triphosphate and diacylglycerol","Plasmalogens"],2,"PI.","IP₃ وDAG."),
+P(2024,1,"Which of the following is considered a glycolipid?",["Sphingomyelin","Lecithin","Plasmalogens","Cerebrosides"],3,"Glycolipid.","Cerebrosides."),
+P(2025,1,"Phospholipid acting as lung surfactant is:",["Dipalmitoyl cephalin","Dipalmitoyl lecithin","Phosphatidyl inositol","Phosphatidyl serine"],1,"Lung surfactant.","Dipalmitoyl lecithin."),
+P(2026,1,"A lipid classified as a phospholipid is:",["Cholesterol","Sphingomyelin","Triacylglycerol","Stearic acid"],1,"Sphingo P.L.","Sphingomyelin."),
+P(2026,1,"Lung surfactant is formed mainly of:",["Dipalmitoyl-lecithin","Phosphatidylethanolamine","Ceramide","Phosphatidylglycerol"],0,"Lung surfactant.","Dipalmitoyl lecithin."),
+P(2026,1,"A phospholipid that acts as second messenger is:",["Phosphatidylcholine","Phosphatidylserine","Phosphatidylinositol","Phosphatidylglycerol"],2,"PI.","Phosphatidylinositol."),
+M(2,"A premature newborn develops respiratory distress with cyanosis and intercostal retractions. Fetal lung maturity can be assessed by:",["Serum cholesterol","Lecithin/sphingomyelin ratio in amniotic fluid","Blood glucose","Plasma TAG"],1,"Cases (1) — سؤال بخطوتين.","L/S ratio."),
+M(2,"Phospholipids needed for blood coagulation include:",["Lecithin and sphingomyelin","PAF and cephalin","Cerebroside and ceramide","Inositol and lecithin"],1,"Enumerate.","PAF وcephalin."),
+M(6,"Cephalin is:",["Phosphatidyl choline","Phosphatidyl ethanolamine","Phosphatidyl inositol","Sphingomyelin"],1,"Cephalins.","Phosphatidyl ethanolamine."),
+M(6,"Plasmalogens differ from lecithin and cephalin by having:",["Amide bond","Ether bond to fatty alcohol","No phosphate","Sphingosine"],1,"Plasmalogens.","Ether bond."),
+M(6,"Sphingosine is a(n):",["Glycerol derivative","18 C amino alcohol","Fatty acid","Sugar"],1,"Sphingomyelin.","18C amino alcohol."),
+M(2,"Lecithin is an important phospholipid because it:",["Is a second messenger","Provides choline for acetylcholine and forms lung surfactant","Increases thrombin","Is a glycolipid"],1,"Explain رقم 11.","Choline + lung surfactant."),
+M(2,"Choline-containing compounds include all EXCEPT:",["Sphingomyelin","Lecithin","Plasmalogen","Cephalin"],3,"Enumerate: choline containing.","Cephalin فيه ethanolamine."),
+X(3,"Match (from Match 6 in the file):",[["Lung surfactant","Dipalmitoyl lecithin"],["Platelet activating factor","Choline plasmalogen"],["Phosphatidyl inositol bisphosphate","Hormone 2nd messenger"]],"Match (6).","ممتاز."),
+X(6,"Match each phospholipid with its alcohol/group:",[["Lecithin","Choline"],["Cephalin","Ethanolamine"],["Lipositol","Inositol"],["Sphingomyelin","Sphingosine + choline"]],"صفحة 6.","تمام."),
+C(2,"Plasmalogens are reduced in the brain tissue in ________ disease.",["alzheimer","alzheimer's","alzheimers"],"Cases (3).","Alzheimer's."),
+E(2,"Enumerate four glycerol-containing phospholipids and four functions of phospholipids.",["Lecithin, cephalin, plasmalogens, phosphatidyl inositol","Emulsifying factors of fat","Hydrotropic action → prevent cholesterol precipitation in bile","Lung surfactant (dipalmitoyl lecithin)","Structural component of cell membranes & plasma lipoproteins"])
+]},
+
+{ id:"s5", title:"Hydrolysis & Functions of Phospholipids", ar:"تحلل الفوسفوليبيدات ووظائفها", pages:"7, 2",
+ideas:[
+["Phospholipases: PLA1 (removes SFA from C1), PLA2 (removes USFA from C2), PLC (removes phospho-alcohol), PLD (removes alcohol — only in plants, not humans).","إنزيمات تكسير الفوسفوليبيدات."],
+["Snake venom contains lecithinase with PLA2 activity → converts membrane phospholipids of RBCs into lysophospholipids → membrane rupture (hemolysis) → death if no antitoxin.","سم الثعبان."],
+["Phospholipids are amphipathic: non-polar FA tails + polar heads (glycerol, phosphate, serine, ethanolamine, choline, inositol).","برمائية: ذيل كاره للماء ورأس محب."],
+["Functions (CAPEEH): emulsifying factors (break fat globules → ↑ digestion & absorption), hydrotropic (keep cholesterol soluble → prevent gall stones), plasma lipoproteins, provide arachidonic acid → eicosanoids, lipid bilayer of cell membranes.","وظائف الفوسفوليبيدات."],
+["Membrane fluidity: USFA → kinks → ↑ fluidity; SFA → no kinks → ↓ fluidity; cholesterol moderates fluidity.","سيولة الغشاء."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Enzyme</th><th>Removes</th></tr><tr><td>PLA1</td><td>FA at C1 (SFA)</td></tr><tr><td>PLA2</td><td>FA at C2 (USFA) → arachidonic acid</td></tr><tr><td>PLC</td><td>Phosphate + alcohol</td></tr><tr><td>PLD</td><td>Alcohol (plants only)</td></tr></table></div>
+<div class="flow"><div class="b">Snake venom lecithinase<small>PLA2</small></div><span class="x">→</span><div class="b">Lysophospholipids</div><span class="x">→</span><div class="b">RBC membrane rupture<small>hemolysis</small></div></div>
+<div class="boxes"><div>Emulsifying</div><div>Hydrotropic<small>no gall stones</small></div><div>Lipoproteins</div><div>Arachidonic → eicosanoids</div><div>Lipid bilayer</div></div>`,
+cards:[
+["Why does snake bite cause hemolysis?","Lecithinase (PLA2) converts RBC membrane phospholipids into lysophospholipids → rupture"],
+["Why are phospholipids amphipathic?","Non-polar FA tails + polar heads (phosphate, choline…)"],
+["Hydrotropic action of phospholipids","Keep cholesterol soluble in bile → prevent gall stones"],
+["Effect of USFA on membrane fluidity","Kinks → ↑ fluidity (SFA ↓ fluidity)"],
+["Phospholipase present only in plants","Phospholipase D"],
+["Phospholipase that releases arachidonic acid","Phospholipase A2"]
+],
+qs:[
+P(2024,1,"Snake venom causes hemolysis of RBCs due to activation of ____ enzyme:",["Cholesteryl ester esterase","Hormone sensitive lipase","Lecithinase","Phosphatase"],2,"Snake venom toxins.","Lecithinase (PLA2)."),
+P(2024,1,"The importance of phospholipids as constituents of cell membranes is because they possess:",["Hydrophobic heads and tails","Hydrophobic tails and hydrophilic heads","Large cyclic structure","Hydrophobic heads and hydrophilic tails"],1,"Amphipathic.","ذيول كارهة للماء ورؤوس محبة."),
+P(2025,1,"One of the following is a hydrolytic product of sphingomyelin:",["Sphingosine","Ethanolamine","Serine","Glycerol"],0,"Sphingomyelin composition.","Sphingosine."),
+M(2,"A farmer bitten by a snake shows dizziness, pallor and signs of hemolysis. The cause is:",["Snake venom PLA2 converts RBC membrane phospholipids into lysophospholipids","Iron deficiency","Vitamin B12 deficiency","Blood loss"],0,"Cases (2) — سؤال بخطوتين.","Lecithinase PLA2 → lysophospholipids → hemolysis."),
+M(7,"Phospholipase D is found:",["In humans only","Only in plants","In snake venom","In RBCs"],1,"Hydrolysis diagram.","Plants only."),
+M(7,"Phospholipids act as hydrotropic substances by:",["Breaking fat globules","Keeping cholesterol water soluble → preventing biliary stones","Forming eicosanoids","Increasing membrane fluidity"],1,"B- Hydrotropic.","بيمنعوا ترسيب الكوليسترول."),
+M(2,"Phospholipids help emulsification of fat because they are:",["Saturated","Amphipathic","Cyclic","Proteins"],1,"Explain رقم 2.","Amphipathic."),
+M(7,"Unsaturated fatty acids in membrane phospholipids:",["Decrease fluidity","Produce kinks → increase fluidity","Have no effect","Form cholesterol"],1,"Lipid bilayer.","Kinks → ↑ fluidity."),
+M(2,"Cholesterol in cell membranes:",["Increases fluidity markedly","Moderates fluidity","Is absent","Forms kinks"],1,"Enumerate: factors affecting membrane fluidity.","Moderates fluidity."),
+M(7,"The phospholipase that removes the unsaturated fatty acid at carbon 2 is:",["PLA1","PLA2","PLC","PLD"],1,"Hydrolysis diagram.","PLA2."),
+X(7,"Match each phospholipase with what it removes:",[["PLA1","FA at C1"],["PLA2","FA at C2"],["PLC","Phosphate-alcohol group"],["PLD","Alcohol (plants only)"]],"صفحة 7.","ممتاز."),
+C(7,"Snake venom converts membrane phospholipids into ________.",["lysophospholipids","lysophospholipid"],"Snake venom.","Lysophospholipids."),
+E(2,"Mention the functions of phospholipids.",["Amphipathic → good emulsifying factors (↑ digestion & absorption of fats)","Hydrotropic: prevent deposition of cholesterol as gall stones","Constituents of plasma lipoproteins","Provide arachidonic acid & PUFA for eicosanoids","Constituents of lipid bilayer of cell membranes"])
+]},
+
+{ id:"s6", title:"Derived Lipids: Steroids & Cholesterol", ar:"الدهون المشتقة: الستيرويدات والكوليسترول", pages:"8, 1 – 3",
+ideas:[
+["Steroids: compounds containing steroid ring (cyclopentano-perhydrophenanthrene) = 4 rings with 17 carbons.","حلقة الستيرويد: 4 حلقات و17 كربون."],
+["Classification: sterols (solid alcohols), bile acids, steroid hormones.","التصنيف."],
+["Cholesterol (27C) = most important animal sterol (zoosterol). Sources: dietary (egg yolk, meat, liver, kidney, butter, brain) & endogenous (every cell except RBCs from acetyl CoA; plasma cholesterol from liver & intestine).","مصادر الكوليسترول."],
+["Forms: free 30%, esterified 70%. Plasma level 120–200 mg/dl. Excreted in bile as bile salts.","أشكاله ومستواه."],
+["Importance: bile acids & salts (liver); precursor of all steroid hormones; 7-dehydrocholesterol → vitamin D₃ in skin by UV; membrane structure controlling fluidity.","وظائف الكوليسترول."],
+["Steroid hormones: sex hormones — testosterone (C19, male), estrogen (C18) & progesterone (C21) female; corticoids (C21): glucocorticoids (cortisol, most potent) & mineralocorticoids (aldosterone).","الهرمونات الستيرويدية."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Cholesterol</th><th></th></tr><tr><td>Carbons</td><td>27</td></tr><tr><td>Forms</td><td>Free 30%, esterified 70%</td></tr><tr><td>Plasma level</td><td>120–200 mg/dl</td></tr><tr><td>Excretion</td><td>Bile (bile salts)</td></tr><tr><td>Importance</td><td>Bile acids/salts, steroid hormones, vitamin D₃, membrane fluidity</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th>Hormone</th><th>Carbons</th><th>Class</th></tr><tr><td>Testosterone</td><td>C19</td><td>Male sex hormone</td></tr><tr><td>Estrogen (estradiol)</td><td>C18</td><td>Female sex hormone</td></tr><tr><td>Progesterone</td><td>C21</td><td>Pregnancy hormone</td></tr><tr><td>Cortisol</td><td>C21</td><td>Glucocorticoid</td></tr><tr><td>Aldosterone</td><td>C21</td><td>Mineralocorticoid</td></tr></table></div>`,
+cards:[
+["Number of carbons in cholesterol","27"],
+["Steroid ring","Cyclopentano-perhydrophenanthrene: 4 rings, 17 carbons"],
+["Plasma cholesterol level","120 – 200 mg/dl"],
+["3 useful products of cholesterol","Bile salts, vitamin D₃, steroid hormones"],
+["Cells that cannot synthesize cholesterol","RBCs"],
+["Most potent glucocorticoid & mineralocorticoid","Cortisol & aldosterone"]
+],
+qs:[
+P(2021,1,"As regards cholesterol, one of the following is INCORRECT:",["It is the precursor of steroid hormones","It is excreted in the form of bile salts","It is an important constituent of cell membranes","Its plasma level is 200–250 mg/dl"],3,"Plasma level.","المستوى الطبيعي 120–200."),
+P(2022,1,"Which of the following is NOT a derivative of cholesterol?",["Steroid hormones","Bile salts","Prostaglandins","Vitamin D₃"],2,"Importance.","Prostaglandins من الأراكيدونيك."),
+P(2022,1,"Which of the following is a male sex hormone?",["Estrogen","Testosterone","Progesterone","Cortisol"],1,"Sex hormones.","Testosterone."),
+P(2024,1,"Cholesterol is precursor for the following:",["Vitamin E","Vitamin C","Vitamin D","Vitamin B12"],2,"Importance.","Vitamin D."),
+P(2025,1,"One of the following is correct about cholesterol:",["Its increased plasma level is associated with development of atherosclerosis","Is present as esterified cholesterol only","Is the precursor of phospholipids","Is a 29-carbon sterol"],0,"Cholesterol.","↑ مستواه → atherosclerosis."),
+P(2026,1,"A well-known derivative of cholesterol is:",["Vitamin C","Vitamin B","Vitamin E","Vitamin D3"],3,"Importance.","Vitamin D3."),
+M(8,"The steroid ring contains:",["3 rings, 15 carbons","4 rings, 17 carbons","5 rings, 20 carbons","2 rings, 10 carbons"],1,"Compounds containing steroid ring.","4 rings و17 كربون."),
+M(8,"Cholesterol is present in plasma as:",["Free 70%, esterified 30%","Free 30%, esterified 70%","Free only","Esterified only"],1,"Forms.","30% free و70% esterified."),
+M(8,"Every cell can synthesize cholesterol from acetyl CoA EXCEPT:",["Liver cells","Intestinal cells","RBCs","Brain cells"],2,"Endogenous.","RBCs."),
+M(8,"7-dehydrocholesterol is converted under the skin by UV into:",["Vitamin A","Vitamin D₃ (cholecalciferol)","Bile salts","Cortisol"],1,"Importance 3.","Vitamin D₃."),
+M(8,"Aldosterone is a:",["Glucocorticoid","Mineralocorticoid","Male sex hormone","Female sex hormone"],1,"Corticoids.","Mineralocorticoid."),
+M(8,"Estrogen contains ____ carbons:",["C18","C19","C21","C27"],0,"Sex hormones.","C18 (testosterone C19، progesterone C21)."),
+M(2,"Disorders of increased saturated fatty acids cause:",["↓ cholesterol","↑ plasma cholesterol → atherosclerosis & coronary heart disease","Vitamin D excess","Hemolysis"],1,"Explain رقم 3.","↑ cholesterol → atherosclerosis."),
+X(3,"Match (from Match 5 in the file):",[["Testosterone","Male sex hormone"],["Estradiol","Main female sex hormone"],["Aldosterone","Main mineralocorticoids"],["Cortisol","Main glucocorticoids"]],"Match (5).","ممتاز."),
+C(2,"The most important sterol is cholesterol, which has ____ carbon atoms.",["27"],"Complete the following.","27."),
+E(2,"Mention four functions of cholesterol.",["Precursor of all steroid hormones","Formation of vitamin D₃ (7-dehydrocholesterol + UV in skin)","Converted into bile acids & bile salts in the liver","Important constituent of cell membranes controlling fluidity"])
+]},
+
+{ id:"s7", title:"Eicosanoids & Anti-inflammatory Drugs", ar:"الإيكوسانويدات والأدوية", pages:"9, 1 – 3",
+ideas:[
+["Eicosanoids: physiologically active compounds formed from C20 PUFA (arachidonic acid 20:4, Δ5,8,11,14), released from membrane phospholipids by phospholipase A2 or synthesized from linoleic acid.","مصدرها الأراكيدونيك أسيد."],
+["Cyclic: prostaglandins (PGE, PGF, PGH), prostacyclin (PGI), thromboxanes (TXA₂) — by prostaglandin H synthase (2 activities: cyclooxygenase + peroxidase).","الحلقية."],
+["Acyclic: leukotrienes (LT) & lipoxins (LX) — by lipoxygenase.","غير الحلقية."],
+["PGF2α: vasoconstriction, smooth muscle contraction. PGE (PGE2): vasodilatation, smooth muscle relaxation, inflammatory mediator (hyperemia, edema, pain, fever).","وظائف البروستاجلاندين."],
+["PGI₂ (endothelium): vasodilatation, ↓ platelet aggregation. TXA₂ (platelets): vasoconstriction, ↑ platelet aggregation — normally in balance. LTs: ↑ inflammation, severe allergic reactions (bronchoconstriction, shock).","PGI₂ ضد TXA₂."],
+["Drugs: SAID (hydrocortisone, cortisol) inhibit PLA2 → ↓ arachidonic acid → ↓ all eicosanoids. NSAIDs (aspirin, ibuprofen) inhibit cyclooxygenase → ↓ PG. Singulair: leukotriene receptor antagonist → bronchial asthma & allergies.","الأدوية."]
+],
+diagram:`<div class="flow"><div class="b">Membrane phospholipids</div><span class="x">→</span><div class="b">Arachidonic acid<small>PLA2 (SAID ⊖)</small></div></div>
+<div class="flow"><div class="b">Lipoxygenase</div><span class="x">→</span><div class="b">Leukotrienes → Lipoxins<small>acyclic</small></div></div>
+<div class="flow"><div class="b">PGH synthase (COX + peroxidase)<small>NSAID ⊖</small></div><span class="x">→</span><div class="b">PGH₂</div><span class="x">→</span><div class="b">PGI₂ / PGE₂, PGF₂ / TXA₂<small>cyclic</small></div></div>
+<div class="tblw"><table class="t"><tr><th>Eicosanoid</th><th>Action</th></tr>
+<tr><td>PGF2α</td><td>Vasoconstriction, smooth muscle contraction</td></tr>
+<tr><td>PGE2</td><td>Vasodilatation, smooth muscle relaxation, inflammation (pain, fever)</td></tr>
+<tr><td>PGI₂ (endothelium)</td><td>Vasodilatation, ↓ platelet aggregation</td></tr>
+<tr><td>TXA₂ (platelets)</td><td>Vasoconstriction, ↑ platelet aggregation</td></tr>
+<tr><td>Leukotrienes</td><td>Inflammation, allergy, bronchoconstriction</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th>Drug</th><th>Action</th></tr><tr><td>SAID (hydrocortisone)</td><td>Inhibits phospholipase A2</td></tr><tr><td>NSAID (aspirin, ibuprofen)</td><td>Inhibits cyclooxygenase</td></tr><tr><td>Singulair</td><td>Leukotriene receptor antagonist</td></tr></table></div>`,
+cards:[
+["Eicosanoids are formed from","Arachidonic acid (C20 PUFA 20:4)"],
+["Cyclic eicosanoids","Prostaglandins, prostacyclin, thromboxanes"],
+["Acyclic eicosanoids","Leukotrienes & lipoxins"],
+["Mechanism of steroidal anti-inflammatory drugs","Inhibit phospholipase A2 → ↓ arachidonic acid"],
+["Mechanism of NSAIDs (aspirin)","Inhibit cyclooxygenase → ↓ prostaglandin synthesis"],
+["Singulair","Leukotriene receptor antagonist — used in bronchial asthma & allergies"],
+["Eicosanoid causing vasoconstriction & ↑ platelet aggregation","TXA₂"]
+],
+qs:[
+P(2021,1,"One of the following is NOT an eicosanoid:",["Leukotrienes","Prostaglandins","Prostacyclins","Progesterone"],3,"Eicosanoids.","Progesterone steroid hormone."),
+P(2021,1,"Steroidal anti-inflammatory drugs inhibit:",["Phospholipase A1","Phospholipase A2","Cyclo-oxygenase","Lipo-oxygenase"],1,"SAID.","PLA2."),
+P(2022,1,"One of the following is NOT an eicosanoid:",["Leukotrienes","Prothrombin","Prostacyclins","Prostaglandins"],1,"Eicosanoids.","Prothrombin clotting factor."),
+P(2024,1,"An example of acyclic eicosanoids is:",["Prostaglandins","Thromboxane","Leukotrienes","Prostacyclins"],2,"Acyclic.","Leukotrienes."),
+P(2025,1,"An example of acyclic eicosanoids is:",["Prostaglandins","Thromboxane","Leukotrienes","Prostacyclins"],2,"Acyclic.","Leukotrienes."),
+P(2026,1,"Acyclic eicosanoids include:",["Prostaglandins","Thromboxanes","Lipoxins","Prostacyclins"],2,"Acyclic.","Lipoxins."),
+M(9,"Prostaglandin H synthase has two catalytic activities:",["Lipoxygenase & peroxidase","Cyclooxygenase & peroxidase","PLA2 & PLC","Kinase & phosphatase"],1,"Synthesis of eicosanoids.","COX + peroxidase."),
+M(9,"An eicosanoid produced by endothelium causing vasodilatation and decreased platelet aggregation is:",["TXA₂","PGI₂ (prostacyclin)","PGF2α","LT"],1,"المرة دي الوظيفة جالك وإنت تقول الاسم.","PGI₂."),
+M(9,"The inflammatory mediator causing hyperemia, edema, pain and fever is:",["PGE2","TXA₂","PGI₂","Lipoxins"],0,"PGE.","PGE2."),
+M(2,"A patient with severe bronchial asthma is given Singulair. It acts as:",["Cyclooxygenase inhibitor","Leukotriene receptor antagonist","PLA2 inhibitor","Thromboxane synthase inhibitor"],1,"Explain رقم 9.","LT receptor antagonist."),
+M(2,"Aspirin and indomethacin are anti-inflammatory and anti-pyretic because they:",["Inhibit PLA2","Inhibit COX → ↓ PGE2","Block LT receptors","Stimulate TXA₂"],1,"Explain رقم 20.","↓ COX → ↓ PGE2."),
+M(9,"Leukotrienes are formed from arachidonic acid by:",["Cyclooxygenase","Lipoxygenase","Prostacyclin synthase","Thromboxane synthase"],1,"Synthesis.","Lipoxygenase (noncyclic)."),
+M(2,"Arachidonic acid is a very important PUFA because:",["It is saturated","It is used for synthesis of eicosanoids","It forms cholesterol","It is a glycolipid"],1,"Explain رقم 15.","Eicosanoids."),
+M(2,"The eicosanoid that acts as vasoconstrictor and increases platelet aggregation is:",["PGI₂","TXA₂","PGE2","LX"],1,"Enumerate رقم 29.","TXA₂."),
+X(3,"Match (from Match 2 in the file):",[["PGE2","Mediator for inflammation"],["PGF2α","Cause smooth muscle contraction"],["TXA2","Increase platelets aggregation"],["PGI2","Decrease platelets aggregation"]],"Match (2).","ممتاز."),
+X(3,"Match (from Match 4 in the file):",[["Aspirin","Inhibits cyclo-oxygenase"],["Ibuprofen","Inhibits cyclo-oxygenase"],["Hydrocortisone","Inhibits phospholipase A2"],["Singulair","Leukotriene receptor antagonist"]],"Match (4).","تمام."),
+C(1,"Eicosanoids are formed from C____ polyunsaturated fatty acids such as arachidonic acid.",["20"],"Diagram revision.","C20."),
+E(1,"Classify eicosanoids and describe their synthesis.",["Formed from C20 PUFA (arachidonic acid) released by phospholipase A2 or from linoleic acid","Cyclic: prostaglandins, prostacyclins, thromboxanes — by prostaglandin H synthase (COX + peroxidase)","Acyclic: leukotrienes & lipoxins — by lipoxygenases","SAID inhibit PLA2; NSAID inhibit COX"]),
+E(2,"Three examples of eicosanoids and one function of each.",["Prostacyclin (PGI₂): vasodilation & ↓ platelet aggregation","Thromboxane (TXA₂): vasoconstriction & ↑ platelet aggregation","Prostaglandin E (PGE): mediator of inflammation, vasodilation, smooth muscle relaxation"])
+]}
+]};
+
+/* ===================== ENGINE ===================== */
+const KEY="medrev_"+DATA.id;
+const SESSION=Date.now();
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.st=S.st||{};S.q=S.q||{};S.mock=S.mock||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+DATA.stations.forEach(s=>s.qs.forEach((q,i)=>{q.id=s.id+"-"+i;q.sid=s.id}));
+const ALLQ=DATA.stations.flatMap(s=>s.qs);
+const SBY={};DATA.stations.forEach((s,i)=>{SBY[s.id]=s;s.n=i+1});
+const app=document.getElementById("app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const PRAISE=["عاش يا دكتور! 👏","برافو عليك! إجابة دكتور بجد 🩺","كده الدكتور الشرير مش هيعرف يوقعك 😎","ممتاز! المعلومة دي ثبتت 💪","تحفة! كمّل كده 🌟","الله ينور! 🔥","صح الصح ✅ إنت جاهز"];
+const RETRY=["قربت… فكر تاني 🤔","لأ، ركّز في التفاصيل وجرب كمان مرة","مش دي، بس إنت قادر 💪 حاول تاني"];
+const SHOWN=["مش مشكلة خالص، السؤال ده دخل بنك أغلاطك وهيرجعلك لحد ما يثبت 📌","ولا يهمك، الغلط هنا أحسن من الامتحان. اتسجل في بنك الأغلاط 📌"];
+const TYPE={mcq:"اختار الإجابة",complete:"أكمل (اكتب الكلمة)",match:"وصّل",diagram:"أكمل المخطط",essay:"سؤال مقالي قصير"};
+
+function qr(id){return S.q[id]||(S.q[id]={att:0,ok:0})}
+function record(q,ok,sure){if(sure===undefined)sure=true;const r=qr(q.id);r.att=(r.att||0)+1;if(ok)r.ok=(r.ok||0)+1;
+ if(ok&&sure){r.misc=0;if(r.wrong&&!r.mastered){r.okS=r.okS||[];if(!r.okS.includes(SESSION))r.okS.push(SESSION);if(r.okS.length>=2)r.mastered=true}}
+ else if(ok&&!sure){r.wrong=(r.wrong||0)+1;r.guess=(r.guess||0)+1;r.okS=[];r.mastered=false}
+ else{r.wrong=(r.wrong||0)+1;r.okS=[];r.mastered=false;if(sure)r.misc=(r.misc||0)+1}save()}
+const inBank=id=>{const r=S.q[id];return !!(r&&r.wrong&&!r.mastered)};
+const bankAll=()=>ALLQ.filter(q=>inBank(q.id));
+const bankToday=()=>bankAll().filter(q=>!((S.q[q.id].okS||[]).includes(SESSION)));
+function stAcc(sid){let a=0,o=0;SBY[sid].qs.forEach(q=>{const r=S.q[q.id];if(r&&r.att){a+=r.att;o+=r.ok||0}});return a?Math.round(o/a*100):null}
+function confetti(){const e=["🎉","⭐","✨","🩺","💜","🌟","🎊"];for(let i=0;i<26;i++){const s=document.createElement("span");s.className="conf";s.textContent=pick(e);s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function normal(s){return String(s).toLowerCase().replace(/[\s'’`\-–_.,]/g,"")}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return m[a.length][b.length]}
+
+/* ---------- Guides ---------- */
+const GUIDE={
+ map:["🧭 إزاي تستخدم الداشبورد؟","الهدف: إنك تطلّع المعلومة من دماغك بدقة، بكل الأشكال اللي ممكن تيجي بيها في الامتحان، وتعرف نقط ضعفك وتشتغل عليها لحد ما تثبت.",["امشي على المحطات بالترتيب. في كل محطة: الأفكار والمخططات ← البطاقات ← الأسئلة.","كل سؤال تغلط فيه أو تجاوبه بالتخمين بيدخل «بنك أغلاطي». راجعه كل يوم.","لما تخلص المحطات اعمل «اختبار محاكاة» بالوقت.","افتح «تقريري» عشان تعرف تشتغل على إيه وإزاي."]],
+ ideas:["💡 الأفكار والمخططات","الهدف: تشوف خلاصة المحطة كلها قبل ما تتسأل فيها.",["اقرا كل فكرة بالإنجليزي، والسطر العربي تحتها بيوضحها.","ركّز في المخططات والجداول، معظم الأسئلة جاية منها.","مش لازم تحفظ هنا. ده تمهيد، وكمان مرجع ترجعله لما تغلط.","لو حاجة مش واضحة، افتح الملف على الصفحات المكتوبة فوق."]],
+ cards:["🃏 البطاقات","الهدف: تدرّب نفسك تطلّع المعلومة من دماغك (استدعاء) وتقيس نفسك بدقة.",["فوق كل بطاقة مكتوب المطلوب في ظهرها: تعريف، سبب، رقم، عدّد، مقارنة، مكان… عشان تعرف بتدوّر على إيه.","اكتب اللي فاكره في المربع (أو قوله بصوت عالي) قبل ما تقلب.","العدّاد بيحسب وقت تفكيرك: أخضر لحد 30 ثانية، وبعدها أصفر، وبعد الدقيقة أحمر.","بعد ما تقلب قارن وقيّم نفسك بأمانة: كاملة، ناقصة، معرفتهاش. الناقصة والمش معروفة بيرجعولك تاني.","«البطاقات الأساسية» أهم المعلومات، و«كل البطاقات» فيها كمان كل أسئلة المحطة كبطاقات."]],
+ quiz:["📝 الأسئلة","الهدف: تتسأل في نفس المعلومة بأشكال مختلفة زي الامتحان: مباشر، ومن الاتجاه العكسي، وحالة مريض، و«أنهي عبارة صح»، وأرقام، ومسارات.",["قبل ما تعرف الإجابة اختار «متأكد» أو «بخمّن» بأمانة. ده اللي بيكشف المعلومات الغلط اللي ثابتة في دماغك.","لو غلطت: هيديك تلميح ورقم الصفحة. ارجع للصفحة فعلًا قبل ما تجاوب تاني.","لو غلطت مرتين: الإجابة الصح هتظهر، والسؤال يدخل بنك الأغلاط.","النجوم على حسب إجاباتك الصح من أول مرة: 90% = 3 نجوم، 70% = نجمتين."]],
+ bank:["📌 بنك أغلاطي","الهدف: تشتغل على أغلاطك بس، لحد ما تتأكد إنها ثبتت فعلًا.",["فيه الأسئلة اللي غلطت فيها، واللي جاوبتها صح بالتخمين.","السؤال بيخرج لما تجاوبه صح وإنت متأكد، في جلستين مختلفتين (النهارده ومرة بعدين).","«بطاقات أغلاطي من الاتجاهين» بتسمّعلك كل غلطة من السؤال للإجابة ومن الإجابة للسؤال.","راجع البنك كل يوم لحد ما يفضى."]],
+ mock:["⏱️ اختبار المحاكاة","الهدف: تتدرب على الامتحان الحقيقي: دقيقة لكل سؤال، ومن غير أي مساعدة.",["فوق هتلاقي الوقت الكلي، ووقت السؤال اللي إنت فيه. لو عدّى دقيقة بيبقى أحمر.","لو سؤال واخد وقت، علّم «بخمّن» وكمّل، وارجعله في الآخر.","في النتيجة هتعرف درجتك، ومتوسط وقتك، والأسئلة اللي أخدت فيها وقت أكتر من دقيقة.","الأغلاط بتدخل بنك الأغلاط لوحدها."]],
+ lmap:["🗺️ خريطة الدرس","الهدف: تشوف الدرس كله مترتب في دماغك: محاور رئيسية، وتحت كل محور أهم النقط، عشان المعلومة تدخل مترتبة وتعرف تستدعيها.",["ابدأ بيها قبل المحطات، وارجعلها بعد ما تخلص.","جرّب تقفل الشاشة وتقول المحاور بالترتيب من دماغك، وبعدين قول نقط كل محور.","لو محور منهم مش واضح، ادخل محطته من الخريطة الرئيسية."]],
+ sheet:["🖨️ ورقة المراجعة","الهدف: خلاصة الدرس كله في ورق تطبعه أو تحفظه PDF، وتبص فيه قبل الامتحان.",["اضغط «طباعة / حفظ PDF». كل محطة بتبدأ في صفحة جديدة.","فيها: الأفكار الرئيسية، والجداول والمخططات، وأهم الأسئلة بإجاباتها.","استخدمها للمراجعة السريعة، مش بدل الأسئلة."]],
+ report:["📊 تقريري","الهدف: تعرف إنت فين، وتشتغل على إيه، وإزاي.",["«حالة معلوماتك»: المعلومات الثابتة، واللي محتاجة تثبيت، والغلط اللي إنت متأكد منه.","«حسب نوع السؤال»: أنهي شكل سؤال بيوقعك.","«خطة الشغل»: نقط ضعفك متقسمة على حسب طريقة المذاكرة (حفظ، استدعاء، ربط، من الاتجاهين…)، ومع كل واحدة الطريقة والصفحات.","ابدأ دايمًا بـ ⚠️ «غلط وإنت متأكد»."]]
+};
+function guide(k,open){const g=GUIDE[k];return `<details class="card" style="background:#fffbeb;border:2px solid #fde68a" ${open?"open":""}><summary style="cursor:pointer;font-weight:800">${g[0]} — إزاي أستخدم الجزء ده؟</summary><p style="margin:8px 0 4px"><b>🎯 ${g[1]}</b></p><ul style="margin:0;padding-right:20px">${g[2].map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
+
+/* ---------- Home / Name ---------- */
+function home(){
+ if(!S.name){app.innerHTML=`<div class="card hero"><h1 class="en">🩺 ${DATA.title}</h1><p>${DATA.sub}</p></div>
+ <div class="card center"><div class="medal">👋</div><h2>أهلًا يا دكتور!</h2><p>اكتب اسمك عشان نبدأ الرحلة</p>
+ <input class="tx name" id="nm" placeholder="اسمك" maxlength="40"><br><br><button class="btn" id="go">يلا نبدأ 🚀</button></div>`;
+ document.getElementById("go").onclick=()=>{const v=document.getElementById("nm").value.trim();if(!v)return;S.name=v;save();home()};return}
+ map();
+}
+
+/* ---------- Map ---------- */
+function map(){goTop();
+ const done=DATA.stations.filter(s=>S.st[s.id]&&S.st[s.id].done).length;
+ const stars=DATA.stations.reduce((t,s)=>t+((S.st[s.id]||{}).stars||0),0);
+ const bank=bankAll().length,all=done===DATA.stations.length;
+ let h=`<div class="card hero"><h1 class="en">🩺 ${DATA.title}</h1><p>أهلًا يا دكتور <b>${esc(S.name)}</b> — ${DATA.sub}</p>
+ <div style="margin-top:10px" class="row"><span class="pill" style="background:#ffffff33;color:#fff">⭐ ${stars} / ${DATA.stations.length*3}</span><span class="pill" style="background:#ffffff33;color:#fff">✅ ${done} / ${DATA.stations.length} محطات</span><span class="pill" style="background:#ffffff33;color:#fff">📌 بنك الأغلاط: ${bank}</span></div>
+ <div class="bar" style="margin-top:10px;background:#ffffff44"><i style="width:${done/DATA.stations.length*100}%;background:#fff"></i></div></div>
+${guide("map",!done)}
+ <div class="card"><div class="row" style="justify-content:center">
+ <button class="btn orange" onclick="bankView()">📌 بنك أغلاطي (${bank})</button>
+ <button class="btn pink" onclick="mockIntro()">⏱️ اختبار محاكاة</button>
+ <button class="btn green" onclick="report()">📊 تقريري</button>
+ <button class="btn" onclick="lessonMap()">🗺️ خريطة الدرس</button>
+ <button class="btn sec" onclick="sheet()">🖨️ ورقة المراجعة</button>
+ <button class="btn" ${all?"":"disabled"} onclick="cert()">🏅 الشهادة</button><a class="btn sec" href="index.html" style="text-decoration:none">🏠 أولى طب</a></div>
+ <p class="mut center" style="margin:6px 0 0">كل محطة فيها: الأفكار والمخططات ← البطاقات ← الأسئلة. الشهادة بتتفتح لما تخلص كل المحطات.</p></div>
+ <div class="grid">`;
+ DATA.stations.forEach(s=>{const st=S.st[s.id]||{};const acc=stAcc(s.id);const nb=s.qs.filter(q=>inBank(q.id)).length;
+ h+=`<div class="card st ${st.done?"done":""}" onclick="station('${s.id}')"><div class="row" style="justify-content:space-between"><span class="num">${s.n}</span><span class="stars">${"⭐".repeat(st.stars||0)}${"☆".repeat(3-(st.stars||0))}</span></div>
+ <div class="en" style="font-weight:800;margin-top:6px">${s.title}</div><div class="mut">${s.ar}</div>
+ <div style="margin-top:6px"><span class="pg">📖 صفحات ${s.pages}</span> ${nb?`<span class="pill r">📌 ${nb}</span>`:""} ${acc!==null?`<span class="pill ${acc>=80?"g":acc>=60?"y":"r"}">${acc}%</span>`:""}</div></div>`});
+ h+=`</div><div class="card noprint"><b>💾 حفظ التقدم</b><p class="mut" style="margin:4px 0">التقدم بيتحفظ لوحده على الجهاز ده. لو هتنقل لجهاز تاني أو هتمسح بيانات المتصفح، نزّل ملف التقدم الأول.</p>
+ <div class="row"><button class="btn sec" onclick="exportP()">⬇️ تنزيل ملف التقدم</button><label class="btn sec">⬆️ استرجاع التقدم<input type="file" accept=".json" style="display:none" onchange="importP(this)"></label><button class="btn sec" onclick="rename()">✏️ تغيير الاسم</button></div></div>`;
+ app.innerHTML=h;
+}
+function rename(){const v=prompt("اكتب اسمك",S.name||"");if(v&&v.trim()){S.name=v.trim();save();map()}}
+function exportP(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progress-"+DATA.id+".json";a.click()}
+function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.q){S=d;S.st=S.st||{};S.mock=S.mock||[];save();map()}}catch(e){alert("الملف ده مش ملف تقدم صحيح")}};r.readAsText(f)}
+
+/* ---------- Station ---------- */
+function station(sid,tab){goTop();tab=tab||"ideas";const s=SBY[sid];
+ let h=`<div class="card"><div class="row" style="justify-content:space-between"><button class="btn sec" onclick="map()">→ الخريطة</button><span class="pg">📖 راجع صفحات ${s.pages} في الملف</span></div>
+ <h2 class="en" style="margin:8px 0 0">${s.n}. ${s.title}</h2><div class="mut">${s.ar}</div></div>
+ <div class="tabs"><button class="${tab=="ideas"?"on":""}" onclick="station('${sid}','ideas')">💡 الأفكار والمخططات</button><button class="${tab=="cards"?"on":""}" onclick="station('${sid}','cards')">🃏 البطاقات</button><button class="${tab=="quiz"?"on":""}" onclick="station('${sid}','quiz')">📝 الأسئلة</button></div><div id="body"></div>`;
+ app.innerHTML=h;const b=document.getElementById("body");
+ if(tab=="ideas"){b.innerHTML=guide("ideas",s.n==1&&!S.st[s.id])+`<div class="card"><h3 style="margin-top:0">💡 الأفكار الرئيسية</h3>${s.ideas.map(i=>`<div class="idea"><div class="e">${i[0]}</div><div class="a">${i[1]}</div></div>`).join("")}</div>
+ <div class="card"><h3 style="margin-top:0">🗺️ المخططات</h3>${s.diagram}</div><div class="center"><button class="btn" onclick="station('${sid}','cards')">يلا على البطاقات 🃏</button></div>`}
+ else if(tab=="cards"){b.insertAdjacentHTML("beforebegin",guide("cards",s.n==1&&!S.st[s.id]));cards(s,b)}else{b.insertAdjacentHTML("beforebegin",guide("quiz",s.n==1&&!S.st[s.id]));quiz(s.qs.slice().sort((a,b)=>(a.t=="essay")-(b.t=="essay")),"station",b,s)}
+}
+
+/* ---------- Flashcards ---------- */
+function cardKind(f){
+ if(/patient|case|diagnos|presents|develops/i.test(f))return"🩺 تشخيص / حالة";
+ if(/^Why|cause of|because|reason|How does|How is|How are/i.test(f))return"❓ تعليل / سبب / آلية";
+ if(/ vs |compare|differ|versus/i.test(f))return"⚖️ مقارنة / فرق";
+ if(/^Define|^Meaning|^What is|is called|^Term|definition/i.test(f))return"📖 تعريف";
+ if(/\b(is|are) an?$/i.test(f.trim())||/belongs to|classified as|is classified|class of|is an example of|example of|type of|kind of|is a:|is an:|is the:/i.test(f))return"🏷️ تصنيف / نوع";
+ if(/\b(number|value|count|how many|concentration|level|life span|ratio|requirements?|diameter|normal|percentage|duration)\b|%|°C|temperature/i.test(f)||/\bpH\b/.test(f))return"🔢 رقم / قيمة";
+ if(/^(Two|Three|Four|Five|2 |3 |4 |5 |6 )|examples|types|causes|factors|contents|effects|steps|classes|forms|conditions|signs|organs|include|list/i.test(f))return"📋 عدّد / أمثلة";
+ if(/site|source|origin|located|formed in|produced by|arise|relay|nucleus|found in|where/i.test(f))return"📍 مكان / مصدر";
+ if(/function|action|role|effect|acts|inhibits|activates|used|stimulat/i.test(f))return"⚙️ وظيفة / تأثير";
+ if(/____|______/.test(f))return"✍️ أكمل المصطلح";
+ return"💡 معلومة / اسم";}
+function qCards(qs){return qs.filter(q=>(q.t=="mcq"||q.t=="complete")&&!/EXCEPT|\bNOT\b|INCORRECT|which is correct|Regarding|following statements|which of the following is correct/i.test(q.q)).map(q=>({f:q.q,b:(q.t=="mcq"?q.o[q.a]:q.ans[0])+(q.w?"\n\n"+q.w:""),k:q.t=="complete"?"✍️ أكمل المصطلح":cardKind(q.q)}))}
+let CT=null;
+function cardRun(deck,b,again){deck=shuffle(deck);const total=deck.length;let res={full:0,part:0,no:0},times=[],weak=[],seen=new Set();
+ function draw(){clearInterval(CT);if(!deck.length){const avg=times.length?Math.round(times.reduce((x,y)=>x+y,0)/times.length):0;
+  if(res.full>=total*0.8)confetti();
+  b.innerHTML=`<div class="card center"><div class="medal">🎯</div><h3>خلصت البطاقات!</h3>
+  <div class="row" style="justify-content:center"><span class="pill g">✅ افتكرتها كاملة: ${res.full}</span><span class="pill y">🟡 ناقصة: ${res.part}</span><span class="pill r">❌ معرفتهاش: ${res.no}</span></div>
+  <p>من أول مرة، من ${total} بطاقة. ومتوسط وقت التفكير ${avg} ثانية.</p>
+  ${weak.length?`<p class="mut">${weak.length} بطاقة ما افتكرتهاش كاملة من أول مرة. أعدهم دلوقتي لحد ما يثبتوا.</p><button class="btn orange" id="rw">🔁 أعيد البطاقات دي بس (${weak.length})</button>`:"<p>كله ثابت! 👑</p>"}
+  <div class="row" style="justify-content:center;margin-top:6px">${again||""}</div></div>`;
+  const rw=document.getElementById("rw");if(rw)rw.onclick=()=>cardRun(weak.map(c=>({f:c.f,b:c.b,k:c.k})),b,again);return}
+  const c=deck[0];let sec=0;goTop();
+  b.innerHTML=`<div class="card"><div class="qhead"><span class="tag">بطاقة ${total-deck.length+1} من ${total}</span><span id="ct" class="pill g">⏱️ 0:00</span></div>
+  <div class="idea" style="margin:6px 0"><b>🎯 المطلوب في ظهر البطاقة: ${c.k}</b></div>
+  <div class="fc" id="fc" style="height:auto;min-height:200px"><div class="in" style="min-height:200px"><div class="face front" style="flex-direction:column;gap:4px">${c.f.split("\n").filter(x=>x.trim()).map(l=>`<div dir="auto" style="unicode-bidi:plaintext">${esc(l)}</div>`).join("")}</div><div class="face back" style="font-size:16.5px;flex-direction:column;gap:4px">${c.b.split("\n").filter(x=>x.trim()).map(l=>`<div dir="auto" style="unicode-bidi:plaintext">${esc(l)}</div>`).join("")}</div></div></div>
+  <div id="pre"><textarea class="tx" id="mine" style="min-height:70px" placeholder="اكتب اللي فاكره هنا قبل ما تقلب (أو قوله بصوت عالي)…"></textarea>
+  <div class="center"><button class="btn" id="fl">اقلب البطاقة 🔄</button></div></div><div id="post"></div></div>`;
+  CT=setInterval(()=>{sec++;const e=document.getElementById("ct");if(e){e.textContent="⏱️ "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");e.className="pill "+(sec>60?"r":sec>30?"y":"g")}},1000);
+  document.getElementById("fl").onclick=()=>{clearInterval(CT);times.push(sec);const mine=document.getElementById("mine").value.trim();document.getElementById("fc").classList.add("flip");
+   document.getElementById("pre").innerHTML=mine?`<div class="fb" style="background:#f8fafc;border:2px dashed #c7d2fe"><b>✍️ إنت كتبت:</b><div class="en" style="white-space:pre-line">${esc(mine)}</div></div>`:"";
+   document.getElementById("post").innerHTML=`<p class="center" style="margin:10px 0 4px"><b>قارن بأمانة وقيّم نفسك:</b></p><div class="row" style="justify-content:center"><button class="btn green" data-r="full">✅ افتكرتها كاملة</button><button class="btn orange" data-r="part">🟡 ناقصة</button><button class="btn pink" data-r="no">❌ معرفتهاش</button></div>`;
+   document.querySelectorAll("#post [data-r]").forEach(x=>x.onclick=()=>{const r=x.dataset.r;const first=!seen.has(c);seen.add(c);if(first){res[r]++;if(r!="full")weak.push(c)}
+    deck.shift();if(r=="part")deck.push(c);else if(r=="no")deck.splice(Math.min(2,deck.length),0,c);draw()})}}
+ draw()}
+function cards(s,b){const core=s.cards.map(c=>({f:c[0],b:c[1],k:cardKind(c[0])}));const extra=qCards(s.qs);
+ const again=`<button class="btn" onclick="station('${s.id}','cards')">🃏 البطاقات تاني</button><button class="btn green" onclick="station('${s.id}','quiz')">يلا على الأسئلة 📝</button>`;
+ b.innerHTML=`<div class="card center"><h3 style="margin-top:0">🃏 اختار مجموعة البطاقات</h3><p class="mut">كل بطاقة فوقها مكتوب المطلوب في ظهرها (تعريف، سبب، رقم…). اكتب أو قول اللي فاكره، اقلب، وقيّم نفسك. العدّاد بيوريك وقت تفكيرك.</p>
+ <button class="btn" id="c1">⭐ البطاقات الأساسية (${core.length})</button><button class="btn sec" id="c2">📚 كل بطاقات المحطة (${core.length+extra.length})</button></div>`;
+ document.getElementById("c1").onclick=()=>cardRun(core,b,again);document.getElementById("c2").onclick=()=>cardRun(core.concat(extra),b,again)}
+
+/* ---------- Question builders ---------- */
+function build(q,area){
+ const head=`<div class="qtext">${esc(q.q)}</div>`;
+ if(q.t=="mcq"){const ord=shuffle(q.o.map((_,i)=>i));let sel=null;
+ area.innerHTML=head+ord.map((i,k)=>`<button class="opt" data-i="${i}"><b>${"abcd"[k]}.</b> ${esc(q.o[i])}</button>`).join("");
+ const bs=[...area.querySelectorAll(".opt")];bs.forEach(x=>x.onclick=()=>{if(x.disabled)return;bs.forEach(y=>y.classList.remove("sel"));x.classList.add("sel");sel=+x.dataset.i});
+ return{ready:()=>sel!==null,check:()=>{const ok=sel===q.a;bs.forEach(x=>{if(+x.dataset.i===sel){x.classList.remove("sel");x.classList.add(ok?"ok":"bad");if(!ok)x.disabled=true}});if(ok)lock();return ok},reveal:()=>{bs.forEach(x=>{if(+x.dataset.i===q.a)x.classList.add("ok")});lock()}};
+ function lock(){bs.forEach(x=>x.disabled=true)}}
+ if(q.t=="complete"){area.innerHTML=head+`<input class="tx" id="cin" placeholder="Type your answer…" autocomplete="off" autocapitalize="off">`;const inp=area.querySelector("#cin");
+ return{ready:()=>inp.value.trim().length>0,check:()=>{const v=normal(inp.value);const ok=q.ans.some(a=>{const n=normal(a);return v===n||(n.length>5&&lev(v,n)<=1)});inp.style.borderColor=ok?"var(--ok)":"var(--bad)";if(ok)inp.disabled=true;return ok},reveal:()=>{inp.value=q.ans[0];inp.disabled=true;inp.style.borderColor="var(--ok)"}}}
+ if(q.t=="match"){const opts=shuffle([...new Set(q.items.map(i=>i[1]))]);
+ area.innerHTML=head+q.items.map((it,k)=>`<div class="mrow"><div class="l">${esc(it[0])}</div><select data-k="${k}"><option value="">— choose —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`).join("");
+ const ss=[...area.querySelectorAll("select")];
+ return{ready:()=>ss.every(s=>s.value),check:()=>{let ok=true;ss.forEach(s=>{const r=s.value===q.items[+s.dataset.k][1];s.className=r?"ok":"bad";if(!r)ok=false});if(ok)ss.forEach(s=>s.disabled=true);return ok},reveal:()=>ss.forEach(s=>{s.value=q.items[+s.dataset.k][1];s.className="ok";s.disabled=true})}}
+ if(q.t=="diagram"){const ans=q.blanks.map(i=>q.steps[i]);const opts=shuffle(ans);
+ area.innerHTML=head+`<div class="flow">${q.steps.map((st,i)=>(i?'<span class="x">→</span>':"")+(q.blanks.includes(i)?`<select data-i="${i}"><option value="">?</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:`<div class="b">${esc(st)}</div>`)).join("")}</div>`;
+ const ss=[...area.querySelectorAll("select")];
+ return{ready:()=>ss.every(s=>s.value),check:()=>{let ok=true;ss.forEach(s=>{const r=s.value===q.steps[+s.dataset.i];s.className=r?"ok":"bad";if(!r)ok=false});if(ok)ss.forEach(s=>s.disabled=true);return ok},reveal:()=>ss.forEach(s=>{s.value=q.steps[+s.dataset.i];s.className="ok";s.disabled=true})}}
+}
+
+/* ---------- Quiz runner ---------- */
+function quiz(list,mode,b,s){let i=0,firstOk=0,wrongs=[];const n=list.length;
+ function next(){if(i>=n)return finish();const q=list[i];goTop();
+ b.innerHTML=`<div class="card"><div class="qhead"><span><span class="tag">${TYPE[q.t]}</span>${q.y?` <span class="tag" style="background:#fef3c7;color:#92400e">📅 امتحان ${q.y}</span>`:""}</span><span class="mut">سؤال ${i+1} من ${n}</span></div>
+ <div class="bar" style="margin-bottom:10px"><i style="width:${i/n*100}%"></i></div>${mode=="bank"?`<div class="mut">من محطة: ${SBY[q.sid].ar}</div>`:""}
+ <div id="qa"></div><div id="fb"></div><div class="navq" id="nav"></div></div>`;
+ const qa=b.querySelector("#qa"),fb=b.querySelector("#fb"),nav=b.querySelector("#nav");
+ if(q.t=="essay")return essay(q,qa,fb,nav,ok=>{if(ok)firstOk++;else wrongs.push(q);i++;next()});
+ const h=build(q,qa);let tries=0;
+ function askBtns(){nav.innerHTML=`<div style="width:100%"><div class="mut center" style="margin-bottom:4px">${tries?"جرّب تاني:":"قبل ما تتحقق: إنت متأكد من إجابتك ولا بتخمّن؟"}</div><div class="row" style="justify-content:center">${tries?`<button class="btn" id="cs">تحقق ✔️</button>`:`<button class="btn green" id="cs">✅ متأكد</button><button class="btn orange" id="cg">🤔 بخمّن</button>`}</div></div>`;
+ nav.querySelector("#cs").onclick=()=>go(true);const g=nav.querySelector("#cg");if(g)g.onclick=()=>go(false)}
+ askBtns();
+ function go(sure){if(!h.ready()){fb.innerHTML=`<div class="fb bad">اختار/اكتب إجابة الأول 🙂</div>`;return}
+ const ok=h.check();
+ if(ok){if(tries===0){firstOk++;record(q,true,sure);if(sure)confettiSmall()}
+ if(tries===0&&!sure){wrongs.push(q);fb.innerHTML=`<div class="fb bad"><div class="big">صح 👍 بس إنت كنت بتخمّن</div><div>${esc(q.w||"")}</div><div style="margin-top:6px">المعلومة لسه مش ثابتة، فالسؤال دخل بنك الأغلاط لحد ما تجاوبه وإنت متأكد 📌</div></div>`}
+ else fb.innerHTML=`<div class="fb ok"><div class="big">${tries===0?pick(PRAISE):"أيوه كده! صححتها 👍"}</div><div>${esc(q.w||"")}</div></div>`;done()}
+ else{tries++;if(tries===1){record(q,false,sure);wrongs.push(q);fb.innerHTML=sure?`<div class="fb show"><div class="big">⚠️ انتبه! إنت كنت متأكد والإجابة غلط</div><div>ده أخطر نوع غلط: معلومة غلط ثابتة في دماغك. ركّز فيها كويس.</div><div style="margin-top:6px">💡 ${esc(q.h||"")}</div><div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`:`<div class="fb bad"><div class="big">${pick(RETRY)}</div><div>💡 ${esc(q.h||"")}</div><div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`;askBtns()}
+ else{h.reveal();fb.innerHTML=`<div class="fb show"><div class="big">الإجابة الصح ظهرت ✅</div><div>${esc(q.w||"")}</div><div style="margin-top:6px">${pick(SHOWN)}</div><div class="pg" style="margin-top:6px">📖 ارجع لصفحة ${q.p}</div></div>`;done()}}}
+ function done(){nav.innerHTML=`<button class="btn" id="nx">${i+1<n?"التالي ←":"النتيجة 🏁"}</button>`;nav.querySelector("#nx").onclick=()=>{i++;next()}}}
+ function finish(){goTop();const pct=n?Math.round(firstOk/n*100):0;
+ if(mode=="station"){const stars=pct>=90?3:pct>=70?2:1;const prev=S.st[s.id]||{};S.st[s.id]={done:true,stars:Math.max(prev.stars||0,stars),last:pct};save();
+ if(stars>=2)confetti();
+ const msg=pct>=90?"أداء دكتور جامد! المحطة دي بقت في جيبك 🏆":pct>=70?"شغل حلو جدًا! شوية مراجعة على الأغلاط وتبقى ممتاز 💪":"البداية دايمًا كده، المهم إنك عرفت نقط ضعفك. راجع الصفحات وجرب تاني 🌱";
+ b.innerHTML=`<div class="card center"><div class="medal">${stars==3?"🏆":stars==2?"🥈":"🌱"}</div><div class="stars" style="font-size:34px">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+ <h2>${pct}% من أول محاولة</h2><p>${msg}</p><p class="mut">${wrongs.length?`${wrongs.length} سؤال دخلوا بنك الأغلاط — راجع صفحات ${s.pages}`:"ولا غلطة! 👑"}</p>
+ <button class="btn" onclick="station('${s.id}','quiz')">🔁 أعيد المحطة</button>${wrongs.length?`<button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button>`:""}<button class="btn green" onclick="map()">🗺️ الخريطة</button></div>`}
+ else{b.innerHTML=`<div class="card center"><div class="medal">📌</div><h2>خلصت جولة بنك الأغلاط</h2><p>جاوبت ${firstOk} من ${n} صح من أول مرة.</p>
+ <p class="mut">الأسئلة اللي جاوبتها صح النهارده محتاجة تتجاوب صح كمان مرة في جلسة تانية (يوم تاني أو بعد ما تقفل وتفتح الصفحة) عشان تخرج من البنك نهائيًا.</p>
+ <p><b>فاضل في البنك: ${bankAll().length}</b></p><button class="btn green" onclick="map()">🗺️ الخريطة</button></div>`;if(firstOk==n&&n)confetti()}}
+ next()}
+function confettiSmall(){const s=document.createElement("span");s.className="conf";s.textContent=pick(["⭐","✨","🌟"]);s.style.left=(30+Math.random()*40)+"vw";document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}
+
+/* ---------- Essay ---------- */
+function essay(q,qa,fb,nav,cb){
+ qa.innerHTML=`<div class="qtext">${esc(q.q)}</div><p class="mut">اكتب إجابتك من دماغك الأول (أو قولها بصوت عالي)، وبعدين قارنها بالنقط.</p><textarea class="tx" id="ta" placeholder="Write your answer…"></textarea>`;
+ nav.innerHTML=`<button class="btn" id="sh">اعرض الإجابة النموذجية 👀</button>`;
+ nav.querySelector("#sh").onclick=()=>{fb.innerHTML=`<div class="fb ok" style="background:#f5f3ff;border-color:#c4b5fd"><div class="big">علّم على كل نقطة ذكرتها ✔️</div>${q.points.map((p,k)=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${esc(p)}</span></label>`).join("")}<div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`;
+ nav.innerHTML=`<button class="btn green" id="sv">سجّل ✔️</button>`;
+ nav.querySelector("#sv").onclick=()=>{const c=[...fb.querySelectorAll("input")];const got=c.filter(x=>x.checked).length;const ok=got===c.length;record(q,ok);
+ fb.insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"show"}"><div class="big">${ok?pick(PRAISE):`ذكرت ${got} من ${c.length} نقط`}</div>${ok?"":"<div>النقط اللي نسيتها: اكتبها مرتين بإيدك دلوقتي. السؤال دخل بنك الأغلاط 📌</div>"}</div>`);
+ nav.innerHTML=`<button class="btn" id="nx">التالي ←</button>`;nav.querySelector("#nx").onclick=()=>cb(ok)}}}
+
+/* ---------- Bank ---------- */
+function bankView(){goTop();const all=bankAll(),today=bankToday();
+ let h=guide("bank",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>📌 بنك أغلاطي</h2>
+ <p>كل سؤال تغلط فيه بيتسجل هنا، ومش بيخرج غير لما تجاوبه <b>صح من أول مرة في جلستين مختلفتين</b>. يعني مرة النهارده، ومرة تانية بعدين (يوم تاني أو بعد ما تقفل وتفتح الصفحة). كده تتأكد إن المعلومة ثبتت فعلًا ومش فاكرها من شوية. والإجابة الصح بالتخمين برضه بتدخل البنك.</p>
+ <div class="row"><span class="pill r">في البنك: ${all.length}</span><span class="pill y">متاح دلوقتي: ${today.length}</span><span class="pill g">مستني جلسة جاية: ${all.length-today.length}</span></div></div>`;
+ if(!all.length)h+=`<div class="card center"><div class="medal">👑</div><h3>البنك فاضي!</h3><p>يا إما لسه ما بدأتش، يا إما ثبّت كل أغلاطك. عاش!</p></div>`;
+ else{h+=`<div class="card">`;DATA.stations.forEach(s=>{const c=all.filter(q=>q.sid==s.id).length;if(c)h+=`<div class="row" style="justify-content:space-between;margin:6px 0"><span>${s.n}. ${s.ar}</span><span><span class="pill r">${c}</span><span class="pg">📖 ${s.pages}</span></span></div>`});
+ h+=`</div><div class="center"><button class="btn orange" ${today.length?"":"disabled"} onclick="bankRun()">ابدأ مراجعة الأغلاط (${today.length}) 💪</button><button class="btn" onclick="bankCards()">🔁 بطاقات أغلاطي من الاتجاهين</button></div>`}
+ app.innerHTML=h}
+function bankRun(){app.innerHTML=`<div class="card"><button class="btn sec" onclick="bankView()">→ رجوع</button> <b>📌 مراجعة الأغلاط</b></div><div id="body"></div>`;quiz(shuffle(bankToday()),"bank",document.getElementById("body"))}
+
+/* ---------- Mock exam ---------- */
+function mockIntro(){goTop();const pool=ALLQ.filter(q=>q.t=="mcq");const n=Math.min(30,pool.length);
+ app.innerHTML=`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>⏱️ اختبار محاكاة</h2>
+ <p>${n} سؤال MCQ من كل المحطات، و<b>${n} دقيقة</b> (دقيقة لكل سؤال زي الامتحان الحقيقي).</p>
+ <p>مع كل سؤال علّم إنت <b>متأكد ولا بتخمّن</b>، بأمانة. مفيش أي تصحيح أو مساعدة لحد ما تسلّم. في الآخر هيطلعلك تقرير بالدرجة ونقط القوة والضعف، والأسئلة اللي غلطت فيها هتدخل بنك الأغلاط.</p>
+ <div class="center"><button class="btn pink" onclick="mockRun(${n})">ابدأ الاختبار 🚀</button></div></div>`+guide("mock",true)}
+let MT=null;
+function mockRun(n){const qs=shuffle(ALLQ.filter(q=>q.t=="mcq")).slice(0,n).map(q=>({q,ord:shuffle(q.o.map((_,i)=>i)),sel:null}));let i=0,left=n*60;
+ qs.forEach(x=>x.t=0);
+ clearInterval(MT);MT=setInterval(()=>{left--;qs[i].t++;const qt=document.getElementById("qt");if(qt){const v=qs[i].t;qt.textContent="⏳ السؤال ده: "+Math.floor(v/60)+":"+String(v%60).padStart(2,"0");qt.className="pill "+(v>60?"r":v>45?"y":"g")}const t=document.getElementById("tm");if(t){t.textContent="⏱️ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=120)t.classList.add("low")}if(left<=0){clearInterval(MT);mockEnd(qs)}},1000);
+ function draw(){goTop();const it=qs[i],q=it.q;const ans=qs.filter(x=>x.sel!==null).length;
+ app.innerHTML=`<div class="timer" id="tm">⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</div><div class="card"><div class="qhead"><span class="tag">سؤال ${i+1} من ${n}${q.y?" · 📅 "+q.y:""}</span><span id="qt" class="pill ${it.t>60?"r":it.t>45?"y":"g"}">⏳ السؤال ده: ${Math.floor(it.t/60)}:${String(it.t%60).padStart(2,"0")}</span><span class="mut">اتجاوب: ${ans} / ${n}</span></div>
+ <div class="qtext">${esc(q.q)}</div>${it.ord.map((o,k)=>`<button class="opt ${it.sel===o?"sel":""}" data-i="${o}"><b>${"abcd"[k]}.</b> ${esc(q.o[o])}</button>`).join("")}
+ <div class="row" style="justify-content:center;margin-top:6px"><span class="mut">إنت:</span><button class="btn ${it.sure===false?"sec":"green"}" id="ms">✅ متأكد</button><button class="btn ${it.sure===false?"orange":"sec"}" id="mg">🤔 بخمّن</button></div>
+ <div class="navq"><button class="btn sec" id="pv" ${i?"":"disabled"}>→ السابق</button>${i+1<n?`<button class="btn" id="nx">التالي ←</button>`:""}<button class="btn pink" id="sb">سلّم 📤</button></div></div>`;
+ app.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{it.sel=+x.dataset.i;app.querySelectorAll(".opt").forEach(y=>y.classList.toggle("sel",y===x))});
+ document.getElementById("ms").onclick=()=>{it.sure=true;draw()};document.getElementById("mg").onclick=()=>{it.sure=false;draw()};
+ document.getElementById("pv").onclick=()=>{if(i){i--;draw()}};const nx=document.getElementById("nx");if(nx)nx.onclick=()=>{i++;draw()};
+ document.getElementById("sb").onclick=()=>{const un=qs.filter(x=>x.sel===null).length;if(un&&!confirm("فيه "+un+" سؤال لسه ما اتجاوبش. تسلّم برضه؟"))return;clearInterval(MT);mockEnd(qs)}}
+ draw()}
+function mockEnd(qs){goTop();const n=qs.length;let sc=0;const per={};
+ qs.forEach(x=>{const ok=x.sel===x.q.a;if(ok)sc++;record(x.q,ok,x.sel===null?false:x.sure!==false);const p=per[x.q.sid]||(per[x.q.sid]={a:0,o:0});p.a++;if(ok)p.o++});
+ const pct=Math.round(sc/n*100);const tt=qs.reduce((a,x)=>a+(x.t||0),0),avg=Math.round(tt/n),slow=qs.filter(x=>x.t>60);
+ S.mock.push({d:new Date().toLocaleDateString("ar-EG"),s:sc,n,pct,avg,slow:slow.length});save();
+ const rate=pct>=85?["ممتاز 🏆","g"]:pct>=75?["جيد جدًا 🌟","g"]:pct>=65?["جيد 👍","y"]:pct>=50?["مقبول — محتاج شد شوية","y"]:["محتاج مراجعة جامدة 💪","r"];
+ if(pct>=75)confetti();
+ const str=[],wk=[];Object.keys(per).forEach(k=>{const p=per[k],v=Math.round(p.o/p.a*100);(v>=80?str:v<60?wk:[]).push(`${SBY[k].ar} (${v}%)`)});
+ let h=`<div class="card center"><div class="medal">📋</div><h2>نتيجة اختبار المحاكاة</h2><div style="font-size:40px;font-weight:900;color:var(--pri)">${sc} / ${n}</div><span class="pill ${rate[1]}" style="font-size:18px">${pct}% — ${rate[0]}</span></div>
+ <div class="card"><h3 style="margin-top:0">⏱️ إدارة الوقت</h3><p>الوقت الكلي: <b>${Math.floor(tt/60)}:${String(tt%60).padStart(2,"0")}</b> — متوسط وقت السؤال: <b>${avg} ثانية</b> <span class="pill ${avg<=60?"g":"r"}">${avg<=60?"في حدود الدقيقة 👍":"أبطأ من المطلوب"}</span></p>
+ <p>${slow.length?`⚠️ <b>${slow.length}</b> سؤال أخدوا أكتر من دقيقة. دول غالبًا معلومات مش ثابتة، فبتقعد تفكر فيها. هتلاقيهم متعلّمين بـ 🐢 تحت.`:"ولا سؤال عدّى الدقيقة. سرعتك ممتازة 🚀"}</p>
+ <p class="mut">في الامتحان الحقيقي عندك دقيقة لكل سؤال. لو سؤال وقّفك، علّم عليه وكمّل وارجعله في الآخر.</p></div>
+ <div class="card"><h3 style="margin-top:0">📊 أداءك في كل محطة</h3>`;
+ DATA.stations.forEach(s=>{const p=per[s.id];if(!p)return;const v=Math.round(p.o/p.a*100);h+=`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${s.n}. ${s.ar}</span><b>${p.o}/${p.a}</b></div><div class="bar ${v>=80?"g":v>=60?"y":"r"}"><i style="width:${v}%"></i></div></div>`});
+ h+=`</div><div class="card"><h3 style="margin-top:0">💪 نقط القوة</h3><p>${str.length?str.join("، "):"لسه — كمّل وهتظهر 🌱"}</p><h3>🎯 محتاج تركيز</h3><p>${wk.length?wk.join("، "):"مفيش نقط ضعف واضحة 👑"}</p></div>`;
+ const sw=qs.filter(x=>x.sel!==null&&x.sel!==x.q.a&&x.sure!==false),gr=qs.filter(x=>x.sel===x.q.a&&x.sure===false);
+ h+=`<div class="card"><h3 style="margin-top:0">🧠 متأكد ولا بتخمّن؟</h3><p>⚠️ <b>${sw.length}</b> سؤال غلطت فيهم وإنت متأكد: دول معلومات غلط ثابتة في دماغك، ولازم تصححها الأول.</p><p>🤔 <b>${gr.length}</b> سؤال جاوبتهم صح بس كنت بتخمّن: دخلوا بنك الأغلاط عشان تثبتهم.</p></div>`;
+ const wr=qs.filter(x=>x.sel!==x.q.a||x.t>60);
+ if(wr.length){h+=`<div class="card"><h3 style="margin-top:0">❌🐢 الأسئلة اللي غلطت فيها أو أخدت وقت (${wr.length})</h3><p class="mut">الأغلاط دخلت بنك الأغلاط.</p>`;
+ wr.forEach(x=>{const ok=x.sel===x.q.a;h+=`<div style="border-bottom:1px dashed #ddd;padding:10px 0">${x.t>60?`<span class="pill y">🐢 ${x.t} ثانية</span>`:""}${ok?'<span class="pill g">✓ صح بس أخدت وقت</span>':""}<div class="en" style="font-weight:600">${esc(x.q.q)}</div>
+ ${x.sure!==false&&x.sel!==null?'<span class="pill r">⚠️ كنت متأكد</span>':""}${ok?"":`<div class="en" style="color:var(--bad)">✗ Your answer: ${x.sel===null?"(no answer)":esc(x.q.o[x.sel])}</div>`}<div class="en" style="color:var(--ok)">✓ ${esc(x.q.o[x.q.a])}</div><div class="mut">${esc(x.q.w)}</div><span class="pg">📖 صفحة ${x.q.p}</span></div>`});h+=`</div>`}
+ h+=`<div class="center"><button class="btn green" onclick="report()">🛠️ خطة الشغل في تقريري</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button><button class="btn sec" onclick="map()">🗺️ الخريطة</button></div>`;app.innerHTML=h}
+
+/* ---------- Skills & status ---------- */
+const SK={
+ misc0:0,
+ num:{n:"حفظ أرقام ونسب",i:"🔢",how:"اكتب كل الأرقام والنسب في ورقة واحدة، وسمّعها بصوت عالي من غير ما تبص. كررها 3 مرات في اليوم لحد الامتحان."},
+ seq:{n:"ربط وتسلسل (مسارات وترتيب)",i:"🔗",how:"ارسم المسار أو الترتيب بإيدك من غير ما تبص، وبعدين قارنه بالمخطط في الملف. كرر لحد ما ترسمه صح مرتين ورا بعض."},
+ dir:{n:"استرجاع مباشر للمعلومة",i:"🧠",how:"غطّي الصفحة واسأل نفسك السؤال بصوت عالي، وجاوب من دماغك قبل ما تبص. استخدم بطاقات المحطة وبطاقات أغلاطي."},
+ two:{n:"حفظ من الاتجاهين (الوصف ← الاسم)",i:"🔁",how:"سمّع المعلومة من الناحيتين: من الاسم للوصف، ومن الوصف للاسم. استخدم «بطاقات أغلاطي من الاتجاهين»."},
+ cas:{n:"تطبيق على حالة (سؤال بخطوتين)",i:"🩺",how:"في كل حالة اسأل نفسك سؤالين: الوصف ده بيشاور على إيه؟ وبعدين: المطلوب إيه عنه؟ اربط كل عَرَض بسببه بصوت عالي."},
+ det:{n:"تفاصيل دقيقة («أنهي عبارة صح»)",i:"🔍",how:"افتح الجدول في الصفحة، غطّي عمود وسمّعه، وركّز على الكلمات اللي بتقلب المعنى زي relaxation وcontraction أو only وall."},
+ rec:{n:"استدعاء دقيق للمصطلح",i:"✍️",how:"اكتب المصطلح بالإنجليزي 3 مرات وإنت بتقوله، وبعدين اقفل الملف واكتبه من دماغك."},
+ con:{n:"تمييز المتشابهات",i:"⚖️",how:"اعمل جدول مقارنة صغير بإيدك بين الحاجتين اللي بتتلخبط فيهم، وسمّع الفرق بصوت عالي."},
+ ess:{n:"الإجابة المقالية",i:"📝",how:"اكتب النقط كعناوين بس، وسمّعها بالترتيب، وبعدين اكتب الإجابة كاملة مرة واحدة من غير ما تبص."}
+};
+function skill(q){if(q.t=="essay")return"ess";if(q.t=="diagram")return"seq";if(q.t=="match")return"two";if(q.t=="complete")return"rec";
+ const t=q.q;if(/patient|student|lesion|drug|blocks|frightened/i.test(t)||/بخطوتين/.test(q.h||""))return"cas";if(q.o.filter(o=>/\d/.test(o)).length>=3)return"num";
+ if(/EXCEPT|\bNOT\b|Compared|differ/i.test(t))return"con";if(/Regarding|which is correct/i.test(t))return"det";if(/جالك|اعكس|بالعكس/.test(q.h||""))return"two";return"dir"}
+function qStatus(q){const r=S.q[q.id];if(!r||!r.att)return"none";if(!inBank(q.id))return"solid";if(r.misc)return"misc";if(r.guess)return"guess";return"unk"}
+const ST={misc:{n:"غلط وإنت متأكد",i:"⚠️",c:"r",d:"معلومة غلط ثابتة في دماغك. دي أول حاجة تشتغل عليها: افتح الصفحة، اقرا المعلومة الصح، واكتبها بإيدك جنب الغلط اللي كان في دماغك عشان تفرق بينهم."},
+ unk:{n:"غلط وإنت بتخمّن",i:"❓",c:"y",d:"المعلومة مش موجودة أصلًا. محتاج تذاكرها من الأول: اقرا الصفحة، وبعدين البطاقات، وبعدين بنك الأغلاط."},
+ guess:{n:"صح بس بالتخمين",i:"🤔",c:"y",d:"المعلومة موجودة بس مش ثابتة. ثبّتها بالاستدعاء: سمّعها من غير ما تبص، ومن الاتجاهين."},
+ solid:{n:"ثابتة",i:"✅",c:"g",d:"عرفتها وإنت متأكد. حافظ عليها باختبار محاكاة كل شوية."}};
+function ansText(q){if(q.t=="mcq")return q.o[q.a];if(q.t=="complete")return q.ans[0];if(q.t=="match")return q.items.map(i=>i[0]+" → "+i[1]).join("\n");if(q.t=="diagram")return q.steps.join(" → ");return q.points.map(p=>"• "+p).join("\n")}
+function bankCards(){goTop();const qs=bankAll();let deck=[];
+ qs.forEach(q=>{const a=ansText(q);deck.push({f:q.q,b:a+(q.w?"\n\n"+q.w:""),k:q.t=="complete"?"✍️ أكمل المصطلح":q.t=="match"?"🔗 ربط":q.t=="diagram"?"🔗 ترتيب / مسار":q.t=="essay"?"📝 نقط الإجابة":cardKind(q.q)});
+ if(q.t=="match")deck.push({f:"↩️ Reverse:\n"+shuffle(q.items).map(i=>i[1]+" → ?").join("\n"),b:q.items.map(i=>i[1]+" → "+i[0]).join("\n"),k:"🔁 بالعكس: ربط"});
+ else if(q.t!="essay"&&q.t!="diagram")deck.push({f:"↩️ "+a+"\n\nده إجابة لإيه؟ قول المعلومة كاملة",b:q.q,k:"🔁 بالعكس: قول السؤال"})});
+ app.innerHTML=`<div class="card"><button class="btn sec" onclick="report()">→ التقرير</button> <b>🔁 بطاقات أغلاطي من الاتجاهين</b><p class="mut" style="margin:4px 0">كل غلطة ليها بطاقتين: من السؤال للإجابة، ومن الإجابة للسؤال (↩️).</p></div><div id="body"></div>`;
+ const b=document.getElementById("body");
+ if(!deck.length){b.innerHTML=`<div class="card center"><div class="medal">👑</div><p>مفيش أغلاط في البنك دلوقتي!</p></div>`;return}
+ cardRun(deck,b,`<button class="btn" onclick="bankCards()">🔁 مرة كمان</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button>`)}
+
+/* ---------- Report ---------- */
+function report(){goTop();const str=[],mid=[],wk=[],no=[];
+ let h=guide("report",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>📊 تقرير د. ${esc(S.name)}</h2><p class="mut">النسبة محسوبة من الإجابات اللي من أول محاولة في كل الأسئلة اللي حليتها (المحطات وبنك الأغلاط والمحاكاة).</p>`;
+ DATA.stations.forEach(s=>{const v=stAcc(s.id);const nb=s.qs.filter(q=>inBank(q.id)).length;
+ if(v===null)no.push(s);else if(v>=80)str.push(s);else if(v>=60)mid.push(s);else wk.push(s);
+ h+=`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${s.n}. ${s.ar}</span><b>${v===null?"لسه":v+"%"}</b></div><div class="bar ${v===null?"":v>=80?"g":v>=60?"y":"r"}"><i style="width:${v||0}%"></i></div>${nb?`<span class="mut">📌 ${nb} في بنك الأغلاط</span>`:""}</div>`});
+ const cnt={misc:[],unk:[],guess:[],solid:[]};ALLQ.forEach(q=>{const k=qStatus(q);if(cnt[k])cnt[k].push(q)});
+ h+=`</div><div class="card"><h3 style="margin-top:0">🧠 حالة معلوماتك</h3><p class="mut">على حسب إجاباتك وهل كنت متأكد ولا بتخمّن.</p>`;
+ ["misc","unk","guess","solid"].forEach(k=>{const v=ST[k];h+=`<div class="idea" style="border-right-color:${v.c=="r"?"#dc2626":v.c=="g"?"#16a34a":"#f59e0b"}"><div class="row" style="justify-content:space-between"><b>${v.i} ${v.n}</b><span class="pill ${v.c}">${cnt[k].length} سؤال</span></div><div class="a" style="color:#374151">${v.d}</div></div>`});
+ h+=`</div>`;
+ const sk={};ALLQ.forEach(q=>{const r=S.q[q.id];if(!r||!r.att)return;const k=skill(q);const o=sk[k]||(sk[k]={a:0,o:0});o.a+=r.att;o.o+=r.ok||0});
+ if(Object.keys(sk).length){h+=`<div class="card"><h3 style="margin-top:0">🎯 قوتك وضعفك حسب نوع السؤال</h3><p class="mut">نفس المعلومة بتيجي في الامتحان بأشكال مختلفة. هنا تعرف أنهي شكل بيوقعك.</p>`;
+ Object.keys(sk).sort((x,y)=>sk[x].o/sk[x].a-sk[y].o/sk[y].a).forEach(k=>{const v=Math.round(sk[k].o/sk[k].a*100);h+=`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${SK[k].i} ${SK[k].n}</span><b>${v}%</b></div><div class="bar ${v>=80?"g":v>=60?"y":"r"}"><i style="width:${v}%"></i></div></div>`});
+ h+=`</div>`}
+ const weak=[...cnt.misc,...cnt.unk,...cnt.guess];
+ if(weak.length){const g={};weak.forEach(q=>{const k=skill(q);(g[k]=g[k]||[]).push(q)});
+ h+=`<div class="card"><h3 style="margin-top:0">🛠️ خطة الشغل: تشتغل على إيه وإزاي</h3><p class="mut">نقط ضعفك متقسمة على حسب نوع المهارة اللي محتاجها، ولكل نوع طريقة شغل.</p>`;
+ Object.keys(g).sort((a,b)=>g[b].length-g[a].length).forEach(k=>{const v=SK[k],qs=g[k],m=qs.filter(q=>qStatus(q)=="misc").length;const pages=[...new Set(qs.map(q=>q.p))].sort((a,b)=>a-b);
+ h+=`<div class="idea"><div class="row" style="justify-content:space-between"><b>${v.i} ${v.n}</b><span><span class="pill r">${qs.length}</span>${m?`<span class="pill r">⚠️ ${m} متأكد وغلط</span>`:""}</span></div>
+ <div class="a" style="color:#374151">👈 ${v.how}</div><div style="margin-top:4px"><span class="pg">📖 صفحات: ${pages.join("، ")}</span></div>
+ <details style="margin-top:4px"><summary class="mut" style="cursor:pointer">اعرض الأسئلة</summary>${qs.map(q=>`<div class="en" style="font-size:14.5px;border-bottom:1px dashed #ddd;padding:4px 0">${ST[qStatus(q)].i} ${esc(q.q)}</div>`).join("")}</details></div>`});
+ h+=`<div class="row" style="justify-content:center"><button class="btn" onclick="bankCards()">🔁 بطاقات أغلاطي من الاتجاهين</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button></div></div>`}
+ h+=`<div class="card"><h3 style="margin-top:0">💪 نقط القوة</h3><p>${str.length?str.map(s=>s.ar).join("، "):"لسه — كمّل وهتظهر 🌱"}</p>
+ <h3>🟡 كويس ومحتاج تثبيت</h3><p>${mid.length?mid.map(s=>s.ar).join("، "):"—"}</p>
+ <h3>🎯 نقط الضعف (ابدأ بيها)</h3>${wk.length?wk.map(s=>`<p>• ${s.ar} — راجع <span class="pg">📖 صفحات ${s.pages}</span></p>`).join(""):"<p>مفيش 👑</p>"}
+ ${no.length?`<h3>⏳ لسه ما اتحلتش</h3><p>${no.map(s=>s.ar).join("، ")}</p>`:""}</div>
+ <div class="card"><h3 style="margin-top:0">⏱️ اختبارات المحاكاة</h3>${S.mock.length?S.mock.map((m,k)=>`<div class="row" style="justify-content:space-between"><span>محاولة ${k+1} — ${m.d}</span><b>${m.s}/${m.n} (${m.pct}%)${m.avg!==undefined?` — ⏳ ${m.avg} ث/سؤال`:""}</b></div>`).join(""):"<p class='mut'>لسه ما عملتش اختبار محاكاة.</p>"}</div>
+ <div class="card"><h3 style="margin-top:0">🧭 الخطوة الجاية</h3><p>${cnt.misc.length?`ابدأ بالـ ${cnt.misc.length} معلومة اللي غلطت فيها وإنت متأكد (شوف خطة الشغل فوق)، وبعدين بطاقات أغلاطي من الاتجاهين.`:bankToday().length?`عندك ${bankToday().length} سؤال في بنك الأغلاط متاحين دلوقتي، ابدأ بيهم.`:wk.length?`ابدأ بمراجعة "${wk[0].ar}" من الملف، وبعدين أعد المحطة.`:no.length?`كمّل محطة "${no[0].ar}".`:"اعمل اختبار محاكاة جديد وشوف هتجيب كام 🔥"}</p></div>`;
+ app.innerHTML=h}
+
+/* ---------- Lesson map & review sheet ---------- */
+function lessonMap(){goTop();let h=guide("lmap",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>🗺️ خريطة الدرس</h2><h3 class="en" style="margin:0">${DATA.title}</h3><p class="mut">${DATA.stations.length} محاور. كل محور تحته أهم نقطه بالترتيب.</p>`;
+ DATA.stations.forEach(s=>{h+=`<div class="lm-st"><div class="row" style="justify-content:space-between"><b class="en">${s.n}. ${s.title}</b><span class="pg">📖 ${s.pages}</span></div><div class="mut">${s.ar}</div><ul>${s.ideas.map(i=>`<li>${i[0]}</li>`).join("")}</ul>
+ <div class="row" style="margin-top:6px"><button class="btn sec" onclick="station('${s.id}','ideas')">افتح المحطة ←</button></div></div>`});
+ h+=`</div>`;app.innerHTML=h}
+function sheet(){goTop();let h=`<div class="noprint">${guide("sheet",false)}<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div></div>
+ <div class="card sheet"><h1 class="en" style="margin:0;color:#3730a3">${DATA.title}</h1><div class="mut">ورقة المراجعة — ${DATA.sub}</div>
+ <div class="lm-st" style="margin-top:10px"><b>المحاور:</b><ul>${DATA.stations.map(s=>`<li>${s.n}. ${s.title} — p. ${s.pages}</li>`).join("")}</ul></div>`;
+ DATA.stations.forEach(s=>{h+=`<div class="sheet-st"><h2 class="en">${s.n}. ${s.title}</h2><div class="mut">${s.ar} — 📖 ${s.pages}</div>
+ <ul class="en" style="padding-left:20px">${s.ideas.map(i=>`<li>${i[0]}</li>`).join("")}</ul>${s.diagram}
+ <h3 class="dg">Key Q&A</h3><div class="tblw"><table class="t">${s.cards.map(c=>`<tr><td style="width:45%"><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></div></div>`});
+ h+=`</div>`;app.innerHTML=h}
+
+/* ---------- Certificate ---------- */
+function cert(){goTop();const stars=DATA.stations.reduce((t,s)=>t+((S.st[s.id]||{}).stars||0),0);const master=!bankAll().length;
+ app.innerHTML=`<div class="card noprint"><button class="btn sec" onclick="map()">→ الخريطة</button><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div>
+ <div class="card cert"><div class="medal">${master?"🏅":"🎖️"}</div><h2>شهادة إنجاز</h2><p>تشهد هذه الشهادة بأن الدكتور</p><div class="nm">${esc(S.name)}</div>
+ <p>أنهى جميع محطات مراجعة</p><h3 class="en" style="text-align:center">${DATA.title}</h3><div class="stars" style="font-size:30px">⭐ ${stars} / ${DATA.stations.length*3}</div>
+ ${master?`<p style="font-size:20px;font-weight:800;color:#16a34a">🏅 وسام الإتقان: بنك الأغلاط فاضي!</p>`:`<p class="mut">فاضل ${bankAll().length} سؤال في بنك الأغلاط عشان تاخد وسام الإتقان 🏅</p>`}
+ <p class="mut">${new Date().toLocaleDateString("ar-EG")}</p></div>`;confetti()}
+
+home();
+</script>
+</body>
+</html>
