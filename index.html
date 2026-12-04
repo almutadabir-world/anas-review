@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أولى طب — قصر العيني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;background:linear-gradient(180deg,#eef2ff,#fdf4ff 60%,#ecfeff);background-attachment:fixed;color:#1f2340;font-size:17px;line-height:1.7;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 50px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 22px rgba(80,80,170,.09);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);color:#fff}
+.hero h1{margin:0 0 4px;font-size:26px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;border:2px solid #ddd6fe;background:#fff;border-radius:16px;padding:12px;font-size:17px;font-weight:800;cursor:pointer;color:#5b21b6;font-family:inherit}
+.tabs button.on{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.subj{cursor:pointer;border:2px solid transparent;transition:.2s;text-align:center}
+.subj:hover{border-color:#c4b5fd;transform:translateY(-2px)}
+.subj .ic{font-size:44px}
+.subj .nm{font-weight:800;font-size:19px;direction:ltr}
+a.d{display:block;text-decoration:none;color:inherit;border:2px solid #ede9fe;border-radius:16px;padding:12px 14px;margin:10px 0;transition:.2s;background:#fff}
+a.d:hover{border-color:#a78bfa;transform:translateY(-2px)}
+.en{direction:ltr;text-align:left;font-weight:800;font-size:17.5px}
+.mut{color:#6b7280;font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;justify-content:center}
+a.d .row{justify-content:flex-start}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-weight:700;font-size:13.5px}
+.g{background:#dcfce7;color:#166534}.r{background:#fee2e2;color:#991b1b}.y{background:#fef3c7;color:#92400e}.p{background:#ede9fe;color:#5b21b6}
+.bar{height:10px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#5b5bd6)}
+.soon{border:2px dashed #d1d5db;border-radius:16px;padding:16px;color:#6b7280;text-align:center}
+.btn{border:2px solid #c7d2fe;background:#fff;color:#5b5bd6;border-radius:14px;padding:9px 16px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit}
+details summary{cursor:pointer;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ============================================================
+   قائمة الترمات والمواد والدروس
+   لإضافة درس جديد: انسخ سطر درس موجود وغيّر فيه:
+   file = اسم ملف الداشبورد — title = اسم الدرس — ar = وصف بالعربي
+   key = المفتاح المكتوب في الملف (id) — st = عدد المحطات
+   ============================================================ */
+const TERMS=[
+ {name:"الترم الأول",subjects:[
+  {icon:"🫀",name:"Physiology",ar:"فسيولوجي",lessons:[
+   {file:"Autonomic-Nervous-System.html",title:"Autonomic Nervous System",ar:"الجهاز العصبي اللاإرادي",key:"ans_v1",st:6},
+   {file:"Body-Fluids-and-Plasma-Proteins.html",title:"Body Fluids and Plasma Proteins",ar:"سوائل الجسم وتركيب الدم وبروتينات البلازما",key:"bodyfluids_v1",st:5},
+   {file:"RBCs-and-Erythropoiesis.html",title:"RBCs and Erythropoiesis",ar:"كرات الدم الحمراء والحديد والأنيميا",key:"rbcs_v1",st:6},
+   {file:"Hemostasis-and-Blood-Groups.html",title:"Hemostasis and Blood Groups",ar:"الصفائح والتجلط وفصائل الدم",key:"hemostasis_v1",st:6}
+  ]},
+  {icon:"🧪",name:"Biochemistry",ar:"بايوكيمستري",lessons:[
+   {file:"Amino-Acids.html",title:"Amino Acids",ar:"المحاضرة 1: الأحماض الأمينية",key:"bio01_aminoacids_v1",st:6},
+   {file:"Proteins.html",title:"Proteins",ar:"المحاضرة 2: البروتينات",key:"bio02_proteins_v1",st:4},
+   {file:"Enzymes.html",title:"Enzymes",ar:"المحاضرة 3: الإنزيمات",key:"bio03_enzymes_v1",st:7}
+  ]},
+  {icon:"🦴",name:"Anatomy",ar:"أناتومي",lessons:[]},
+  {icon:"🔬",name:"Histology",ar:"هيستولوجي",lessons:[]}
+ ]},
+ {name:"الترم التاني",subjects:[]}
+];
+
+/* ============================================================ */
+function prog(k){try{return JSON.parse(localStorage.getItem("medrev_"+k))||null}catch(e){return null}}
+function lessonInfo(it){const P=prog(it.key);if(!P)return{started:false,done:0,stars:0,bank:0,pct:0,mock:null,name:""};
+ const st=P.st||{};const done=Object.values(st).filter(x=>x.done).length;const stars=Object.values(st).reduce((a,x)=>a+(x.stars||0),0);
+ const bank=Object.values(P.q||{}).filter(r=>r.wrong&&!r.mastered).length;const mock=P.mock&&P.mock.length?P.mock[P.mock.length-1].pct:null;
+ return{started:true,done,stars,bank,pct:Math.round(done/it.st*100),mock,name:P.name||""}}
+let NAME="";TERMS.forEach(t=>t.subjects.forEach(s=>s.lessons.forEach(l=>{const i=lessonInfo(l);if(i.name)NAME=i.name})));
+const app=document.getElementById("app");
+
+function header(){return `<div class="card hero"><h1>🩺 أولى طب — قصر العيني</h1><div>${NAME?"أهلًا يا دكتور "+NAME+" 👋 — ":""}كل داشبوردات المراجعة في مكان واحد</div></div>`}
+function help(){return `<details class="card" style="background:#fffbeb;border:2px solid #fde68a" ${NAME?"":"open"}><summary>🧭 إزاي تستخدم الصفحة دي؟</summary>
+<ul style="margin:8px 0 0;padding-right:20px"><li>احفظ الصفحة دي عندك (Bookmark أو "Add to Home Screen") عشان تفتحها زي التطبيق.</li>
+<li>اختار الترم، وبعدين المادة، وبعدين الدرس اللي عايز تذاكره.</li>
+<li>تحت كل مادة ودرس هتلاقي تقدمك: المحطات اللي خلصتها، والنجوم، وعدد أسئلة بنك الأغلاط، ونتيجة آخر محاكاة.</li>
+<li>ابدأ بالدرس اللي بنك أغلاطه أكبر، أو اللي لسه ما خلصتهوش.</li></ul></details>`}
+
+function home(ti){ti=ti||0;location.hash="t"+ti;const T=TERMS[ti];
+ let h=header()+help()+`<div class="tabs">${TERMS.map((t,i)=>`<button class="${i==ti?"on":""}" onclick="home(${i})">${t.name}</button>`).join("")}</div>`;
+ if(!T.subjects.length)h+=`<div class="card"><div class="soon">⏳ مواد ${T.name} هتتضاف هنا لما يبدأ</div></div>`;
+ else{h+=`<div class="grid">`;T.subjects.forEach((s,si)=>{let n=s.lessons.length,done=0,bank=0,st=0;
+  s.lessons.forEach(l=>{const i=lessonInfo(l);if(i.started)st++;if(i.pct==100)done++;bank+=i.bank});
+  h+=`<div class="card subj" onclick="subject(${ti},${si})"><div class="ic">${s.icon}</div><div class="nm">${s.name}</div><div class="mut">${s.ar}</div>
+  <div class="row">${n?`<span class="pill p">📚 ${n} درس</span><span class="pill ${done==n?"g":"y"}">✅ ${done}/${n}</span>${bank?`<span class="pill r">📌 ${bank}</span>`:""}`:`<span class="pill p">⏳ قريبًا</span>`}</div>
+  ${n?`<div class="bar"><i style="width:${Math.round(s.lessons.reduce((a,l)=>a+lessonInfo(l).pct,0)/n)}%"></i></div>`:""}</div>`});h+=`</div>`}
+ app.innerHTML=h;window.scrollTo(0,0)}
+
+function subject(ti,si){location.hash="t"+ti+"s"+si;const s=TERMS[ti].subjects[si];
+ let h=header()+`<div class="card"><button class="btn" onclick="home(${ti})">→ رجوع للمواد</button><h2 style="margin:10px 0 0;direction:ltr;text-align:left">${s.icon} ${s.name}</h2><div class="mut">${s.ar} — ${TERMS[ti].name}</div></div>`;
+ if(!s.lessons.length)h+=`<div class="card"><div class="soon">⏳ دروس ${s.ar} هتتضاف هنا قريبًا</div></div>`;
+ else{h+=`<div class="card">`;s.lessons.forEach(it=>{const i=lessonInfo(it);
+  const info=i.started?`<span class="pill ${i.done==it.st?"g":"y"}">✅ ${i.done}/${it.st} محطات</span><span class="pill y">⭐ ${i.stars}/${it.st*3}</span><span class="pill ${i.bank?"r":"g"}">📌 بنك الأغلاط: ${i.bank}</span>${i.mock!==null?`<span class="pill p">⏱️ آخر محاكاة: ${i.mock}%</span>`:""}`:`<span class="pill p">لسه ما بدأتش</span>`;
+  h+=`<a class="d" href="${it.file}"><div class="en">${it.title}</div><div class="mut">${it.ar}</div><div class="row">${info}</div><div class="bar"><i style="width:${i.pct}%"></i></div></a>`});h+=`</div>`}
+ app.innerHTML=h;window.scrollTo(0,0)}
+
+const m=location.hash.match(/t(\d+)(?:s(\d+))?/);
+if(m&&TERMS[+m[1]]){if(m[2]!==undefined&&TERMS[+m[1]].subjects[+m[2]])subject(+m[1],+m[2]);else home(+m[1])}else home(0);
+</script>
+</body>
+</html>

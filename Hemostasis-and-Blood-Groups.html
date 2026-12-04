@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hemostasis and Blood Groups</title>
+<style>
+:root{--pri:#5b5bd6;--pri2:#8b5cf6;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;--txt:#1f2340;--mut:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;background:linear-gradient(180deg,#eef2ff 0%,#fdf4ff 60%,#ecfeff 100%);background-attachment:fixed;color:var(--txt);font-size:17px;line-height:1.75;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 22px rgba(80,80,170,.09);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);color:#fff}
+.hero h1{margin:0 0 4px;font-size:24px}.hero p{margin:0;opacity:.95}
+.en{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.ar{direction:rtl;text-align:right}
+.mut{color:var(--mut);font-size:14.5px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 12px rgba(91,91,214,.3);margin:4px;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fff;color:var(--pri);border:2px solid #c7d2fe;box-shadow:none}
+.btn.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn.orange{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.btn.pink{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.st{cursor:pointer;border:2px solid transparent;transition:.2s;position:relative}
+.st:hover{border-color:#c4b5fd;transform:translateY(-2px)}
+.st .num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.st.done .num{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.stars{font-size:20px;letter-spacing:2px}
+.pg{display:inline-block;background:#fef3c7;color:#92400e;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.bar{height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#5b5bd6);border-radius:8px}
+.bar.g>i{background:linear-gradient(90deg,#22c55e,#16a34a)}.bar.r>i{background:linear-gradient(90deg,#f97316,#dc2626)}.bar.y>i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:110px;border:2px solid #ddd6fe;background:#fff;border-radius:14px;padding:10px;font-size:15.5px;font-weight:700;cursor:pointer;color:#5b21b6;font-family:inherit}
+.tabs button.on{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+.idea{border-right:5px solid #a78bfa;background:#faf5ff;border-radius:12px;padding:10px 14px;margin:8px 0}
+.idea .e{direction:ltr;text-align:left;font-weight:600}
+.idea .a{color:#6d28d9;font-size:14.5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:ltr;margin:10px 0}
+.flow .b{background:#eef2ff;border:2px solid #c7d2fe;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}
+.flow .b small{display:block;font-weight:400;color:#6d28d9;font-size:12.5px}
+.flow .x{color:var(--pri2);font-weight:900;font-size:20px}
+.tblw{overflow-x:auto;margin:10px 0}
+table.t{width:100%;border-collapse:collapse;direction:ltr;font-size:14.5px;min-width:420px}
+table.t th{background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:#3730a3}
+table.t td,table.t th{border:1px solid #ddd6fe;padding:7px 9px;text-align:left;vertical-align:top}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;direction:ltr;margin:10px 0}
+.boxes div{background:#fff7ed;border:2px solid #fed7aa;border-radius:12px;padding:10px;text-align:center;font-weight:700}
+.boxes div small{display:block;font-weight:400;color:#9a3412}
+h3.dg{margin:16px 0 4px;color:#5b21b6;font-size:17px}
+.qhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{background:#ede9fe;color:#5b21b6;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.qtext{direction:ltr;text-align:left;font-size:18px;font-weight:600;margin:6px 0 10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;padding:12px 14px;margin:8px 0;border:2px solid #e5e7eb;border-radius:14px;background:#fff;font-size:16.5px;cursor:pointer;font-family:inherit;color:var(--txt)}
+.opt:hover{border-color:#c4b5fd}
+.opt.sel{border-color:var(--pri);background:#eef2ff}
+.opt.ok{border-color:var(--ok);background:#ecfdf5}
+.opt.bad{border-color:var(--bad);background:#fef2f2}
+.opt b{color:var(--pri);margin-right:6px}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;direction:rtl}
+.fb.ok{background:#ecfdf5;border:2px solid #86efac}
+.fb.bad{background:#fff7ed;border:2px solid #fdba74}
+.fb.show{background:#fef2f2;border:2px solid #fca5a5}
+.fb .big{font-size:18px;font-weight:800}
+input.tx,textarea.tx{width:100%;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #c7d2fe;direction:ltr;text-align:left;font-family:inherit}
+input.name{direction:rtl;text-align:right}
+textarea.tx{min-height:120px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:8px 0;padding:8px;border-radius:12px;background:#f8fafc}
+.mrow .l{flex:1;min-width:150px;font-weight:700}
+select{font-size:15.5px;padding:8px;border-radius:10px;border:2px solid #c7d2fe;max-width:100%;background:#fff;font-family:inherit;direction:ltr}
+select.ok{border-color:var(--ok);background:#ecfdf5}select.bad{border-color:var(--bad);background:#fef2f2}
+.chk{display:flex;gap:10px;align-items:flex-start;direction:ltr;text-align:left;padding:8px;border-radius:10px;background:#f8fafc;margin:6px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:4px;flex:none}
+.fc{perspective:1200px;height:240px;margin:10px 0;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;direction:ltr;font-size:19px;font-weight:600;overflow:auto}
+.fc .front{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff}
+.fc .back{background:#fff;border:3px solid #c4b5fd;transform:rotateY(180deg);color:#3b0764}
+.timer{position:sticky;top:6px;z-index:5;background:#111827;color:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;text-align:center;margin-bottom:10px}
+.timer.low{background:#dc2626}
+.cert{border:6px double #a855f7;background:linear-gradient(135deg,#fffbeb,#fdf4ff);text-align:center;padding:30px 18px}
+.cert h2{font-size:28px;margin:6px 0;color:#7c3aed}
+.cert .nm{font-size:30px;font-weight:900;color:#be185d;margin:10px 0}
+.medal{font-size:64px}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+.center{text-align:center}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:14px;margin:3px}
+.pill.g{background:#dcfce7;color:#166534}.pill.r{background:#fee2e2;color:#991b1b}.pill.y{background:#fef3c7;color:#92400e}
+.navq{display:flex;justify-content:space-between;gap:6px;margin-top:12px;flex-wrap:wrap}
+@media print{.noprint{display:none!important}body{background:#fff}}
+.sheet{background:#fff}
+.sheet-st{border-top:3px solid #a78bfa;padding-top:10px;margin-top:18px}
+.sheet h2{color:#5b21b6;margin:4px 0}
+.sheet table.t{min-width:0;font-size:13.5px}
+.lm-st{border-right:5px solid #a78bfa;background:#faf5ff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.lm-st ul{margin:6px 0 0;padding-left:20px;direction:ltr;text-align:left}
+.lm-st li{margin:3px 0}
+@media print{.sheet-st{page-break-before:always}.sheet-st:first-of-type{page-break-before:auto}.card{box-shadow:none}.wrap{max-width:none;padding:0}}
+
+@media (max-width:520px){body{font-size:16px}.qtext{font-size:17px}.hero h1{font-size:21px}.btn{padding:11px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===================== DATA ===================== */
+function M(p,q,o,a,h,w){return{t:"mcq",p,q,o,a,h,w}}
+function C(p,q,ans,h,w){return{t:"complete",p,q,ans,h,w}}
+function X(p,q,items,h,w){return{t:"match",p,q,items,h,w}}
+function D(p,q,steps,blanks,h,w){return{t:"diagram",p,q,steps,blanks,h,w}}
+function E(p,q,points){return{t:"essay",p,q,points}}
+function P(y,p,q,o,a,h,w){return{t:"mcq",y,p,q,o,a,h,w}}
+
+const DATA={
+id:"hemostasis_v1",
+title:"Hemostasis and Blood Groups",
+sub:"مراجعة الصفائح والإرقاء والتجلط وفصائل الدم ونقل الدم — فسيولوجي (Blood Part II)",
+stations:[
+{ id:"s1", title:"Platelets & Local Vasoconstriction", ar:"الصفائح الدموية والانقباض الموضعي", pages:"1 – 2",
+ideas:[
+["Platelets: small, round/oval, granulated, non-nucleated; 2–4 µ; 200,000–400,000/mm³; life span 8 days.","الصفائح من غير نواة وعمرها 8 أيام."],
+["Production: myeloid stem cells → (thrombopoietin from liver & kidneys) → megakaryocytes → platelets.","الثرومبوبويتين من الكبد والكلية."],
+["70% of platelets circulate in blood, 30% stored in spleen → splenectomy → thrombocytosis.","30% متخزنة في الطحال."],
+["Hemostasis = prevention of blood loss after injury: A) local VC, B) temporary platelet plug (primary), C) blood coagulation (secondary), D) clot dissolution by plasmin + repair by PDGF & VEGF.","4 خطوات للإرقاء."],
+["Local VC is immediate; causes: nervous reflexes (pain receptors), local myogenic contraction (direct trauma), humoral (ADP, serotonin, TXA₂ from platelets), endothelin (injured endothelium).","أسباب الانقباض الموضعي."]
+],
+diagram:`<h3 class="dg">Steps of hemostasis</h3>
+<div class="flow"><div class="b">A. Local VC</div><span class="x">→</span><div class="b">B. Platelet plug<small>primary hemostasis</small></div><span class="x">→</span><div class="b">C. Coagulation<small>secondary — fibrin</small></div><span class="x">→</span><div class="b">D. Clot dissolution<small>plasmin + repair (PDGF, VEGF)</small></div></div>
+<h3 class="dg">Platelet production</h3>
+<div class="flow"><div class="b">Myeloid stem cell</div><span class="x">→</span><div class="b">Megakaryocyte<small>thrombopoietin (liver & kidney)</small></div><span class="x">→</span><div class="b">Platelets<small>70% blood / 30% spleen</small></div></div>
+<div class="boxes"><div>Nervous reflex<small>pain receptors</small></div><div>Myogenic<small>direct trauma</small></div><div>Humoral<small>ADP, serotonin, TXA₂</small></div><div>Endothelin<small>injured endothelium</small></div></div>`,
+cards:[
+["Platelet count","200,000 – 400,000/mm³"],
+["Platelet life span","8 days"],
+["Source of thrombopoietin","Liver & kidneys"],
+["% of platelets stored in spleen","30%"],
+["Effect of splenectomy on platelets","Thrombocytosis (↑ count)"],
+["4 causes of local VC","Nervous reflexes, myogenic, humoral (ADP, serotonin, TXA₂), endothelin"]
+],
+qs:[
+M(1,"The normal platelet count is:",["4–11 thousand/mm³","200,000–400,000/mm³","5 million/mm³","50,000/mm³"],1,"صفحة 1.","200,000–400,000."),
+M(1,"The life span of platelets is:",["8 days","120 days","30 days","1 day"],0,"صفحة 1.","8 أيام. والـ RBCs 120 يوم."),
+M(1,"Thrombopoietin is produced by:",["Bone marrow","Liver & kidneys","Spleen","Platelets"],1,"Steps of production.","الكبد والكلية."),
+M(1,"Splenectomy leads to thrombocytosis because:",["Spleen produces platelets","30% of platelets are normally stored in the spleen","Spleen produces thrombopoietin","Platelets live longer"],1,"آخر سطر في صفحة 1.","الطحال بيخزن 30% من الصفائح."),
+M(1,"Platelets are formed from:",["Lymphoid stem cells","Megakaryocytes","Monocytes","Reticulocytes"],1,"Steps of production.","Myeloid stem cells → megakaryocytes → platelets."),
+M(2,"Conversion of the temporary platelet plug into a definitive clot by fibrin threads is called:",["Primary hemostasis","Secondary hemostasis (coagulation)","Fibrinolysis","Vasoconstriction"],1,"المرة دي الوصف جالك وإنت تقول الاسم.","Secondary hemostasis. والـ platelet plug هو الـ primary."),
+M(2,"Repair of the vascular endothelium after injury is by:",["Thromboxane A₂","PDGF & VEGF released from platelets","Plasmin","Fibrinogen"],1,"خطوة D.","PDGF وVEGF."),
+M(2,"Endothelin, which causes local VC, is secreted from:",["Platelets","Injured endothelial cells","Pain receptors","Smooth muscle"],1,"السبب الرابع.","Endothelin من الـ endothelium المجروح."),
+M(2,"Humoral substances causing local VC after injury include all EXCEPT:",["ADP","Serotonin","Thromboxane A₂","Prostacyclin"],3,"السبب التالت.","ADP وserotonin وTXA₂. والـ prostacyclin بيعمل VD."),
+M(2,"Local myogenic contraction of an injured vessel is caused by:",["Pain receptor stimulation","Direct trauma to smooth muscle","Endothelin","ADP"],1,"السبب التاني.","Direct trauma للعضلات الملساء."),
+M(1,"Regarding platelets, which is correct?",["Nucleated cells","Size 2–4 µ, non-nucleated, granulated","Life span 120 days","All stored in spleen"],1,"صفحة 1.","من غير نواة، 2–4 ميكرون، عمرها 8 أيام."),
+X(2,"Match each cause of local VC with its source:",[["Nervous reflex","Pain receptors in subendothelial layer"],["Myogenic contraction","Direct trauma to smooth muscle"],["Serotonin & TXA₂","Platelets"],["Endothelin","Injured endothelial cells"]],"صفحة 2.","تمام."),
+C(1,"The cells in bone marrow that give rise to platelets are ________.",["megakaryocytes","megakaryocyte"],"صفحة 1.","Megakaryocytes."),
+E(2,"Mention the steps of hemostasis and the causes of local vasoconstriction.",["Local VC → temporary platelet plug (primary) → coagulation (secondary) → clot dissolution by plasmin & repair (PDGF, VEGF)","VC causes: nervous reflexes from pain receptors","Local myogenic contraction from direct trauma","Humoral: ADP, serotonin, TXA₂ from platelets","Endothelin from injured endothelium"])
+]},
+
+{ id:"s2", title:"Temporary Platelet Plug (Primary Hemostasis)", ar:"السدادة الصفائحية المؤقتة", pages:"3 – 4",
+ideas:[
+["1) Adhesion: via glycoprotein receptors to exposed subendothelial collagen & von Willebrand factor (vWF from endothelium; in subendothelium & in plasma bound to factor VIII).","الالتصاق بالكولاجين وvWF."],
+["2) Activation (enhanced by ADP, thrombin): swell, change shape, pseudopodia, release granules.","التنشيط."],
+["3) Release reaction (Ca²⁺-dependent): dense granules (non-protein): Ca²⁺, ADP, serotonin. Alpha granules (proteins): fibrinogen, factor V, vWF, XIII, PDGF, PAF.","Dense = مش بروتين، Alpha = بروتين."],
+["Arachidonic acid → (COX) → prostaglandin → TXA₂ (platelets): VC, ↑ release, ↑ aggregation | prostacyclin (healthy endothelium): VD, ↓ release, ↓ aggregation → keeps plug localized.","الثرومبوكسان ضد البروستاسيكلين."],
+["Aspirin inhibits COX; endothelium makes new COX within hours, platelets cannot → small daily dose ↓ clots & prevents myocardial infarction.","الأسبرين بيأثر على الصفائح أكتر."],
+["4) Aggregation by PAF, ADP, TXA₂ — fibrinogen bridges receptors on adjacent platelets; self-propagating. 5) Procoagulant: PF3 (phospholipid). 6) Irreversible fusion by ADP, thrombin, enzymes.","التجمع بيكمل نفسه."]
+],
+diagram:`<h3 class="dg">Steps of platelet plug</h3>
+<div class="flow"><div class="b">1. Adhesion<small>collagen + vWF</small></div><span class="x">→</span><div class="b">2. Activation<small>ADP, thrombin</small></div><span class="x">→</span><div class="b">3. Release<small>Ca²⁺-dependent</small></div><span class="x">→</span><div class="b">4. Aggregation<small>PAF, ADP, TXA₂</small></div><span class="x">→</span><div class="b">5. PF3<small>procoagulant</small></div><span class="x">→</span><div class="b">6. Irreversible fusion</div></div>
+<div class="tblw"><table class="t"><tr><th>Dense granules (non-protein)</th><th>Alpha granules (proteins)</th></tr>
+<tr><td>Ca²⁺, ADP, serotonin</td><td>Fibrinogen, factor V, vWF, factor XIII, PDGF, PAF</td></tr></table></div>
+<h3 class="dg">Arachidonic acid pathway</h3>
+<div class="flow"><div class="b">Membrane phospholipids</div><span class="x">→</span><div class="b">Arachidonic acid</div><span class="x">→</span><div class="b">Prostaglandin<small>COX (aspirin blocks)</small></div></div>
+<div class="tblw"><table class="t"><tr><th>Thromboxane A₂ (platelets)</th><th>Prostacyclin (healthy endothelium)</th></tr>
+<tr><td>VC, ↑ release, ↑ aggregation</td><td>VD, ↓ release, ↓ aggregation</td></tr></table></div>`,
+cards:[
+["Platelet adhesion is to","Subendothelial collagen & von Willebrand factor"],
+["Source of von Willebrand factor","Endothelial cells (in plasma bound to factor VIII)"],
+["Contents of dense granules","Ca²⁺, ADP, serotonin (non-protein)"],
+["Contents of alpha granules","Fibrinogen, V, vWF, XIII, PDGF, PAF (proteins)"],
+["Why does aspirin affect platelets more than endothelium?","Endothelium makes new COX within hours; platelets cannot"],
+["Bridge between platelets in aggregation","Fibrinogen"]
+],
+qs:[
+M(3,"Platelets adhere to exposed subendothelial collagen via glycoprotein receptors and:",["Prostacyclin","von Willebrand factor","Plasmin","Heparin"],1,"خطوة 1. Platelet adhesion.","Collagen وvon Willebrand factor."),
+M(3,"Von Willebrand factor is formed by:",["Platelets only","Endothelial cells","Liver","Mast cells"],1,"تعريف vWF.","Endothelial cells، وفي البلازما بيكون مربوط بـ factor VIII."),
+M(3,"The platelet release reaction is dependent on:",["Vitamin K","Ca²⁺","Heparin","Plasmin"],1,"عنوان خطوة 3.","Ca²⁺-dependent."),
+M(3,"Dense granules of platelets contain:",["Fibrinogen & factor V","Ca²⁺, ADP & serotonin","PDGF & PAF","vWF & factor XIII"],1,"Dense = non-protein.","Ca²⁺ وADP وserotonin."),
+M(3,"Platelet-derived growth factor (PDGF) is present in the:",["Dense granules","Alpha granules","Mitochondria","Plasma"],1,"PDGF بروتين ولا لأ؟","Alpha granules (البروتينات)."),
+M(3,"Thromboxane A₂ produced by platelets causes:",["VD & inhibition of aggregation","VC, ↑ platelet release & aggregation","Fibrinolysis","Anticoagulation"],1,"جدول الـ arachidonic pathway.","TXA₂: VC و↑ release و↑ aggregation."),
+M(3,"Prostacyclin is produced by ____ and causes ____:",["Platelets / VC","Healthy endothelium / VD & ↓ aggregation","Liver / clotting","Mast cells / VC"],1,"العمود التاني.","Prostacyclin من الـ endothelium السليم: VD و↓ aggregation."),
+M(4,"The balance between prostacyclin and TXA₂ is important to:",["Increase bleeding","Keep the platelet plug localized and prevent clot spread to healthy areas","Activate factor XII","Remove calcium"],1,"أول سطر في صفحة 4.","بتحصر السدادة في مكان الإصابة."),
+M(4,"A patient takes a small daily dose of aspirin to prevent myocardial infarction. Aspirin is more effective on platelets because:",["Platelets have more COX","Endothelial cells can produce new COX within hours but platelets cannot","Aspirin stimulates prostacyclin only","Platelets lack TXA₂"],1,"سؤال بخطوتين: مين يقدر يعمل COX جديد؟","الـ endothelium بيعوّض الـ COX، والصفائح لأ."),
+M(4,"During platelet aggregation, the bridge between receptors on adjacent platelets is:",["vWF","Fibrinogen","Collagen","Thrombin"],1,"خطوة 4.","Fibrinogen."),
+M(4,"Platelet aggregation is stimulated by:",["Prostacyclin & NO","PAF, ADP & TXA₂","Heparin","Plasmin"],1,"خطوة 4.","PAF وADP وTXA₂."),
+M(4,"Platelet factor 3 (PF3) is a ____ that ____:",["Protein / causes VC","Phospholipid / provides surface for activation of clotting factors","Enzyme / lyses fibrin","Hormone / produces platelets"],1,"خطوة 5.","PF3 phospholipid بيعمل سطح لتنشيط عوامل التجلط."),
+M(3,"Swelling, change of shape and putting out pseudopodia occur during platelet:",["Adhesion","Activation","Aggregation","Fusion"],1,"المرة دي الوصف جالك وإنت تقول الخطوة.","Activation."),
+M(3,"The enzyme inhibited by aspirin is:",["Phospholipase","Cyclooxygenase (COX)","Thromboxane synthase","Prostacyclin synthase"],1,"الرسمة في صفحة 3.","Cyclooxygenase."),
+D(3,"Complete the steps of the platelet plug:",["Adhesion","Activation","Release reaction","Aggregation","Procoagulant activity (PF3)","Irreversible fusion"],[1,3,5],"الخطوات 1 لـ 6.","Adhesion → Activation → Release → Aggregation → PF3 → Fusion."),
+X(3,"Match each substance with its granule:",[["Serotonin","Dense granules"],["ADP","Dense granules"],["Fibrinogen","Alpha granules"],["PDGF","Alpha granules"],["Calcium","Dense granules"]],"Dense = non-protein, Alpha = protein.","ممتاز."),
+C(4,"Platelet aggregation is a self-________ process ending in platelet plug formation.",["propagating"],"خطوة 4.","Self-propagating."),
+E(3,"Compare thromboxane A₂ and prostacyclin.",["TXA₂: from platelets (thromboxane synthase); prostacyclin: from healthy endothelium (prostacyclin synthase)","TXA₂: VC, stimulates platelet release & aggregation","Prostacyclin: VD, inhibits release & aggregation","Balance keeps plug localized; aspirin inhibits COX (endothelium recovers, platelets cannot)"])
+]},
+
+{ id:"s3", title:"Blood Coagulation (Secondary Hemostasis)", ar:"تجلط الدم", pages:"5 – 6",
+ideas:[
+["Clotting factors: plasma proteins (mainly globulins) formed by liver, inactive proteolytic enzymes → cascade.","عوامل التجلط بتتعمل في الكبد."],
+["Groups: fibrinogen group (I, V, VIII, XIII) activated by thrombin; prothrombin group (II, VII, IX, X) need vitamin K; contact group (XI, XII) activated by contact with negative charge.","3 مجموعات لعوامل التجلط."],
+["Intrinsic (in vivo & in vitro): XII → XIIa (HMW kininogen, kallikrein) → XIa → IXa; IXa + VIIIa + PL + Ca²⁺ → activate X.","المسار الداخلي."],
+["Extrinsic (in vivo only): tissue trauma → tissue thromboplastin (TPL) → activates VII; TPL + VIIa + Ca²⁺ → activate IX & X.","المسار الخارجي."],
+["Common: Xa + PL + Ca²⁺ + Va = prothrombin activator → thrombin → fibrinogen → fibrin monomers → loose mesh → tight mesh by XIII (fibrin stabilizing factor, activated by thrombin + Ca²⁺).","المسار المشترك."],
+["Ca²⁺ required for all reactions except first 2 steps of intrinsic. Extrinsic rapid (15 sec), intrinsic slow (1–6 min); thrombin activates VIII & V → vicious circle.","الكالسيوم مطلوب في كل الخطوات تقريبًا."]
+],
+diagram:`<h3 class="dg">Groups of clotting factors</h3>
+<div class="tblw"><table class="t"><tr><th>Fibrinogen group</th><th>Prothrombin group</th><th>Contact group</th></tr>
+<tr><td>I, V, VIII, XIII</td><td>II, VII, IX, X</td><td>XI, XII</td></tr>
+<tr><td>Activated by thrombin</td><td>Need vitamin K</td><td>Activated by contact with −ve charge</td></tr></table></div>
+<h3 class="dg">Intrinsic pathway</h3>
+<div class="flow"><div class="b">XII → XIIa</div><span class="x">→</span><div class="b">XIa</div><span class="x">→</span><div class="b">IXa<small>+ VIIIa + PL + Ca²⁺</small></div><span class="x">→</span><div class="b">Xa</div></div>
+<h3 class="dg">Extrinsic pathway</h3>
+<div class="flow"><div class="b">Tissue trauma</div><span class="x">→</span><div class="b">Thromboplastin</div><span class="x">→</span><div class="b">VIIa<small>+ Ca²⁺</small></div><span class="x">→</span><div class="b">IX & X</div></div>
+<h3 class="dg">Common pathway</h3>
+<div class="flow"><div class="b">Xa + Va + PL + Ca²⁺<small>prothrombin activator</small></div><span class="x">→</span><div class="b">Thrombin</div><span class="x">→</span><div class="b">Fibrin monomers</div><span class="x">→</span><div class="b">Loose mesh</div><span class="x">→</span><div class="b">Tight mesh<small>XIII + Ca²⁺</small></div></div>`,
+cards:[
+["Vitamin K-dependent factors","II, VII, IX, X (+ protein C & S)"],
+["Factors activated by thrombin","I, V, VIII, XIII (fibrinogen group)"],
+["Contact group factors","XI, XII"],
+["Prothrombin activator","Xa + Va + phospholipid + Ca²⁺"],
+["Fibrin stabilizing factor","Factor XIII (activated by thrombin + Ca²⁺)"],
+["Speed: extrinsic vs intrinsic","Extrinsic 15 sec — intrinsic 1–6 min"]
+],
+qs:[
+M(5,"Clotting factors that need vitamin K for their synthesis in the liver are:",["I, V, VIII, XIII","II, VII, IX, X","XI, XII","III, IV"],1,"جدول المجموعات.","Prothrombin group: II, VII, IX, X."),
+M(5,"Factors I, V, VIII and XIII are:",["Activated by contact","Activated by thrombin","Vitamin K-dependent","Formed by platelets only"],1,"اعكس المعلومة.","Fibrinogen group، بيتنشطوا بالـ thrombin."),
+M(5,"The intrinsic pathway begins with activation of factor:",["VII","X","XII","XIII"],2,"أول خطوة في Intrinsic.","XII → XIIa."),
+M(5,"The extrinsic pathway is initiated by:",["Contact with glass","Release of tissue thromboplastin after tissue trauma","Activation of XII","Platelet factor 3"],1,"B. Extrinsic pathway.","Tissue thromboplastin بيطلع من النسيج المجروح."),
+M(5,"Blood clotting in a glass test tube occurs through:",["Extrinsic pathway only","Intrinsic pathway (contact with −ve charged surface)","Neither","Fibrinolysis"],1,"أنهي مسار بيحصل in vitro؟","Intrinsic بيحصل in vivo وin vitro، والـ extrinsic in vivo بس."),
+M(5,"The prothrombin activator is formed of:",["XIIa + XIa","Xa + Va + phospholipid + Ca²⁺","Thrombin + fibrinogen","VIIa + TPL"],1,"خطوة 5 في Intrinsic.","Xa + Va + PL + Ca²⁺."),
+M(5,"Factor XIII converts:",["Prothrombin to thrombin","Loose fibrin mesh into tight mesh","Fibrinogen to fibrin","Plasminogen to plasmin"],1,"Common pathway.","XIII = fibrin stabilizing factor."),
+M(5,"Calcium ions are required for all clotting reactions EXCEPT:",["Activation of X","The first 2 steps of the intrinsic pathway","Action of XIII","Prothrombin activation"],1,"N.B. في آخر صفحة 5.","أول خطوتين في الـ intrinsic بس."),
+M(6,"The extrinsic system is ____ compared to the intrinsic system:",["Slower (1–6 min)","Rapid (15 sec) & extensive","Equal in speed","Absent in vivo"],1,"Interaction between two systems.","الخارجي 15 ثانية، والداخلي 1–6 دقايق."),
+M(5,"Thrombin activates factor VIII by:",["Binding calcium","Separating it from vWF","Adding vitamin K","Phosphorylation"],1,"خطوة 4 في Intrinsic.","بيفصله عن الـ vWF."),
+M(5,"Clotting factors are mainly:",["Albumins formed by kidney","Globulins formed by liver","Lipids from platelets","Hormones"],1,"أول سطر في صفحة 5.","Globulins من الكبد، وenzymes غير نشطة."),
+M(6,"The interaction of the two systems where thrombin activates VIII & V leads to:",["Stopping coagulation","A vicious circle causing more clotting","Fibrinolysis","Platelet destruction"],1,"نقطة 4 في صفحة 6.","Vicious circle → تجلط أكتر."),
+M(5,"Accelerators of factor XII activation are:",["Vitamin K & calcium","HMW kininogen & plasma kallikrein","Heparin & antithrombin","TXA₂ & ADP"],1,"خطوة 1 في Intrinsic.","HMW kininogen وkallikrein."),
+D(5,"Complete the intrinsic pathway sequence:",["XII","XI","IX","X","Prothrombin → Thrombin","Fibrinogen → Fibrin"],[1,2,3],"Intrinsic pathway.","XII → XI → IX → X → thrombin → fibrin."),
+X(5,"Match each factor with its group:",[["Factor II","Prothrombin group"],["Factor VII","Prothrombin group"],["Factor V","Fibrinogen group"],["Factor XIII","Fibrinogen group"],["Factor XII","Contact group"]],"جدول المجموعات.","تمام."),
+C(5,"Factor XIII is called fibrin ________ factor.",["stabilizing","stabilising"],"Common pathway.","Fibrin stabilizing factor."),
+E(5,"Describe the mechanism of blood coagulation.",["Intrinsic (in vivo & vitro): XII → XI → IX; IXa + VIIIa + PL + Ca²⁺ → X","Extrinsic (in vivo): tissue thromboplastin → VII; TPL + VIIa + Ca²⁺ → IX & X","Common: Xa + Va + PL + Ca²⁺ = prothrombin activator → thrombin","Thrombin: fibrinogen → fibrin monomers → loose mesh → tight mesh by XIII + Ca²⁺","Ca²⁺ needed except first 2 intrinsic steps; extrinsic rapid (15 s), intrinsic slow (1–6 min)"])
+]},
+
+{ id:"s4", title:"Anticlotting Mechanisms & Anticoagulants", ar:"آليات منع التجلط ومضادات التجلط", pages:"7 – 9",
+ideas:[
+["Healthy endothelium: barrier, smooth & negatively charged (repels platelets & factors), produces NO & prostacyclin, expresses thrombomodulin, produces TPA.","البطانة السليمة بتمنع التجلط."],
+["Heparin (small amounts) + antithrombin III → inactivate IX, X, XI, XII. Liver inactivates activated factors. Normal flow (stasis → thrombosis). Prostacyclin/TXA₂ balance.","باقي آليات منع التجلط."],
+["Fibrinolytic system: thrombin + thrombomodulin (all endothelium except cerebral microcirculation) → activates protein C (+ protein S) → inactivates V & VIII, inactivates TPA inhibitor, ↑ plasmin.","البروتين C."],
+["Plasmin lyses fibrin & fibrinogen → FDP (inhibit thrombin). Streptokinase & urokinase = fibrinolytics; rDNA human TPA within 6 h after MI.","البلازمين بيدوّب الجلطة."],
+["In vitro anticoagulants: oxalate (precipitates Ca²⁺), citrate (deionizes Ca²⁺ — used in transfusion), silicon-coated tubes, heparin.","مضادات التجلط بره الجسم."],
+["Heparin: mast cells & basophils, via antithrombin III, in vivo & vitro, rapid, short, injection, antidote protamine sulphate. Dicumarol: plant, competes with vitamin K (↓ II, VII, IX, X, C, S), in vivo only, slow, long, oral, antidote vitamin K.","الهيبارين ضد الديكومارول."]
+],
+diagram:`<h3 class="dg">Protein C pathway</h3>
+<div class="flow"><div class="b">Thrombin + thrombomodulin</div><span class="x">→</span><div class="b">Protein C<small>+ protein S</small></div><span class="x">→</span><div class="b">Inactivate V & VIII</div><div class="b">Inactivate TPA inhibitor → ↑ plasmin</div></div>
+<div class="flow"><div class="b">Plasmin</div><span class="x">→</span><div class="b">Lyses fibrin & fibrinogen</div><span class="x">→</span><div class="b">FDP<small>inhibit thrombin</small></div></div>
+<h3 class="dg">Heparin vs Dicumarol</h3>
+<div class="tblw"><table class="t"><tr><th></th><th>Heparin</th><th>Dicumarol</th></tr>
+<tr><td>Origin</td><td>Mast cells & basophils</td><td>Plant</td></tr>
+<tr><td>Action</td><td>With antithrombin III → blocks IXa, Xa, XIa, XIIa</td><td>Competes with vitamin K → ↓ II, VII, IX, X, C, S</td></tr>
+<tr><td>Site</td><td>In vivo & in vitro</td><td>In vivo only</td></tr>
+<tr><td>Onset / duration</td><td>Rapid / short</td><td>Slow / long</td></tr>
+<tr><td>Route</td><td>Injection</td><td>Oral</td></tr>
+<tr><td>Antidote</td><td>Protamine sulphate 1%</td><td>Vitamin K</td></tr></table></div>
+<div class="boxes"><div>Oxalate<small>precipitates Ca²⁺</small></div><div>Citrate<small>deionizes Ca²⁺ (transfusion)</small></div><div>Silicon tubes<small>no XII / platelet activation</small></div></div>`,
+cards:[
+["Heparin acts by","Facilitating antithrombin III → blocks IXa, Xa, XIa, XIIa"],
+["Antidote of heparin","Protamine sulphate 1%"],
+["Antidote of dicumarol","Vitamin K"],
+["Anticoagulant used in blood transfusion","Citrate (deionizes Ca²⁺)"],
+["Protein C (with protein S) inactivates","Factors V & VIII"],
+["Human TPA is given","Within 6 hours after myocardial infarction"]
+],
+qs:[
+M(7,"Heparin acts as an anticoagulant by:",["Removing calcium","Combining with antithrombin III to inactivate IX, X, XI & XII","Competing with vitamin K","Lysing fibrin"],1,"نقطة 2 في صفحة 7.","Heparin + antithrombin III."),
+M(7,"Thrombomodulin–thrombin complex activates:",["Factor X","Protein C","Plasminogen directly","Factor XIII"],1,"Fibrinolytic system — b.","Protein C مع الـ cofactor بتاعه protein S."),
+M(7,"Activated protein C inactivates:",["Factors IX & X","Factors V & VIII","Fibrinogen","Platelets"],1,"نقطة b.","V وVIII."),
+M(7,"Thrombomodulin is expressed by all endothelial cells EXCEPT those of:",["Coronary arteries","Cerebral microcirculation","Skin","Kidney"],1,"نقطة a.","Cerebral microcirculation."),
+M(7,"Plasmin (fibrinolysin) lyses fibrin and fibrinogen into FDP, which:",["Stimulate thrombin","Inhibit thrombin","Activate platelets","Activate factor XII"],1,"نقطة c.","FDP بتثبط الـ thrombin."),
+M(7,"A patient arrives 3 hours after onset of myocardial infarction. The drug given to lyse the coronary clot is:",["Vitamin K","Human tissue plasminogen activator (TPA)","Protamine sulphate","Calcium"],1,"سؤال بخطوتين: محتاجين نحلل الجلطة.","TPA خلال 6 ساعات من بداية الـ MI."),
+M(9,"Citrate prevents clotting of blood used for transfusion by:",["Precipitating Ca²⁺ as salt","Deionizing Ca²⁺","Activating antithrombin","Inhibiting vitamin K"],1,"A. In vitro anticoagulants.","Citrate بيعمل deionization، والـ oxalate بيرسّب الكالسيوم."),
+M(9,"Silicon-coated (unwettable) tubes prevent clotting by:",["Removing calcium","Preventing activation of factor XII & platelets","Binding antithrombin","Lysing fibrin"],1,"نقطة 2 في In vitro.","بتمنع تنشيط XII والصفائح."),
+M(9,"Dicumarol acts by:",["Facilitating antithrombin III","Competitive inhibition of vitamin K","Removing calcium","Activating plasmin"],1,"جدول Heparin vs Dicumarol.","بينافس فيتامين K فيقلل II, VII, IX, X, C, S."),
+M(9,"An anticoagulant that acts both in vivo and in vitro, with rapid onset and given by injection, is:",["Dicumarol","Heparin","Oxalate","Citrate"],1,"المرة دي الوصف جالك وإنت تقول الاسم.","Heparin."),
+M(9,"A patient on heparin develops bleeding. The antidote is:",["Vitamin K","Protamine sulphate","Calcium","Plasmin"],1,"صف Antidote.","Protamine sulphate 1% للهيبارين، وvitamin K للديكومارول."),
+M(9,"Dicumarol is characterized by being:",["Effective in vitro","Rapid in onset","Given orally with long duration, effective only in vivo","Neutralized by protamine"],2,"العمود التاني.","Oral، long، slow، in vivo only."),
+M(7,"Prolonged bed rest after operations can lead to thrombosis because:",["Heparin increases","Stasis of blood allows intravascular clotting","Platelets decrease","Liver inactivates factors"],1,"نقطة 4.","الركود بيسمح بالتجلط جوه الأوعية."),
+M(7,"The healthy endothelium prevents clotting by all of the following EXCEPT:",["Being smooth and negatively charged","Producing NO and prostacyclin","Expressing thrombomodulin","Releasing thromboxane A₂"],3,"نقطة 1.","TXA₂ من الصفائح وبيساعد التجلط."),
+M(7,"Streptokinase and urokinase are:",["Anticoagulants acting on vitamin K","Fibrinolytic substances (bacterial enzymes)","Clotting factors","Platelet activators"],1,"N.B. في صفحة 7.","Fibrinolytic substances."),
+X(9,"Match each anticoagulant with its mechanism:",[["Oxalate","Precipitates Ca²⁺"],["Citrate","Deionizes Ca²⁺"],["Heparin","Facilitates antithrombin III"],["Dicumarol","Competes with vitamin K"]],"صفحة 9.","ممتاز."),
+C(9,"The antidote of dicumarol is vitamin ____.",["k"],"جدول Heparin vs Dicumarol.","Vitamin K."),
+E(9,"Compare heparin and dicumarol.",["Origin: mast cells & basophils vs plant","Action: facilitates antithrombin III vs competitive inhibition of vitamin K","Site: in vivo & vitro vs in vivo only","Onset/duration: rapid & short vs slow & long","Route: injection vs oral","Antidote: protamine sulphate vs vitamin K (both: blood transfusion)"])
+]},
+
+{ id:"s5", title:"Abnormalities of Hemostasis & Hemostatic Tests", ar:"اضطرابات الإرقاء واختباراته", pages:"10 – 11",
+ideas:[
+["Thrombocytopenic purpura: platelets < 50,000/mm³ or defective function (thrombasthenia) → petechiae + prolonged bleeding time.","نقص الصفائح بيطول زمن النزف."],
+["Vitamin K deficiency (fat-soluble, made by intestinal bacteria; needed for II, VII, IX, X, C, S): newborn (no flora), prolonged antibiotics, bile duct obstruction → prolonged clotting time.","نقص فيتامين K بيطول زمن التجلط."],
+["Hemophilia: sex-linked recessive (X chromosome), carried by females to sons; A = VIII (85%, classic), B = IX (10%), C = XI (5%); bleeding into joints after minor trauma; prolonged clotting time.","الهيموفيليا."],
+["Thromboembolic conditions: slow flow (bed rest, varicose veins), rough endothelium (atherosclerosis).","أسباب الجلطات."],
+["DIC: widespread clotting + bleeding (consumption of platelets & factors); due to massive thromboplastin from necrotic tissue (retained dead fetus, septicemia, shock).","تجلط منتشر مع نزيف."],
+["Tests: bleeding time 1–3 min (platelets); coagulation time 3–10 min; prothrombin time 15 s (extrinsic — VII; ↑ in vit K deficiency); APTT 30–40 s (intrinsic — VIII, IX, XI, XII; ↑ in hemophilia).","اختبارات الإرقاء."]
+],
+diagram:`<h3 class="dg">Hemostatic tests</h3>
+<div class="tblw"><table class="t"><tr><th>Test</th><th>Measures</th><th>Normal</th><th>Prolonged in</th></tr>
+<tr><td>Bleeding time</td><td>Time for bleeding to stop without clotting</td><td>1–3 min</td><td>↓ platelet count / function</td></tr>
+<tr><td>Coagulation time</td><td>Time for blood to clot</td><td>3–10 min</td><td>Vit K deficiency, hemophilia, liver disease</td></tr>
+<tr><td>Prothrombin time</td><td>Extrinsic pathway (VII)</td><td>15 sec</td><td>Vitamin K deficiency</td></tr>
+<tr><td>APTT</td><td>Intrinsic pathway (VIII, IX, XI, XII)</td><td>30–40 sec</td><td>Hemophilia</td></tr></table></div>
+<h3 class="dg">Hemophilia (X-linked recessive)</h3>
+<div class="boxes"><div>A — VIII<small>85% (classic)</small></div><div>B — IX<small>10%</small></div><div>C — XI<small>5%</small></div></div>`,
+cards:[
+["Platelet count in thrombocytopenic purpura","< 50,000/mm³"],
+["Test prolonged in thrombocytopenia","Bleeding time"],
+["Hemophilia A","Absence of factor VIII — 85% (classic)"],
+["Inheritance of hemophilia","Sex-linked recessive (X chromosome)"],
+["Normal prothrombin time & what it tests","15 sec — extrinsic pathway (VII)"],
+["Normal APTT & what it tests","30–40 sec — intrinsic pathway; prolonged in hemophilia"]
+],
+qs:[
+M(10,"Thrombocytopenic purpura occurs when platelet count falls below:",["150,000/mm³","100,000/mm³","50,000/mm³","10,000/mm³"],2,"أول نقطة في صفحة 10.","< 50,000/mm³."),
+M(10,"Thrombocytopenic purpura causes prolongation of:",["Clotting time","Bleeding time","Prothrombin time","APTT"],1,"آخر سطر في نقطة 1.","Bleeding time، لأن الصفائح هي اللي بتوقف النزف الأول."),
+M(10,"Defective platelet function with normal count is called:",["Thrombocytopenia","Thrombasthenia","Hemophilia","Thrombocytosis"],1,"المرة دي الوصف جالك وإنت تقول الاسم.","Thrombasthenia."),
+M(10,"A newborn infant develops bleeding. The most likely cause is vitamin K deficiency due to:",["Dietary deficiency","Absence of intestinal bacterial flora","Liver failure","Hemophilia"],1,"سؤال بخطوتين: فيتامين K بيتعمل فين؟","المولود لسه معندوش بكتيريا في الأمعاء."),
+M(10,"Obstruction of the bile duct causes vitamin K deficiency because:",["Bile destroys vitamin K","Bile is needed for absorption of vitamin K (fat-soluble)","Bile produces vitamin K","Liver stops"],1,"Causes of deficiency.","فيتامين K بيدوب في الدهون، ومحتاج المرارة عشان يتمتص."),
+M(10,"Hemophilia A is due to absence of factor:",["VIII","IX","XI","VII"],0,"3 types.","A = VIII (85%)، وB = IX، وC = XI."),
+M(10,"Hemophilia is inherited as:",["Autosomal dominant","Sex-linked recessive","Autosomal recessive","Sex-linked dominant"],1,"أول سطر في Hemophilia.","Sex-linked recessive على X، والستات بتنقله لولادها."),
+M(10,"A boy bleeds into his knee joint after minor trauma; bleeding time is normal and clotting time is prolonged. The likely diagnosis is:",["Thrombocytopenic purpura","Hemophilia","Vitamin C deficiency","Thrombasthenia"],1,"سؤال بخطوتين: نزيف في المفاصل ولد مع clotting time طويل.","Hemophilia."),
+M(11,"Disseminated intravascular coagulation (DIC) may result from:",["Vitamin K excess","Retention of a dead fetus in the uterus for weeks","Hemophilia","Aspirin"],1,"C- Conditions…","Thromboplastin كتير من نسيج ميت: dead fetus، septicemia، shock."),
+M(11,"Bleeding in DIC is due to:",["Vitamin K deficiency","Consumption of platelets & clotting factors","Excess heparin","Absent factor VIII"],1,"نقطة 2 في DIC.","التجلط المنتشر بيستهلك الصفائح والعوامل."),
+M(11,"The prothrombin time tests the:",["Intrinsic pathway","Extrinsic pathway (factor VII)","Platelet function","Fibrinolysis"],1,"جدول الاختبارات.","PT = extrinsic (VII)، وAPTT = intrinsic."),
+M(11,"APTT is prolonged in:",["Thrombocytopenia","Hemophilia","Aspirin intake","Polycythemia"],1,"جدول الاختبارات.","APTT للمسار الداخلي، فبيطول في الهيموفيليا."),
+M(11,"The normal bleeding time is:",["1–3 minutes","3–10 minutes","15 seconds","30–40 seconds"],0,"جدول الاختبارات.","1–3 دقايق. والـ coagulation time 3–10."),
+M(10,"All of the following predispose to thromboembolic conditions EXCEPT:",["Prolonged bed rest","Varicose veins","Atherosclerosis","Hemophilia"],3,"B- Conditions → excessive intravascular clotting.","الهيموفيليا بتعمل نزيف مش جلطات."),
+M(11,"The normal prothrombin time is:",["15 seconds","30–40 seconds","1–3 minutes","3–10 minutes"],0,"جدول الاختبارات.","15 ثانية."),
+X(11,"Match each test with what it measures:",[["Bleeding time","Platelet count & function"],["Prothrombin time","Extrinsic pathway (VII)"],["APTT","Intrinsic pathway"],["Coagulation time","Extrinsic & intrinsic systems"]],"جدول Hemostatic tests.","ممتاز."),
+X(10,"Match each hemophilia type with the missing factor:",[["Hemophilia A","Factor VIII"],["Hemophilia B","Factor IX"],["Hemophilia C","Factor XI"]],"3 types.","تمام."),
+C(10,"Hemophilia A (classic) represents ____ % of cases (write the number).",["85"],"3 types.","85%."),
+E(10,"Mention conditions causing excessive bleeding.",["Thrombocytopenic purpura: platelets < 50,000 or thrombasthenia → petechiae, ↑ bleeding time","Vitamin K deficiency: newborn, antibiotics, bile duct obstruction → ↑ clotting time","Hemophilia: X-linked recessive; A (VIII 85%), B (IX 10%), C (XI 5%) → joint bleeding, ↑ clotting time","DIC: consumption of platelets & factors"])
+]},
+
+{ id:"s6", title:"Blood Groups & Blood Transfusion", ar:"فصائل الدم ونقل الدم", pages:"12 – 15",
+ideas:[
+["ABO: A (antigen A, anti-B, 40%), B (antigen B, anti-A, 10%), AB (A+B, no antibodies — universal recipient, 5%), O (no antigen, anti-A + anti-B — universal donor, 45%).","فصائل ABO."],
+["Rh (D factor): Rh+ 85%, Rh− 15%. Anti-D is not naturally present — formed only in Rh− after receiving Rh+ blood (sensitization).","الأجسام المضادة لـ Rh مش موجودة طبيعيًا."],
+["Universal donor = O−ve (no antigens); universal recipient = AB+ve (no antibodies). Cross matching: recipient serum + donor RBCs.","المعطي والمستقبل العام."],
+["Donor RBCs vs recipient plasma matters more: donor antibodies are diluted in the large recipient volume. Medico-legal: excludes (not proves) paternity.","ليه خلايا المتبرع أهم."],
+["Erythroblastosis fetalis: Rh− mother + Rh+ fetus → sensitization at delivery → anti-D (IgG) crosses placenta in next pregnancy → hemolysis: anemia, jaundice, kernicterus, or stillbirth. ABO doesn't affect fetus (IgM).","مرض المولود بسبب Rh."],
+["Prevention: anti-D within 72 h of delivery, at abortion/APH/amniocentesis, and at 28 weeks; contraindicated if already sensitized (+ve indirect Coombs). Treatment: exchange transfusion, phototherapy.","الوقاية بالـ Anti-D."],
+["Incompatible transfusion: clumping → blocked capillaries (backache, joint & anginal pain); hemolysis → histamine (VD → shock), K⁺ (hyperkalemia → arrhythmia), Hb (jaundice; acid hematin blocks tubules → renal failure). Stored blood ≤ 3 weeks at 4°C.","مضاعفات نقل دم غير متوافق."]
+],
+diagram:`<h3 class="dg">ABO system</h3>
+<div class="tblw"><table class="t"><tr><th></th><th>A</th><th>B</th><th>AB</th><th>O</th></tr>
+<tr><td>Genotype</td><td>AA / AO</td><td>BB / BO</td><td>AB</td><td>OO</td></tr>
+<tr><td>Antigen</td><td>A</td><td>B</td><td>A + B</td><td>None (universal donor)</td></tr>
+<tr><td>Antibody</td><td>Anti-B</td><td>Anti-A</td><td>None (universal recipient)</td><td>Anti-A + anti-B</td></tr>
+<tr><td>%</td><td>40%</td><td>10%</td><td>5%</td><td>45%</td></tr>
+<tr><td>Donate to</td><td>A, AB</td><td>B, AB</td><td>AB</td><td>All</td></tr>
+<tr><td>Receive from</td><td>A, O</td><td>B, O</td><td>All</td><td>O</td></tr></table></div>
+<h3 class="dg">Erythroblastosis fetalis</h3>
+<div class="flow"><div class="b">Rh− mother + Rh+ fetus</div><span class="x">→</span><div class="b">Delivery: fetal RBCs enter mother</div><span class="x">→</span><div class="b">Anti-D (IgG)</div><span class="x">→</span><div class="b">Next pregnancy: crosses placenta</div><span class="x">→</span><div class="b">Fetal hemolysis</div></div>
+<h3 class="dg">Free Hb after incompatible transfusion</h3>
+<div class="boxes"><div>Histamine<small>VD → shock</small></div><div>K⁺<small>hyperkalemia → arrhythmia</small></div><div>Hb<small>jaundice + renal failure</small></div><div>Clumping<small>backache, anginal pain</small></div></div>`,
+cards:[
+["Universal donor","O −ve (no antigens on RBCs)"],
+["Universal recipient","AB +ve (no antibodies in plasma)"],
+["Percentage of Rh+ people","85%"],
+["When is anti-D present?","Only in Rh− person after receiving Rh+ blood (sensitized)"],
+["Anti-D prophylaxis timing","Within 72 h of delivery; at abortion/APH/amniocentesis; at 28 weeks"],
+["Why ABO incompatibility doesn't affect the fetus","ABO antibodies are IgM — can't cross placenta"]
+],
+qs:[
+M(12,"A person with blood group A has:",["A antigen and anti-A","A antigen and anti-B","B antigen and anti-A","No antigens"],1,"جدول ABO.","Group A: antigen A وanti-B."),
+M(12,"The most common ABO blood group is:",["A (40%)","B (10%)","AB (5%)","O (45%)"],3,"صف %.","O 45%، وبعدها A 40%."),
+M(13,"The universal recipient is:",["O −ve","O +ve","AB +ve","AB −ve"],2,"نقطة 5 في صفحة 13.","AB+ve لأن مفيش antibodies في البلازما."),
+M(13,"Group O −ve is called the universal donor because:",["Its plasma has no antibodies","Its RBCs carry no antigens","It is the most common","It has anti-D"],1,"المرة دي الإجابة جالك وإنت تقول السبب.","مفيش antigens على الكرات."),
+M(12,"Anti-D agglutinins are present in:",["All Rh+ persons","All Rh− persons naturally","Rh− persons only after receiving Rh+ blood","Group O persons"],2,"جدول Rh.","Anti-D مش طبيعي، بيتكوّن بس بعد sensitization."),
+M(12,"Blood showing agglutination with anti-A and anti-D but not with anti-B is:",["B +ve","A +ve","AB −ve","O +ve"],1,"سؤال بخطوتين: أنهي antigens موجودة؟","Agglutination مع anti-A = A، ومع anti-D = Rh+."),
+M(13,"In cross matching before transfusion, we mix:",["Donor serum with recipient RBCs","Recipient serum with donor RBCs","Donor and recipient plasma","Recipient RBCs with anti-D"],1,"Importance of the test.","Recipient serum (antibodies) + donor RBCs."),
+M(13,"Reaction between donor RBCs and recipient plasma is more important than donor plasma with recipient RBCs because:",["Donor RBCs are fewer","Donor antibodies are diluted in the large volume of recipient blood","Recipient has no antibodies","Donor plasma is removed"],1,"نقطة 8.","أجسام المتبرع المضادة بتتخفف في دم المستقبل."),
+M(13,"Blood grouping is used medico-legally to:",["Prove paternity","Exclude (not prove) paternity","Identify the exact father","Determine sex"],1,"نقطة 7.","بتنفي بس، لأن ناس كتير ليهم نفس الفصيلة."),
+M(14,"Erythroblastosis fetalis may occur in:",["1st baby of Rh+ mother","2nd Rh+ baby of a non-sensitized Rh− mother married to Rh+ male","Rh− baby of Rh+ mother","Any ABO incompatibility"],1,"Under which conditions…","التاني لأم Rh− وأب Rh+. والأول ممكن لو الأم اتعرضت قبل كده."),
+M(14,"An Rh− mother has just delivered an Rh+ baby (first pregnancy, non-sensitized). To prevent erythroblastosis in the next pregnancy she should receive:",["Rh+ blood","Anti-D immunoglobulin within 72 hours","Vitamin K","Exchange transfusion"],1,"سؤال بخطوتين: إيه اللي يمنع تكوين anti-D؟","Anti-D خلال 72 ساعة عشان يعادل الـ D antigen قبل ما مناعتها تشتغل."),
+M(14,"Anti-D prophylaxis is contraindicated in a woman who:",["Is Rh− and non-sensitized","Is already sensitized (positive indirect Coombs test)","Had an abortion","Is at 28 weeks of pregnancy"],1,"Anti-D prophylaxis is contraindicated in…","لو عندها anti-D بالفعل (positive indirect Coombs) أو عندها طفل اتأثر قبل كده."),
+M(14,"ABO incompatibility between mother and fetus does not cause fetal complications because ABO antibodies are:",["IgG","IgM and cannot cross the placenta","Absent in mothers","Destroyed by the placenta"],1,"آخر سطر في صفحة 14.","IgM مش بيعدي المشيمة."),
+M(14,"Kernicterus in erythroblastosis fetalis is due to:",["Anemia","Bilirubin crossing the blood brain barrier","Heart failure","Infection"],1,"Manifestations.","البيليروبين بيعدي للمخ."),
+M(15,"Hyperkalemia after incompatible blood transfusion results from:",["Histamine release","Release of K⁺ from hemolyzed RBCs","Kidney failure only","Citrate"],1,"Complications B-2.","الكرات المتكسرة بتطلع K⁺ → arrhythmia."),
+M(15,"Shock after incompatible transfusion is due to:",["K⁺","Histamine release → VD → ↓ ABP","Bilirubin","Air embolism"],1,"Complications B-1.","Histamine → VD → shock."),
+M(15,"Renal failure after incompatible transfusion is caused by:",["Histamine","Hb filtered by glomeruli forming acid hematin that blocks tubules","Hyperkalemia","Clumping in coronaries"],1,"Complications B-3.","Acid hematin بيسد الـ tubules."),
+M(15,"Blood for transfusion should not be stored for more than ____ at 4°C:",["3 days","1 week","3 weeks","3 months"],2,"Precautions — 4.","3 أسابيع."),
+M(13,"Agglutination differs from rouleaux formation in that agglutination is:",["Simple adhesion of RBCs","Antigen–antibody reaction resulting in hemolysis","Reversible stacking","Normal finding"],1,"نقطة 9.","Agglutination = antigen-antibody، وRouleaux = التصاق بس."),
+X(12,"Match each blood group with its plasma antibodies:",[["Group A","Anti-B"],["Group B","Anti-A"],["Group AB","None"],["Group O","Anti-A + anti-B"]],"جدول ABO.","ممتاز."),
+X(15,"Match each complication of incompatible transfusion with its cause:",[["Shock","Histamine → VD"],["Cardiac arrhythmia","Hyperkalemia"],["Jaundice","Bilirubin from Hb"],["Anginal pain","Clumping blocks coronaries"],["Renal failure","Acid hematin blocks tubules"]],"صفحة 15.","تمام."),
+C(14,"Anti-D immunoglobulin should be given within ____ hours of delivery (write the number).",["72"],"Prevention B.","72 ساعة."),
+E(14,"Discuss erythroblastosis fetalis: cause, manifestations, prevention and treatment.",["Cause: Rh− mother + Rh+ fetus; fetal RBCs enter maternal blood at delivery → anti-D (IgG)","Next pregnancy: anti-D crosses placenta → agglutination & hemolysis of fetal RBCs","Manifestations: anemia, jaundice, kernicterus, or stillbirth","Prevention: Rh− female never receives Rh+ blood; anti-D within 72 h of delivery, at abortion/APH/amniocentesis, at 28 weeks; not if already sensitized","Treatment: exchange transfusion, phototherapy"])
+]}
+]};
+
+/* ===================== ENGINE ===================== */
+const KEY="medrev_"+DATA.id;
+const SESSION=Date.now();
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.st=S.st||{};S.q=S.q||{};S.mock=S.mock||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+DATA.stations.forEach(s=>s.qs.forEach((q,i)=>{q.id=s.id+"-"+i;q.sid=s.id}));
+const ALLQ=DATA.stations.flatMap(s=>s.qs);
+const SBY={};DATA.stations.forEach((s,i)=>{SBY[s.id]=s;s.n=i+1});
+const app=document.getElementById("app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const PRAISE=["عاش يا دكتور! 👏","برافو عليك! إجابة دكتور بجد 🩺","كده الدكتور الشرير مش هيعرف يوقعك 😎","ممتاز! المعلومة دي ثبتت 💪","تحفة! كمّل كده 🌟","الله ينور! 🔥","صح الصح ✅ إنت جاهز"];
+const RETRY=["قربت… فكر تاني 🤔","لأ، ركّز في التفاصيل وجرب كمان مرة","مش دي، بس إنت قادر 💪 حاول تاني"];
+const SHOWN=["مش مشكلة خالص، السؤال ده دخل بنك أغلاطك وهيرجعلك لحد ما يثبت 📌","ولا يهمك، الغلط هنا أحسن من الامتحان. اتسجل في بنك الأغلاط 📌"];
+const TYPE={mcq:"اختار الإجابة",complete:"أكمل (اكتب الكلمة)",match:"وصّل",diagram:"أكمل المخطط",essay:"سؤال مقالي قصير"};
+
+function qr(id){return S.q[id]||(S.q[id]={att:0,ok:0})}
+function record(q,ok,sure){if(sure===undefined)sure=true;const r=qr(q.id);r.att=(r.att||0)+1;if(ok)r.ok=(r.ok||0)+1;
+ if(ok&&sure){r.misc=0;if(r.wrong&&!r.mastered){r.okS=r.okS||[];if(!r.okS.includes(SESSION))r.okS.push(SESSION);if(r.okS.length>=2)r.mastered=true}}
+ else if(ok&&!sure){r.wrong=(r.wrong||0)+1;r.guess=(r.guess||0)+1;r.okS=[];r.mastered=false}
+ else{r.wrong=(r.wrong||0)+1;r.okS=[];r.mastered=false;if(sure)r.misc=(r.misc||0)+1}save()}
+const inBank=id=>{const r=S.q[id];return !!(r&&r.wrong&&!r.mastered)};
+const bankAll=()=>ALLQ.filter(q=>inBank(q.id));
+const bankToday=()=>bankAll().filter(q=>!((S.q[q.id].okS||[]).includes(SESSION)));
+function stAcc(sid){let a=0,o=0;SBY[sid].qs.forEach(q=>{const r=S.q[q.id];if(r&&r.att){a+=r.att;o+=r.ok||0}});return a?Math.round(o/a*100):null}
+function confetti(){const e=["🎉","⭐","✨","🩺","💜","🌟","🎊"];for(let i=0;i<26;i++){const s=document.createElement("span");s.className="conf";s.textContent=pick(e);s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function normal(s){return String(s).toLowerCase().replace(/[\s'’`\-–_.,]/g,"")}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return m[a.length][b.length]}
+
+/* ---------- Guides ---------- */
+const GUIDE={
+ map:["🧭 إزاي تستخدم الداشبورد؟","الهدف: إنك تطلّع المعلومة من دماغك بدقة، بكل الأشكال اللي ممكن تيجي بيها في الامتحان، وتعرف نقط ضعفك وتشتغل عليها لحد ما تثبت.",["امشي على المحطات بالترتيب. في كل محطة: الأفكار والمخططات ← البطاقات ← الأسئلة.","كل سؤال تغلط فيه أو تجاوبه بالتخمين بيدخل «بنك أغلاطي». راجعه كل يوم.","لما تخلص المحطات اعمل «اختبار محاكاة» بالوقت.","افتح «تقريري» عشان تعرف تشتغل على إيه وإزاي."]],
+ ideas:["💡 الأفكار والمخططات","الهدف: تشوف خلاصة المحطة كلها قبل ما تتسأل فيها.",["اقرا كل فكرة بالإنجليزي، والسطر العربي تحتها بيوضحها.","ركّز في المخططات والجداول، معظم الأسئلة جاية منها.","مش لازم تحفظ هنا. ده تمهيد، وكمان مرجع ترجعله لما تغلط.","لو حاجة مش واضحة، افتح الملف على الصفحات المكتوبة فوق."]],
+ cards:["🃏 البطاقات","الهدف: تدرّب نفسك تطلّع المعلومة من دماغك (استدعاء) وتقيس نفسك بدقة.",["فوق كل بطاقة مكتوب المطلوب في ظهرها: تعريف، سبب، رقم، عدّد، مقارنة، مكان… عشان تعرف بتدوّر على إيه.","اكتب اللي فاكره في المربع (أو قوله بصوت عالي) قبل ما تقلب.","العدّاد بيحسب وقت تفكيرك: أخضر لحد 30 ثانية، وبعدها أصفر، وبعد الدقيقة أحمر.","بعد ما تقلب قارن وقيّم نفسك بأمانة: كاملة، ناقصة، معرفتهاش. الناقصة والمش معروفة بيرجعولك تاني.","«البطاقات الأساسية» أهم المعلومات، و«كل البطاقات» فيها كمان كل أسئلة المحطة كبطاقات."]],
+ quiz:["📝 الأسئلة","الهدف: تتسأل في نفس المعلومة بأشكال مختلفة زي الامتحان: مباشر، ومن الاتجاه العكسي، وحالة مريض، و«أنهي عبارة صح»، وأرقام، ومسارات.",["قبل ما تعرف الإجابة اختار «متأكد» أو «بخمّن» بأمانة. ده اللي بيكشف المعلومات الغلط اللي ثابتة في دماغك.","لو غلطت: هيديك تلميح ورقم الصفحة. ارجع للصفحة فعلًا قبل ما تجاوب تاني.","لو غلطت مرتين: الإجابة الصح هتظهر، والسؤال يدخل بنك الأغلاط.","النجوم على حسب إجاباتك الصح من أول مرة: 90% = 3 نجوم، 70% = نجمتين."]],
+ bank:["📌 بنك أغلاطي","الهدف: تشتغل على أغلاطك بس، لحد ما تتأكد إنها ثبتت فعلًا.",["فيه الأسئلة اللي غلطت فيها، واللي جاوبتها صح بالتخمين.","السؤال بيخرج لما تجاوبه صح وإنت متأكد، في جلستين مختلفتين (النهارده ومرة بعدين).","«بطاقات أغلاطي من الاتجاهين» بتسمّعلك كل غلطة من السؤال للإجابة ومن الإجابة للسؤال.","راجع البنك كل يوم لحد ما يفضى."]],
+ mock:["⏱️ اختبار المحاكاة","الهدف: تتدرب على الامتحان الحقيقي: دقيقة لكل سؤال، ومن غير أي مساعدة.",["فوق هتلاقي الوقت الكلي، ووقت السؤال اللي إنت فيه. لو عدّى دقيقة بيبقى أحمر.","لو سؤال واخد وقت، علّم «بخمّن» وكمّل، وارجعله في الآخر.","في النتيجة هتعرف درجتك، ومتوسط وقتك، والأسئلة اللي أخدت فيها وقت أكتر من دقيقة.","الأغلاط بتدخل بنك الأغلاط لوحدها."]],
+ lmap:["🗺️ خريطة الدرس","الهدف: تشوف الدرس كله مترتب في دماغك: محاور رئيسية، وتحت كل محور أهم النقط، عشان المعلومة تدخل مترتبة وتعرف تستدعيها.",["ابدأ بيها قبل المحطات، وارجعلها بعد ما تخلص.","جرّب تقفل الشاشة وتقول المحاور بالترتيب من دماغك، وبعدين قول نقط كل محور.","لو محور منهم مش واضح، ادخل محطته من الخريطة الرئيسية."]],
+ sheet:["🖨️ ورقة المراجعة","الهدف: خلاصة الدرس كله في ورق تطبعه أو تحفظه PDF، وتبص فيه قبل الامتحان.",["اضغط «طباعة / حفظ PDF». كل محطة بتبدأ في صفحة جديدة.","فيها: الأفكار الرئيسية، والجداول والمخططات، وأهم الأسئلة بإجاباتها.","استخدمها للمراجعة السريعة، مش بدل الأسئلة."]],
+ report:["📊 تقريري","الهدف: تعرف إنت فين، وتشتغل على إيه، وإزاي.",["«حالة معلوماتك»: المعلومات الثابتة، واللي محتاجة تثبيت، والغلط اللي إنت متأكد منه.","«حسب نوع السؤال»: أنهي شكل سؤال بيوقعك.","«خطة الشغل»: نقط ضعفك متقسمة على حسب طريقة المذاكرة (حفظ، استدعاء، ربط، من الاتجاهين…)، ومع كل واحدة الطريقة والصفحات.","ابدأ دايمًا بـ ⚠️ «غلط وإنت متأكد»."]]
+};
+function guide(k,open){const g=GUIDE[k];return `<details class="card" style="background:#fffbeb;border:2px solid #fde68a" ${open?"open":""}><summary style="cursor:pointer;font-weight:800">${g[0]} — إزاي أستخدم الجزء ده؟</summary><p style="margin:8px 0 4px"><b>🎯 ${g[1]}</b></p><ul style="margin:0;padding-right:20px">${g[2].map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
+
+/* ---------- Home / Name ---------- */
+function home(){
+ if(!S.name){app.innerHTML=`<div class="card hero"><h1 class="en">🩺 ${DATA.title}</h1><p>${DATA.sub}</p></div>
+ <div class="card center"><div class="medal">👋</div><h2>أهلًا يا دكتور!</h2><p>اكتب اسمك عشان نبدأ الرحلة</p>
+ <input class="tx name" id="nm" placeholder="اسمك" maxlength="40"><br><br><button class="btn" id="go">يلا نبدأ 🚀</button></div>`;
+ document.getElementById("go").onclick=()=>{const v=document.getElementById("nm").value.trim();if(!v)return;S.name=v;save();home()};return}
+ map();
+}
+
+/* ---------- Map ---------- */
+function map(){goTop();
+ const done=DATA.stations.filter(s=>S.st[s.id]&&S.st[s.id].done).length;
+ const stars=DATA.stations.reduce((t,s)=>t+((S.st[s.id]||{}).stars||0),0);
+ const bank=bankAll().length,all=done===DATA.stations.length;
+ let h=`<div class="card hero"><h1 class="en">🩺 ${DATA.title}</h1><p>أهلًا يا دكتور <b>${esc(S.name)}</b> — ${DATA.sub}</p>
+ <div style="margin-top:10px" class="row"><span class="pill" style="background:#ffffff33;color:#fff">⭐ ${stars} / ${DATA.stations.length*3}</span><span class="pill" style="background:#ffffff33;color:#fff">✅ ${done} / ${DATA.stations.length} محطات</span><span class="pill" style="background:#ffffff33;color:#fff">📌 بنك الأغلاط: ${bank}</span></div>
+ <div class="bar" style="margin-top:10px;background:#ffffff44"><i style="width:${done/DATA.stations.length*100}%;background:#fff"></i></div></div>
+${guide("map",!done)}
+ <div class="card"><div class="row" style="justify-content:center">
+ <button class="btn orange" onclick="bankView()">📌 بنك أغلاطي (${bank})</button>
+ <button class="btn pink" onclick="mockIntro()">⏱️ اختبار محاكاة</button>
+ <button class="btn green" onclick="report()">📊 تقريري</button>
+ <button class="btn" onclick="lessonMap()">🗺️ خريطة الدرس</button>
+ <button class="btn sec" onclick="sheet()">🖨️ ورقة المراجعة</button>
+ <button class="btn" ${all?"":"disabled"} onclick="cert()">🏅 الشهادة</button><a class="btn sec" href="index.html" style="text-decoration:none">🏠 أولى طب</a></div>
+ <p class="mut center" style="margin:6px 0 0">كل محطة فيها: الأفكار والمخططات ← البطاقات ← الأسئلة. الشهادة بتتفتح لما تخلص كل المحطات.</p></div>
+ <div class="grid">`;
+ DATA.stations.forEach(s=>{const st=S.st[s.id]||{};const acc=stAcc(s.id);const nb=s.qs.filter(q=>inBank(q.id)).length;
+ h+=`<div class="card st ${st.done?"done":""}" onclick="station('${s.id}')"><div class="row" style="justify-content:space-between"><span class="num">${s.n}</span><span class="stars">${"⭐".repeat(st.stars||0)}${"☆".repeat(3-(st.stars||0))}</span></div>
+ <div class="en" style="font-weight:800;margin-top:6px">${s.title}</div><div class="mut">${s.ar}</div>
+ <div style="margin-top:6px"><span class="pg">📖 صفحات ${s.pages}</span> ${nb?`<span class="pill r">📌 ${nb}</span>`:""} ${acc!==null?`<span class="pill ${acc>=80?"g":acc>=60?"y":"r"}">${acc}%</span>`:""}</div></div>`});
+ h+=`</div><div class="card noprint"><b>💾 حفظ التقدم</b><p class="mut" style="margin:4px 0">التقدم بيتحفظ لوحده على الجهاز ده. لو هتنقل لجهاز تاني أو هتمسح بيانات المتصفح، نزّل ملف التقدم الأول.</p>
+ <div class="row"><button class="btn sec" onclick="exportP()">⬇️ تنزيل ملف التقدم</button><label class="btn sec">⬆️ استرجاع التقدم<input type="file" accept=".json" style="display:none" onchange="importP(this)"></label><button class="btn sec" onclick="rename()">✏️ تغيير الاسم</button></div></div>`;
+ app.innerHTML=h;
+}
+function rename(){const v=prompt("اكتب اسمك",S.name||"");if(v&&v.trim()){S.name=v.trim();save();map()}}
+function exportP(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progress-"+DATA.id+".json";a.click()}
+function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.q){S=d;S.st=S.st||{};S.mock=S.mock||[];save();map()}}catch(e){alert("الملف ده مش ملف تقدم صحيح")}};r.readAsText(f)}
+
+/* ---------- Station ---------- */
+function station(sid,tab){goTop();tab=tab||"ideas";const s=SBY[sid];
+ let h=`<div class="card"><div class="row" style="justify-content:space-between"><button class="btn sec" onclick="map()">→ الخريطة</button><span class="pg">📖 راجع صفحات ${s.pages} في الملف</span></div>
+ <h2 class="en" style="margin:8px 0 0">${s.n}. ${s.title}</h2><div class="mut">${s.ar}</div></div>
+ <div class="tabs"><button class="${tab=="ideas"?"on":""}" onclick="station('${sid}','ideas')">💡 الأفكار والمخططات</button><button class="${tab=="cards"?"on":""}" onclick="station('${sid}','cards')">🃏 البطاقات</button><button class="${tab=="quiz"?"on":""}" onclick="station('${sid}','quiz')">📝 الأسئلة</button></div><div id="body"></div>`;
+ app.innerHTML=h;const b=document.getElementById("body");
+ if(tab=="ideas"){b.innerHTML=guide("ideas",s.n==1&&!S.st[s.id])+`<div class="card"><h3 style="margin-top:0">💡 الأفكار الرئيسية</h3>${s.ideas.map(i=>`<div class="idea"><div class="e">${i[0]}</div><div class="a">${i[1]}</div></div>`).join("")}</div>
+ <div class="card"><h3 style="margin-top:0">🗺️ المخططات</h3>${s.diagram}</div><div class="center"><button class="btn" onclick="station('${sid}','cards')">يلا على البطاقات 🃏</button></div>`}
+ else if(tab=="cards"){b.insertAdjacentHTML("beforebegin",guide("cards",s.n==1&&!S.st[s.id]));cards(s,b)}else{b.insertAdjacentHTML("beforebegin",guide("quiz",s.n==1&&!S.st[s.id]));quiz(s.qs.slice().sort((a,b)=>(a.t=="essay")-(b.t=="essay")),"station",b,s)}
+}
+
+/* ---------- Flashcards ---------- */
+function cardKind(f){
+ if(/patient|case|diagnos|presents|develops/i.test(f))return"🩺 تشخيص / حالة";
+ if(/^Why|cause of|because|reason|How does|How is|How are/i.test(f))return"❓ تعليل / سبب / آلية";
+ if(/ vs |compare|differ|versus/i.test(f))return"⚖️ مقارنة / فرق";
+ if(/^Define|^Meaning|^What is|is called|^Term|definition/i.test(f))return"📖 تعريف";
+ if(/\b(is|are) an?$/i.test(f.trim())||/belongs to|classified as|is classified|class of|is an example of|example of|type of|kind of|is a:|is an:|is the:/i.test(f))return"🏷️ تصنيف / نوع";
+ if(/\b(number|value|count|how many|concentration|level|life span|ratio|requirements?|diameter|normal|percentage|duration)\b|%|°C|temperature/i.test(f)||/\bpH\b/.test(f))return"🔢 رقم / قيمة";
+ if(/^(Two|Three|Four|Five|2 |3 |4 |5 |6 )|examples|types|causes|factors|contents|effects|steps|classes|forms|conditions|signs|organs|include|list/i.test(f))return"📋 عدّد / أمثلة";
+ if(/site|source|origin|located|formed in|produced by|arise|relay|nucleus|found in|where/i.test(f))return"📍 مكان / مصدر";
+ if(/function|action|role|effect|acts|inhibits|activates|used|stimulat/i.test(f))return"⚙️ وظيفة / تأثير";
+ if(/____|______/.test(f))return"✍️ أكمل المصطلح";
+ return"💡 معلومة / اسم";}
+function qCards(qs){return qs.filter(q=>(q.t=="mcq"||q.t=="complete")&&!/EXCEPT|\bNOT\b|INCORRECT|which is correct|Regarding|following statements|which of the following is correct/i.test(q.q)).map(q=>({f:q.q,b:(q.t=="mcq"?q.o[q.a]:q.ans[0])+(q.w?"\n\n"+q.w:""),k:q.t=="complete"?"✍️ أكمل المصطلح":cardKind(q.q)}))}
+let CT=null;
+function cardRun(deck,b,again){deck=shuffle(deck);const total=deck.length;let res={full:0,part:0,no:0},times=[],weak=[],seen=new Set();
+ function draw(){clearInterval(CT);if(!deck.length){const avg=times.length?Math.round(times.reduce((x,y)=>x+y,0)/times.length):0;
+  if(res.full>=total*0.8)confetti();
+  b.innerHTML=`<div class="card center"><div class="medal">🎯</div><h3>خلصت البطاقات!</h3>
+  <div class="row" style="justify-content:center"><span class="pill g">✅ افتكرتها كاملة: ${res.full}</span><span class="pill y">🟡 ناقصة: ${res.part}</span><span class="pill r">❌ معرفتهاش: ${res.no}</span></div>
+  <p>من أول مرة، من ${total} بطاقة. ومتوسط وقت التفكير ${avg} ثانية.</p>
+  ${weak.length?`<p class="mut">${weak.length} بطاقة ما افتكرتهاش كاملة من أول مرة. أعدهم دلوقتي لحد ما يثبتوا.</p><button class="btn orange" id="rw">🔁 أعيد البطاقات دي بس (${weak.length})</button>`:"<p>كله ثابت! 👑</p>"}
+  <div class="row" style="justify-content:center;margin-top:6px">${again||""}</div></div>`;
+  const rw=document.getElementById("rw");if(rw)rw.onclick=()=>cardRun(weak.map(c=>({f:c.f,b:c.b,k:c.k})),b,again);return}
+  const c=deck[0];let sec=0;goTop();
+  b.innerHTML=`<div class="card"><div class="qhead"><span class="tag">بطاقة ${total-deck.length+1} من ${total}</span><span id="ct" class="pill g">⏱️ 0:00</span></div>
+  <div class="idea" style="margin:6px 0"><b>🎯 المطلوب في ظهر البطاقة: ${c.k}</b></div>
+  <div class="fc" id="fc" style="height:auto;min-height:200px"><div class="in" style="min-height:200px"><div class="face front" style="flex-direction:column;gap:4px">${c.f.split("\n").filter(x=>x.trim()).map(l=>`<div dir="auto" style="unicode-bidi:plaintext">${esc(l)}</div>`).join("")}</div><div class="face back" style="font-size:16.5px;flex-direction:column;gap:4px">${c.b.split("\n").filter(x=>x.trim()).map(l=>`<div dir="auto" style="unicode-bidi:plaintext">${esc(l)}</div>`).join("")}</div></div></div>
+  <div id="pre"><textarea class="tx" id="mine" style="min-height:70px" placeholder="اكتب اللي فاكره هنا قبل ما تقلب (أو قوله بصوت عالي)…"></textarea>
+  <div class="center"><button class="btn" id="fl">اقلب البطاقة 🔄</button></div></div><div id="post"></div></div>`;
+  CT=setInterval(()=>{sec++;const e=document.getElementById("ct");if(e){e.textContent="⏱️ "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");e.className="pill "+(sec>60?"r":sec>30?"y":"g")}},1000);
+  document.getElementById("fl").onclick=()=>{clearInterval(CT);times.push(sec);const mine=document.getElementById("mine").value.trim();document.getElementById("fc").classList.add("flip");
+   document.getElementById("pre").innerHTML=mine?`<div class="fb" style="background:#f8fafc;border:2px dashed #c7d2fe"><b>✍️ إنت كتبت:</b><div class="en" style="white-space:pre-line">${esc(mine)}</div></div>`:"";
+   document.getElementById("post").innerHTML=`<p class="center" style="margin:10px 0 4px"><b>قارن بأمانة وقيّم نفسك:</b></p><div class="row" style="justify-content:center"><button class="btn green" data-r="full">✅ افتكرتها كاملة</button><button class="btn orange" data-r="part">🟡 ناقصة</button><button class="btn pink" data-r="no">❌ معرفتهاش</button></div>`;
+   document.querySelectorAll("#post [data-r]").forEach(x=>x.onclick=()=>{const r=x.dataset.r;const first=!seen.has(c);seen.add(c);if(first){res[r]++;if(r!="full")weak.push(c)}
+    deck.shift();if(r=="part")deck.push(c);else if(r=="no")deck.splice(Math.min(2,deck.length),0,c);draw()})}}
+ draw()}
+function cards(s,b){const core=s.cards.map(c=>({f:c[0],b:c[1],k:cardKind(c[0])}));const extra=qCards(s.qs);
+ const again=`<button class="btn" onclick="station('${s.id}','cards')">🃏 البطاقات تاني</button><button class="btn green" onclick="station('${s.id}','quiz')">يلا على الأسئلة 📝</button>`;
+ b.innerHTML=`<div class="card center"><h3 style="margin-top:0">🃏 اختار مجموعة البطاقات</h3><p class="mut">كل بطاقة فوقها مكتوب المطلوب في ظهرها (تعريف، سبب، رقم…). اكتب أو قول اللي فاكره، اقلب، وقيّم نفسك. العدّاد بيوريك وقت تفكيرك.</p>
+ <button class="btn" id="c1">⭐ البطاقات الأساسية (${core.length})</button><button class="btn sec" id="c2">📚 كل بطاقات المحطة (${core.length+extra.length})</button></div>`;
+ document.getElementById("c1").onclick=()=>cardRun(core,b,again);document.getElementById("c2").onclick=()=>cardRun(core.concat(extra),b,again)}
+
+/* ---------- Question builders ---------- */
+function build(q,area){
+ const head=`<div class="qtext">${esc(q.q)}</div>`;
+ if(q.t=="mcq"){const ord=shuffle(q.o.map((_,i)=>i));let sel=null;
+ area.innerHTML=head+ord.map((i,k)=>`<button class="opt" data-i="${i}"><b>${"abcd"[k]}.</b> ${esc(q.o[i])}</button>`).join("");
+ const bs=[...area.querySelectorAll(".opt")];bs.forEach(x=>x.onclick=()=>{if(x.disabled)return;bs.forEach(y=>y.classList.remove("sel"));x.classList.add("sel");sel=+x.dataset.i});
+ return{ready:()=>sel!==null,check:()=>{const ok=sel===q.a;bs.forEach(x=>{if(+x.dataset.i===sel){x.classList.remove("sel");x.classList.add(ok?"ok":"bad");if(!ok)x.disabled=true}});if(ok)lock();return ok},reveal:()=>{bs.forEach(x=>{if(+x.dataset.i===q.a)x.classList.add("ok")});lock()}};
+ function lock(){bs.forEach(x=>x.disabled=true)}}
+ if(q.t=="complete"){area.innerHTML=head+`<input class="tx" id="cin" placeholder="Type your answer…" autocomplete="off" autocapitalize="off">`;const inp=area.querySelector("#cin");
+ return{ready:()=>inp.value.trim().length>0,check:()=>{const v=normal(inp.value);const ok=q.ans.some(a=>{const n=normal(a);return v===n||(n.length>5&&lev(v,n)<=1)});inp.style.borderColor=ok?"var(--ok)":"var(--bad)";if(ok)inp.disabled=true;return ok},reveal:()=>{inp.value=q.ans[0];inp.disabled=true;inp.style.borderColor="var(--ok)"}}}
+ if(q.t=="match"){const opts=shuffle([...new Set(q.items.map(i=>i[1]))]);
+ area.innerHTML=head+q.items.map((it,k)=>`<div class="mrow"><div class="l">${esc(it[0])}</div><select data-k="${k}"><option value="">— choose —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`).join("");
+ const ss=[...area.querySelectorAll("select")];
+ return{ready:()=>ss.every(s=>s.value),check:()=>{let ok=true;ss.forEach(s=>{const r=s.value===q.items[+s.dataset.k][1];s.className=r?"ok":"bad";if(!r)ok=false});if(ok)ss.forEach(s=>s.disabled=true);return ok},reveal:()=>ss.forEach(s=>{s.value=q.items[+s.dataset.k][1];s.className="ok";s.disabled=true})}}
+ if(q.t=="diagram"){const ans=q.blanks.map(i=>q.steps[i]);const opts=shuffle(ans);
+ area.innerHTML=head+`<div class="flow">${q.steps.map((st,i)=>(i?'<span class="x">→</span>':"")+(q.blanks.includes(i)?`<select data-i="${i}"><option value="">?</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:`<div class="b">${esc(st)}</div>`)).join("")}</div>`;
+ const ss=[...area.querySelectorAll("select")];
+ return{ready:()=>ss.every(s=>s.value),check:()=>{let ok=true;ss.forEach(s=>{const r=s.value===q.steps[+s.dataset.i];s.className=r?"ok":"bad";if(!r)ok=false});if(ok)ss.forEach(s=>s.disabled=true);return ok},reveal:()=>ss.forEach(s=>{s.value=q.steps[+s.dataset.i];s.className="ok";s.disabled=true})}}
+}
+
+/* ---------- Quiz runner ---------- */
+function quiz(list,mode,b,s){let i=0,firstOk=0,wrongs=[];const n=list.length;
+ function next(){if(i>=n)return finish();const q=list[i];goTop();
+ b.innerHTML=`<div class="card"><div class="qhead"><span><span class="tag">${TYPE[q.t]}</span>${q.y?` <span class="tag" style="background:#fef3c7;color:#92400e">📅 امتحان ${q.y}</span>`:""}</span><span class="mut">سؤال ${i+1} من ${n}</span></div>
+ <div class="bar" style="margin-bottom:10px"><i style="width:${i/n*100}%"></i></div>${mode=="bank"?`<div class="mut">من محطة: ${SBY[q.sid].ar}</div>`:""}
+ <div id="qa"></div><div id="fb"></div><div class="navq" id="nav"></div></div>`;
+ const qa=b.querySelector("#qa"),fb=b.querySelector("#fb"),nav=b.querySelector("#nav");
+ if(q.t=="essay")return essay(q,qa,fb,nav,ok=>{if(ok)firstOk++;else wrongs.push(q);i++;next()});
+ const h=build(q,qa);let tries=0;
+ function askBtns(){nav.innerHTML=`<div style="width:100%"><div class="mut center" style="margin-bottom:4px">${tries?"جرّب تاني:":"قبل ما تتحقق: إنت متأكد من إجابتك ولا بتخمّن؟"}</div><div class="row" style="justify-content:center">${tries?`<button class="btn" id="cs">تحقق ✔️</button>`:`<button class="btn green" id="cs">✅ متأكد</button><button class="btn orange" id="cg">🤔 بخمّن</button>`}</div></div>`;
+ nav.querySelector("#cs").onclick=()=>go(true);const g=nav.querySelector("#cg");if(g)g.onclick=()=>go(false)}
+ askBtns();
+ function go(sure){if(!h.ready()){fb.innerHTML=`<div class="fb bad">اختار/اكتب إجابة الأول 🙂</div>`;return}
+ const ok=h.check();
+ if(ok){if(tries===0){firstOk++;record(q,true,sure);if(sure)confettiSmall()}
+ if(tries===0&&!sure){wrongs.push(q);fb.innerHTML=`<div class="fb bad"><div class="big">صح 👍 بس إنت كنت بتخمّن</div><div>${esc(q.w||"")}</div><div style="margin-top:6px">المعلومة لسه مش ثابتة، فالسؤال دخل بنك الأغلاط لحد ما تجاوبه وإنت متأكد 📌</div></div>`}
+ else fb.innerHTML=`<div class="fb ok"><div class="big">${tries===0?pick(PRAISE):"أيوه كده! صححتها 👍"}</div><div>${esc(q.w||"")}</div></div>`;done()}
+ else{tries++;if(tries===1){record(q,false,sure);wrongs.push(q);fb.innerHTML=sure?`<div class="fb show"><div class="big">⚠️ انتبه! إنت كنت متأكد والإجابة غلط</div><div>ده أخطر نوع غلط: معلومة غلط ثابتة في دماغك. ركّز فيها كويس.</div><div style="margin-top:6px">💡 ${esc(q.h||"")}</div><div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`:`<div class="fb bad"><div class="big">${pick(RETRY)}</div><div>💡 ${esc(q.h||"")}</div><div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`;askBtns()}
+ else{h.reveal();fb.innerHTML=`<div class="fb show"><div class="big">الإجابة الصح ظهرت ✅</div><div>${esc(q.w||"")}</div><div style="margin-top:6px">${pick(SHOWN)}</div><div class="pg" style="margin-top:6px">📖 ارجع لصفحة ${q.p}</div></div>`;done()}}}
+ function done(){nav.innerHTML=`<button class="btn" id="nx">${i+1<n?"التالي ←":"النتيجة 🏁"}</button>`;nav.querySelector("#nx").onclick=()=>{i++;next()}}}
+ function finish(){goTop();const pct=n?Math.round(firstOk/n*100):0;
+ if(mode=="station"){const stars=pct>=90?3:pct>=70?2:1;const prev=S.st[s.id]||{};S.st[s.id]={done:true,stars:Math.max(prev.stars||0,stars),last:pct};save();
+ if(stars>=2)confetti();
+ const msg=pct>=90?"أداء دكتور جامد! المحطة دي بقت في جيبك 🏆":pct>=70?"شغل حلو جدًا! شوية مراجعة على الأغلاط وتبقى ممتاز 💪":"البداية دايمًا كده، المهم إنك عرفت نقط ضعفك. راجع الصفحات وجرب تاني 🌱";
+ b.innerHTML=`<div class="card center"><div class="medal">${stars==3?"🏆":stars==2?"🥈":"🌱"}</div><div class="stars" style="font-size:34px">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+ <h2>${pct}% من أول محاولة</h2><p>${msg}</p><p class="mut">${wrongs.length?`${wrongs.length} سؤال دخلوا بنك الأغلاط — راجع صفحات ${s.pages}`:"ولا غلطة! 👑"}</p>
+ <button class="btn" onclick="station('${s.id}','quiz')">🔁 أعيد المحطة</button>${wrongs.length?`<button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button>`:""}<button class="btn green" onclick="map()">🗺️ الخريطة</button></div>`}
+ else{b.innerHTML=`<div class="card center"><div class="medal">📌</div><h2>خلصت جولة بنك الأغلاط</h2><p>جاوبت ${firstOk} من ${n} صح من أول مرة.</p>
+ <p class="mut">الأسئلة اللي جاوبتها صح النهارده محتاجة تتجاوب صح كمان مرة في جلسة تانية (يوم تاني أو بعد ما تقفل وتفتح الصفحة) عشان تخرج من البنك نهائيًا.</p>
+ <p><b>فاضل في البنك: ${bankAll().length}</b></p><button class="btn green" onclick="map()">🗺️ الخريطة</button></div>`;if(firstOk==n&&n)confetti()}}
+ next()}
+function confettiSmall(){const s=document.createElement("span");s.className="conf";s.textContent=pick(["⭐","✨","🌟"]);s.style.left=(30+Math.random()*40)+"vw";document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}
+
+/* ---------- Essay ---------- */
+function essay(q,qa,fb,nav,cb){
+ qa.innerHTML=`<div class="qtext">${esc(q.q)}</div><p class="mut">اكتب إجابتك من دماغك الأول (أو قولها بصوت عالي)، وبعدين قارنها بالنقط.</p><textarea class="tx" id="ta" placeholder="Write your answer…"></textarea>`;
+ nav.innerHTML=`<button class="btn" id="sh">اعرض الإجابة النموذجية 👀</button>`;
+ nav.querySelector("#sh").onclick=()=>{fb.innerHTML=`<div class="fb ok" style="background:#f5f3ff;border-color:#c4b5fd"><div class="big">علّم على كل نقطة ذكرتها ✔️</div>${q.points.map((p,k)=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${esc(p)}</span></label>`).join("")}<div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`;
+ nav.innerHTML=`<button class="btn green" id="sv">سجّل ✔️</button>`;
+ nav.querySelector("#sv").onclick=()=>{const c=[...fb.querySelectorAll("input")];const got=c.filter(x=>x.checked).length;const ok=got===c.length;record(q,ok);
+ fb.insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"show"}"><div class="big">${ok?pick(PRAISE):`ذكرت ${got} من ${c.length} نقط`}</div>${ok?"":"<div>النقط اللي نسيتها: اكتبها مرتين بإيدك دلوقتي. السؤال دخل بنك الأغلاط 📌</div>"}</div>`);
+ nav.innerHTML=`<button class="btn" id="nx">التالي ←</button>`;nav.querySelector("#nx").onclick=()=>cb(ok)}}}
+
+/* ---------- Bank ---------- */
+function bankView(){goTop();const all=bankAll(),today=bankToday();
+ let h=guide("bank",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>📌 بنك أغلاطي</h2>
+ <p>كل سؤال تغلط فيه بيتسجل هنا، ومش بيخرج غير لما تجاوبه <b>صح من أول مرة في جلستين مختلفتين</b>. يعني مرة النهارده، ومرة تانية بعدين (يوم تاني أو بعد ما تقفل وتفتح الصفحة). كده تتأكد إن المعلومة ثبتت فعلًا ومش فاكرها من شوية. والإجابة الصح بالتخمين برضه بتدخل البنك.</p>
+ <div class="row"><span class="pill r">في البنك: ${all.length}</span><span class="pill y">متاح دلوقتي: ${today.length}</span><span class="pill g">مستني جلسة جاية: ${all.length-today.length}</span></div></div>`;
+ if(!all.length)h+=`<div class="card center"><div class="medal">👑</div><h3>البنك فاضي!</h3><p>يا إما لسه ما بدأتش، يا إما ثبّت كل أغلاطك. عاش!</p></div>`;
+ else{h+=`<div class="card">`;DATA.stations.forEach(s=>{const c=all.filter(q=>q.sid==s.id).length;if(c)h+=`<div class="row" style="justify-content:space-between;margin:6px 0"><span>${s.n}. ${s.ar}</span><span><span class="pill r">${c}</span><span class="pg">📖 ${s.pages}</span></span></div>`});
+ h+=`</div><div class="center"><button class="btn orange" ${today.length?"":"disabled"} onclick="bankRun()">ابدأ مراجعة الأغلاط (${today.length}) 💪</button><button class="btn" onclick="bankCards()">🔁 بطاقات أغلاطي من الاتجاهين</button></div>`}
+ app.innerHTML=h}
+function bankRun(){app.innerHTML=`<div class="card"><button class="btn sec" onclick="bankView()">→ رجوع</button> <b>📌 مراجعة الأغلاط</b></div><div id="body"></div>`;quiz(shuffle(bankToday()),"bank",document.getElementById("body"))}
+
+/* ---------- Mock exam ---------- */
+function mockIntro(){goTop();const pool=ALLQ.filter(q=>q.t=="mcq");const n=Math.min(30,pool.length);
+ app.innerHTML=`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>⏱️ اختبار محاكاة</h2>
+ <p>${n} سؤال MCQ من كل المحطات، و<b>${n} دقيقة</b> (دقيقة لكل سؤال زي الامتحان الحقيقي).</p>
+ <p>مع كل سؤال علّم إنت <b>متأكد ولا بتخمّن</b>، بأمانة. مفيش أي تصحيح أو مساعدة لحد ما تسلّم. في الآخر هيطلعلك تقرير بالدرجة ونقط القوة والضعف، والأسئلة اللي غلطت فيها هتدخل بنك الأغلاط.</p>
+ <div class="center"><button class="btn pink" onclick="mockRun(${n})">ابدأ الاختبار 🚀</button></div></div>`+guide("mock",true)}
+let MT=null;
+function mockRun(n){const qs=shuffle(ALLQ.filter(q=>q.t=="mcq")).slice(0,n).map(q=>({q,ord:shuffle(q.o.map((_,i)=>i)),sel:null}));let i=0,left=n*60;
+ qs.forEach(x=>x.t=0);
+ clearInterval(MT);MT=setInterval(()=>{left--;qs[i].t++;const qt=document.getElementById("qt");if(qt){const v=qs[i].t;qt.textContent="⏳ السؤال ده: "+Math.floor(v/60)+":"+String(v%60).padStart(2,"0");qt.className="pill "+(v>60?"r":v>45?"y":"g")}const t=document.getElementById("tm");if(t){t.textContent="⏱️ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=120)t.classList.add("low")}if(left<=0){clearInterval(MT);mockEnd(qs)}},1000);
+ function draw(){goTop();const it=qs[i],q=it.q;const ans=qs.filter(x=>x.sel!==null).length;
+ app.innerHTML=`<div class="timer" id="tm">⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</div><div class="card"><div class="qhead"><span class="tag">سؤال ${i+1} من ${n}${q.y?" · 📅 "+q.y:""}</span><span id="qt" class="pill ${it.t>60?"r":it.t>45?"y":"g"}">⏳ السؤال ده: ${Math.floor(it.t/60)}:${String(it.t%60).padStart(2,"0")}</span><span class="mut">اتجاوب: ${ans} / ${n}</span></div>
+ <div class="qtext">${esc(q.q)}</div>${it.ord.map((o,k)=>`<button class="opt ${it.sel===o?"sel":""}" data-i="${o}"><b>${"abcd"[k]}.</b> ${esc(q.o[o])}</button>`).join("")}
+ <div class="row" style="justify-content:center;margin-top:6px"><span class="mut">إنت:</span><button class="btn ${it.sure===false?"sec":"green"}" id="ms">✅ متأكد</button><button class="btn ${it.sure===false?"orange":"sec"}" id="mg">🤔 بخمّن</button></div>
+ <div class="navq"><button class="btn sec" id="pv" ${i?"":"disabled"}>→ السابق</button>${i+1<n?`<button class="btn" id="nx">التالي ←</button>`:""}<button class="btn pink" id="sb">سلّم 📤</button></div></div>`;
+ app.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{it.sel=+x.dataset.i;app.querySelectorAll(".opt").forEach(y=>y.classList.toggle("sel",y===x))});
+ document.getElementById("ms").onclick=()=>{it.sure=true;draw()};document.getElementById("mg").onclick=()=>{it.sure=false;draw()};
+ document.getElementById("pv").onclick=()=>{if(i){i--;draw()}};const nx=document.getElementById("nx");if(nx)nx.onclick=()=>{i++;draw()};
+ document.getElementById("sb").onclick=()=>{const un=qs.filter(x=>x.sel===null).length;if(un&&!confirm("فيه "+un+" سؤال لسه ما اتجاوبش. تسلّم برضه؟"))return;clearInterval(MT);mockEnd(qs)}}
+ draw()}
+function mockEnd(qs){goTop();const n=qs.length;let sc=0;const per={};
+ qs.forEach(x=>{const ok=x.sel===x.q.a;if(ok)sc++;record(x.q,ok,x.sel===null?false:x.sure!==false);const p=per[x.q.sid]||(per[x.q.sid]={a:0,o:0});p.a++;if(ok)p.o++});
+ const pct=Math.round(sc/n*100);const tt=qs.reduce((a,x)=>a+(x.t||0),0),avg=Math.round(tt/n),slow=qs.filter(x=>x.t>60);
+ S.mock.push({d:new Date().toLocaleDateString("ar-EG"),s:sc,n,pct,avg,slow:slow.length});save();
+ const rate=pct>=85?["ممتاز 🏆","g"]:pct>=75?["جيد جدًا 🌟","g"]:pct>=65?["جيد 👍","y"]:pct>=50?["مقبول — محتاج شد شوية","y"]:["محتاج مراجعة جامدة 💪","r"];
+ if(pct>=75)confetti();
+ const str=[],wk=[];Object.keys(per).forEach(k=>{const p=per[k],v=Math.round(p.o/p.a*100);(v>=80?str:v<60?wk:[]).push(`${SBY[k].ar} (${v}%)`)});
+ let h=`<div class="card center"><div class="medal">📋</div><h2>نتيجة اختبار المحاكاة</h2><div style="font-size:40px;font-weight:900;color:var(--pri)">${sc} / ${n}</div><span class="pill ${rate[1]}" style="font-size:18px">${pct}% — ${rate[0]}</span></div>
+ <div class="card"><h3 style="margin-top:0">⏱️ إدارة الوقت</h3><p>الوقت الكلي: <b>${Math.floor(tt/60)}:${String(tt%60).padStart(2,"0")}</b> — متوسط وقت السؤال: <b>${avg} ثانية</b> <span class="pill ${avg<=60?"g":"r"}">${avg<=60?"في حدود الدقيقة 👍":"أبطأ من المطلوب"}</span></p>
+ <p>${slow.length?`⚠️ <b>${slow.length}</b> سؤال أخدوا أكتر من دقيقة. دول غالبًا معلومات مش ثابتة، فبتقعد تفكر فيها. هتلاقيهم متعلّمين بـ 🐢 تحت.`:"ولا سؤال عدّى الدقيقة. سرعتك ممتازة 🚀"}</p>
+ <p class="mut">في الامتحان الحقيقي عندك دقيقة لكل سؤال. لو سؤال وقّفك، علّم عليه وكمّل وارجعله في الآخر.</p></div>
+ <div class="card"><h3 style="margin-top:0">📊 أداءك في كل محطة</h3>`;
+ DATA.stations.forEach(s=>{const p=per[s.id];if(!p)return;const v=Math.round(p.o/p.a*100);h+=`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${s.n}. ${s.ar}</span><b>${p.o}/${p.a}</b></div><div class="bar ${v>=80?"g":v>=60?"y":"r"}"><i style="width:${v}%"></i></div></div>`});
+ h+=`</div><div class="card"><h3 style="margin-top:0">💪 نقط القوة</h3><p>${str.length?str.join("، "):"لسه — كمّل وهتظهر 🌱"}</p><h3>🎯 محتاج تركيز</h3><p>${wk.length?wk.join("، "):"مفيش نقط ضعف واضحة 👑"}</p></div>`;
+ const sw=qs.filter(x=>x.sel!==null&&x.sel!==x.q.a&&x.sure!==false),gr=qs.filter(x=>x.sel===x.q.a&&x.sure===false);
+ h+=`<div class="card"><h3 style="margin-top:0">🧠 متأكد ولا بتخمّن؟</h3><p>⚠️ <b>${sw.length}</b> سؤال غلطت فيهم وإنت متأكد: دول معلومات غلط ثابتة في دماغك، ولازم تصححها الأول.</p><p>🤔 <b>${gr.length}</b> سؤال جاوبتهم صح بس كنت بتخمّن: دخلوا بنك الأغلاط عشان تثبتهم.</p></div>`;
+ const wr=qs.filter(x=>x.sel!==x.q.a||x.t>60);
+ if(wr.length){h+=`<div class="card"><h3 style="margin-top:0">❌🐢 الأسئلة اللي غلطت فيها أو أخدت وقت (${wr.length})</h3><p class="mut">الأغلاط دخلت بنك الأغلاط.</p>`;
+ wr.forEach(x=>{const ok=x.sel===x.q.a;h+=`<div style="border-bottom:1px dashed #ddd;padding:10px 0">${x.t>60?`<span class="pill y">🐢 ${x.t} ثانية</span>`:""}${ok?'<span class="pill g">✓ صح بس أخدت وقت</span>':""}<div class="en" style="font-weight:600">${esc(x.q.q)}</div>
+ ${x.sure!==false&&x.sel!==null?'<span class="pill r">⚠️ كنت متأكد</span>':""}${ok?"":`<div class="en" style="color:var(--bad)">✗ Your answer: ${x.sel===null?"(no answer)":esc(x.q.o[x.sel])}</div>`}<div class="en" style="color:var(--ok)">✓ ${esc(x.q.o[x.q.a])}</div><div class="mut">${esc(x.q.w)}</div><span class="pg">📖 صفحة ${x.q.p}</span></div>`});h+=`</div>`}
+ h+=`<div class="center"><button class="btn green" onclick="report()">🛠️ خطة الشغل في تقريري</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button><button class="btn sec" onclick="map()">🗺️ الخريطة</button></div>`;app.innerHTML=h}
+
+/* ---------- Skills & status ---------- */
+const SK={
+ misc0:0,
+ num:{n:"حفظ أرقام ونسب",i:"🔢",how:"اكتب كل الأرقام والنسب في ورقة واحدة، وسمّعها بصوت عالي من غير ما تبص. كررها 3 مرات في اليوم لحد الامتحان."},
+ seq:{n:"ربط وتسلسل (مسارات وترتيب)",i:"🔗",how:"ارسم المسار أو الترتيب بإيدك من غير ما تبص، وبعدين قارنه بالمخطط في الملف. كرر لحد ما ترسمه صح مرتين ورا بعض."},
+ dir:{n:"استرجاع مباشر للمعلومة",i:"🧠",how:"غطّي الصفحة واسأل نفسك السؤال بصوت عالي، وجاوب من دماغك قبل ما تبص. استخدم بطاقات المحطة وبطاقات أغلاطي."},
+ two:{n:"حفظ من الاتجاهين (الوصف ← الاسم)",i:"🔁",how:"سمّع المعلومة من الناحيتين: من الاسم للوصف، ومن الوصف للاسم. استخدم «بطاقات أغلاطي من الاتجاهين»."},
+ cas:{n:"تطبيق على حالة (سؤال بخطوتين)",i:"🩺",how:"في كل حالة اسأل نفسك سؤالين: الوصف ده بيشاور على إيه؟ وبعدين: المطلوب إيه عنه؟ اربط كل عَرَض بسببه بصوت عالي."},
+ det:{n:"تفاصيل دقيقة («أنهي عبارة صح»)",i:"🔍",how:"افتح الجدول في الصفحة، غطّي عمود وسمّعه، وركّز على الكلمات اللي بتقلب المعنى زي relaxation وcontraction أو only وall."},
+ rec:{n:"استدعاء دقيق للمصطلح",i:"✍️",how:"اكتب المصطلح بالإنجليزي 3 مرات وإنت بتقوله، وبعدين اقفل الملف واكتبه من دماغك."},
+ con:{n:"تمييز المتشابهات",i:"⚖️",how:"اعمل جدول مقارنة صغير بإيدك بين الحاجتين اللي بتتلخبط فيهم، وسمّع الفرق بصوت عالي."},
+ ess:{n:"الإجابة المقالية",i:"📝",how:"اكتب النقط كعناوين بس، وسمّعها بالترتيب، وبعدين اكتب الإجابة كاملة مرة واحدة من غير ما تبص."}
+};
+function skill(q){if(q.t=="essay")return"ess";if(q.t=="diagram")return"seq";if(q.t=="match")return"two";if(q.t=="complete")return"rec";
+ const t=q.q;if(/patient|student|lesion|drug|blocks|frightened/i.test(t)||/بخطوتين/.test(q.h||""))return"cas";if(q.o.filter(o=>/\d/.test(o)).length>=3)return"num";
+ if(/EXCEPT|\bNOT\b|Compared|differ/i.test(t))return"con";if(/Regarding|which is correct/i.test(t))return"det";if(/جالك|اعكس|بالعكس/.test(q.h||""))return"two";return"dir"}
+function qStatus(q){const r=S.q[q.id];if(!r||!r.att)return"none";if(!inBank(q.id))return"solid";if(r.misc)return"misc";if(r.guess)return"guess";return"unk"}
+const ST={misc:{n:"غلط وإنت متأكد",i:"⚠️",c:"r",d:"معلومة غلط ثابتة في دماغك. دي أول حاجة تشتغل عليها: افتح الصفحة، اقرا المعلومة الصح، واكتبها بإيدك جنب الغلط اللي كان في دماغك عشان تفرق بينهم."},
+ unk:{n:"غلط وإنت بتخمّن",i:"❓",c:"y",d:"المعلومة مش موجودة أصلًا. محتاج تذاكرها من الأول: اقرا الصفحة، وبعدين البطاقات، وبعدين بنك الأغلاط."},
+ guess:{n:"صح بس بالتخمين",i:"🤔",c:"y",d:"المعلومة موجودة بس مش ثابتة. ثبّتها بالاستدعاء: سمّعها من غير ما تبص، ومن الاتجاهين."},
+ solid:{n:"ثابتة",i:"✅",c:"g",d:"عرفتها وإنت متأكد. حافظ عليها باختبار محاكاة كل شوية."}};
+function ansText(q){if(q.t=="mcq")return q.o[q.a];if(q.t=="complete")return q.ans[0];if(q.t=="match")return q.items.map(i=>i[0]+" → "+i[1]).join("\n");if(q.t=="diagram")return q.steps.join(" → ");return q.points.map(p=>"• "+p).join("\n")}
+function bankCards(){goTop();const qs=bankAll();let deck=[];
+ qs.forEach(q=>{const a=ansText(q);deck.push({f:q.q,b:a+(q.w?"\n\n"+q.w:""),k:q.t=="complete"?"✍️ أكمل المصطلح":q.t=="match"?"🔗 ربط":q.t=="diagram"?"🔗 ترتيب / مسار":q.t=="essay"?"📝 نقط الإجابة":cardKind(q.q)});
+ if(q.t=="match")deck.push({f:"↩️ Reverse:\n"+shuffle(q.items).map(i=>i[1]+" → ?").join("\n"),b:q.items.map(i=>i[1]+" → "+i[0]).join("\n"),k:"🔁 بالعكس: ربط"});
+ else if(q.t!="essay"&&q.t!="diagram")deck.push({f:"↩️ "+a+"\n\nده إجابة لإيه؟ قول المعلومة كاملة",b:q.q,k:"🔁 بالعكس: قول السؤال"})});
+ app.innerHTML=`<div class="card"><button class="btn sec" onclick="report()">→ التقرير</button> <b>🔁 بطاقات أغلاطي من الاتجاهين</b><p class="mut" style="margin:4px 0">كل غلطة ليها بطاقتين: من السؤال للإجابة، ومن الإجابة للسؤال (↩️).</p></div><div id="body"></div>`;
+ const b=document.getElementById("body");
+ if(!deck.length){b.innerHTML=`<div class="card center"><div class="medal">👑</div><p>مفيش أغلاط في البنك دلوقتي!</p></div>`;return}
+ cardRun(deck,b,`<button class="btn" onclick="bankCards()">🔁 مرة كمان</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button>`)}
+
+/* ---------- Report ---------- */
+function report(){goTop();const str=[],mid=[],wk=[],no=[];
+ let h=guide("report",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>📊 تقرير د. ${esc(S.name)}</h2><p class="mut">النسبة محسوبة من الإجابات اللي من أول محاولة في كل الأسئلة اللي حليتها (المحطات وبنك الأغلاط والمحاكاة).</p>`;
+ DATA.stations.forEach(s=>{const v=stAcc(s.id);const nb=s.qs.filter(q=>inBank(q.id)).length;
+ if(v===null)no.push(s);else if(v>=80)str.push(s);else if(v>=60)mid.push(s);else wk.push(s);
+ h+=`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${s.n}. ${s.ar}</span><b>${v===null?"لسه":v+"%"}</b></div><div class="bar ${v===null?"":v>=80?"g":v>=60?"y":"r"}"><i style="width:${v||0}%"></i></div>${nb?`<span class="mut">📌 ${nb} في بنك الأغلاط</span>`:""}</div>`});
+ const cnt={misc:[],unk:[],guess:[],solid:[]};ALLQ.forEach(q=>{const k=qStatus(q);if(cnt[k])cnt[k].push(q)});
+ h+=`</div><div class="card"><h3 style="margin-top:0">🧠 حالة معلوماتك</h3><p class="mut">على حسب إجاباتك وهل كنت متأكد ولا بتخمّن.</p>`;
+ ["misc","unk","guess","solid"].forEach(k=>{const v=ST[k];h+=`<div class="idea" style="border-right-color:${v.c=="r"?"#dc2626":v.c=="g"?"#16a34a":"#f59e0b"}"><div class="row" style="justify-content:space-between"><b>${v.i} ${v.n}</b><span class="pill ${v.c}">${cnt[k].length} سؤال</span></div><div class="a" style="color:#374151">${v.d}</div></div>`});
+ h+=`</div>`;
+ const sk={};ALLQ.forEach(q=>{const r=S.q[q.id];if(!r||!r.att)return;const k=skill(q);const o=sk[k]||(sk[k]={a:0,o:0});o.a+=r.att;o.o+=r.ok||0});
+ if(Object.keys(sk).length){h+=`<div class="card"><h3 style="margin-top:0">🎯 قوتك وضعفك حسب نوع السؤال</h3><p class="mut">نفس المعلومة بتيجي في الامتحان بأشكال مختلفة. هنا تعرف أنهي شكل بيوقعك.</p>`;
+ Object.keys(sk).sort((x,y)=>sk[x].o/sk[x].a-sk[y].o/sk[y].a).forEach(k=>{const v=Math.round(sk[k].o/sk[k].a*100);h+=`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${SK[k].i} ${SK[k].n}</span><b>${v}%</b></div><div class="bar ${v>=80?"g":v>=60?"y":"r"}"><i style="width:${v}%"></i></div></div>`});
+ h+=`</div>`}
+ const weak=[...cnt.misc,...cnt.unk,...cnt.guess];
+ if(weak.length){const g={};weak.forEach(q=>{const k=skill(q);(g[k]=g[k]||[]).push(q)});
+ h+=`<div class="card"><h3 style="margin-top:0">🛠️ خطة الشغل: تشتغل على إيه وإزاي</h3><p class="mut">نقط ضعفك متقسمة على حسب نوع المهارة اللي محتاجها، ولكل نوع طريقة شغل.</p>`;
+ Object.keys(g).sort((a,b)=>g[b].length-g[a].length).forEach(k=>{const v=SK[k],qs=g[k],m=qs.filter(q=>qStatus(q)=="misc").length;const pages=[...new Set(qs.map(q=>q.p))].sort((a,b)=>a-b);
+ h+=`<div class="idea"><div class="row" style="justify-content:space-between"><b>${v.i} ${v.n}</b><span><span class="pill r">${qs.length}</span>${m?`<span class="pill r">⚠️ ${m} متأكد وغلط</span>`:""}</span></div>
+ <div class="a" style="color:#374151">👈 ${v.how}</div><div style="margin-top:4px"><span class="pg">📖 صفحات: ${pages.join("، ")}</span></div>
+ <details style="margin-top:4px"><summary class="mut" style="cursor:pointer">اعرض الأسئلة</summary>${qs.map(q=>`<div class="en" style="font-size:14.5px;border-bottom:1px dashed #ddd;padding:4px 0">${ST[qStatus(q)].i} ${esc(q.q)}</div>`).join("")}</details></div>`});
+ h+=`<div class="row" style="justify-content:center"><button class="btn" onclick="bankCards()">🔁 بطاقات أغلاطي من الاتجاهين</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button></div></div>`}
+ h+=`<div class="card"><h3 style="margin-top:0">💪 نقط القوة</h3><p>${str.length?str.map(s=>s.ar).join("، "):"لسه — كمّل وهتظهر 🌱"}</p>
+ <h3>🟡 كويس ومحتاج تثبيت</h3><p>${mid.length?mid.map(s=>s.ar).join("، "):"—"}</p>
+ <h3>🎯 نقط الضعف (ابدأ بيها)</h3>${wk.length?wk.map(s=>`<p>• ${s.ar} — راجع <span class="pg">📖 صفحات ${s.pages}</span></p>`).join(""):"<p>مفيش 👑</p>"}
+ ${no.length?`<h3>⏳ لسه ما اتحلتش</h3><p>${no.map(s=>s.ar).join("، ")}</p>`:""}</div>
+ <div class="card"><h3 style="margin-top:0">⏱️ اختبارات المحاكاة</h3>${S.mock.length?S.mock.map((m,k)=>`<div class="row" style="justify-content:space-between"><span>محاولة ${k+1} — ${m.d}</span><b>${m.s}/${m.n} (${m.pct}%)${m.avg!==undefined?` — ⏳ ${m.avg} ث/سؤال`:""}</b></div>`).join(""):"<p class='mut'>لسه ما عملتش اختبار محاكاة.</p>"}</div>
+ <div class="card"><h3 style="margin-top:0">🧭 الخطوة الجاية</h3><p>${cnt.misc.length?`ابدأ بالـ ${cnt.misc.length} معلومة اللي غلطت فيها وإنت متأكد (شوف خطة الشغل فوق)، وبعدين بطاقات أغلاطي من الاتجاهين.`:bankToday().length?`عندك ${bankToday().length} سؤال في بنك الأغلاط متاحين دلوقتي، ابدأ بيهم.`:wk.length?`ابدأ بمراجعة "${wk[0].ar}" من الملف، وبعدين أعد المحطة.`:no.length?`كمّل محطة "${no[0].ar}".`:"اعمل اختبار محاكاة جديد وشوف هتجيب كام 🔥"}</p></div>`;
+ app.innerHTML=h}
+
+/* ---------- Lesson map & review sheet ---------- */
+function lessonMap(){goTop();let h=guide("lmap",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>🗺️ خريطة الدرس</h2><h3 class="en" style="margin:0">${DATA.title}</h3><p class="mut">${DATA.stations.length} محاور. كل محور تحته أهم نقطه بالترتيب.</p>`;
+ DATA.stations.forEach(s=>{h+=`<div class="lm-st"><div class="row" style="justify-content:space-between"><b class="en">${s.n}. ${s.title}</b><span class="pg">📖 ${s.pages}</span></div><div class="mut">${s.ar}</div><ul>${s.ideas.map(i=>`<li>${i[0]}</li>`).join("")}</ul>
+ <div class="row" style="margin-top:6px"><button class="btn sec" onclick="station('${s.id}','ideas')">افتح المحطة ←</button></div></div>`});
+ h+=`</div>`;app.innerHTML=h}
+function sheet(){goTop();let h=`<div class="noprint">${guide("sheet",false)}<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div></div>
+ <div class="card sheet"><h1 class="en" style="margin:0;color:#3730a3">${DATA.title}</h1><div class="mut">ورقة المراجعة — ${DATA.sub}</div>
+ <div class="lm-st" style="margin-top:10px"><b>المحاور:</b><ul>${DATA.stations.map(s=>`<li>${s.n}. ${s.title} — p. ${s.pages}</li>`).join("")}</ul></div>`;
+ DATA.stations.forEach(s=>{h+=`<div class="sheet-st"><h2 class="en">${s.n}. ${s.title}</h2><div class="mut">${s.ar} — 📖 ${s.pages}</div>
+ <ul class="en" style="padding-left:20px">${s.ideas.map(i=>`<li>${i[0]}</li>`).join("")}</ul>${s.diagram}
+ <h3 class="dg">Key Q&A</h3><div class="tblw"><table class="t">${s.cards.map(c=>`<tr><td style="width:45%"><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></div></div>`});
+ h+=`</div>`;app.innerHTML=h}
+
+/* ---------- Certificate ---------- */
+function cert(){goTop();const stars=DATA.stations.reduce((t,s)=>t+((S.st[s.id]||{}).stars||0),0);const master=!bankAll().length;
+ app.innerHTML=`<div class="card noprint"><button class="btn sec" onclick="map()">→ الخريطة</button><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div>
+ <div class="card cert"><div class="medal">${master?"🏅":"🎖️"}</div><h2>شهادة إنجاز</h2><p>تشهد هذه الشهادة بأن الدكتور</p><div class="nm">${esc(S.name)}</div>
+ <p>أنهى جميع محطات مراجعة</p><h3 class="en" style="text-align:center">${DATA.title}</h3><div class="stars" style="font-size:30px">⭐ ${stars} / ${DATA.stations.length*3}</div>
+ ${master?`<p style="font-size:20px;font-weight:800;color:#16a34a">🏅 وسام الإتقان: بنك الأغلاط فاضي!</p>`:`<p class="mut">فاضل ${bankAll().length} سؤال في بنك الأغلاط عشان تاخد وسام الإتقان 🏅</p>`}
+ <p class="mut">${new Date().toLocaleDateString("ar-EG")}</p></div>`;confetti()}
+
+home();
+</script>
+</body>
+</html>

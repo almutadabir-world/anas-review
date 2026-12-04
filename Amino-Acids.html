@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amino Acids</title>
+<style>
+:root{--pri:#5b5bd6;--pri2:#8b5cf6;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;--txt:#1f2340;--mut:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;background:linear-gradient(180deg,#eef2ff 0%,#fdf4ff 60%,#ecfeff 100%);background-attachment:fixed;color:var(--txt);font-size:17px;line-height:1.75;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 22px rgba(80,80,170,.09);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);color:#fff}
+.hero h1{margin:0 0 4px;font-size:24px}.hero p{margin:0;opacity:.95}
+.en{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.ar{direction:rtl;text-align:right}
+.mut{color:var(--mut);font-size:14.5px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 12px rgba(91,91,214,.3);margin:4px;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fff;color:var(--pri);border:2px solid #c7d2fe;box-shadow:none}
+.btn.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn.orange{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.btn.pink{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.st{cursor:pointer;border:2px solid transparent;transition:.2s;position:relative}
+.st:hover{border-color:#c4b5fd;transform:translateY(-2px)}
+.st .num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.st.done .num{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.stars{font-size:20px;letter-spacing:2px}
+.pg{display:inline-block;background:#fef3c7;color:#92400e;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.bar{height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#5b5bd6);border-radius:8px}
+.bar.g>i{background:linear-gradient(90deg,#22c55e,#16a34a)}.bar.r>i{background:linear-gradient(90deg,#f97316,#dc2626)}.bar.y>i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:110px;border:2px solid #ddd6fe;background:#fff;border-radius:14px;padding:10px;font-size:15.5px;font-weight:700;cursor:pointer;color:#5b21b6;font-family:inherit}
+.tabs button.on{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+.idea{border-right:5px solid #a78bfa;background:#faf5ff;border-radius:12px;padding:10px 14px;margin:8px 0}
+.idea .e{direction:ltr;text-align:left;font-weight:600}
+.idea .a{color:#6d28d9;font-size:14.5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:ltr;margin:10px 0}
+.flow .b{background:#eef2ff;border:2px solid #c7d2fe;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}
+.flow .b small{display:block;font-weight:400;color:#6d28d9;font-size:12.5px}
+.flow .x{color:var(--pri2);font-weight:900;font-size:20px}
+.tblw{overflow-x:auto;margin:10px 0}
+table.t{width:100%;border-collapse:collapse;direction:ltr;font-size:14.5px;min-width:420px}
+table.t th{background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:#3730a3}
+table.t td,table.t th{border:1px solid #ddd6fe;padding:7px 9px;text-align:left;vertical-align:top}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;direction:ltr;margin:10px 0}
+.boxes div{background:#fff7ed;border:2px solid #fed7aa;border-radius:12px;padding:10px;text-align:center;font-weight:700}
+.boxes div small{display:block;font-weight:400;color:#9a3412}
+h3.dg{margin:16px 0 4px;color:#5b21b6;font-size:17px}
+.qhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{background:#ede9fe;color:#5b21b6;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+.qtext{direction:ltr;text-align:left;font-size:18px;font-weight:600;margin:6px 0 10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;padding:12px 14px;margin:8px 0;border:2px solid #e5e7eb;border-radius:14px;background:#fff;font-size:16.5px;cursor:pointer;font-family:inherit;color:var(--txt)}
+.opt:hover{border-color:#c4b5fd}
+.opt.sel{border-color:var(--pri);background:#eef2ff}
+.opt.ok{border-color:var(--ok);background:#ecfdf5}
+.opt.bad{border-color:var(--bad);background:#fef2f2}
+.opt b{color:var(--pri);margin-right:6px}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;direction:rtl}
+.fb.ok{background:#ecfdf5;border:2px solid #86efac}
+.fb.bad{background:#fff7ed;border:2px solid #fdba74}
+.fb.show{background:#fef2f2;border:2px solid #fca5a5}
+.fb .big{font-size:18px;font-weight:800}
+input.tx,textarea.tx{width:100%;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #c7d2fe;direction:ltr;text-align:left;font-family:inherit}
+input.name{direction:rtl;text-align:right}
+textarea.tx{min-height:120px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:ltr;margin:8px 0;padding:8px;border-radius:12px;background:#f8fafc}
+.mrow .l{flex:1;min-width:150px;font-weight:700}
+select{font-size:15.5px;padding:8px;border-radius:10px;border:2px solid #c7d2fe;max-width:100%;background:#fff;font-family:inherit;direction:ltr}
+select.ok{border-color:var(--ok);background:#ecfdf5}select.bad{border-color:var(--bad);background:#fef2f2}
+.chk{display:flex;gap:10px;align-items:flex-start;direction:ltr;text-align:left;padding:8px;border-radius:10px;background:#f8fafc;margin:6px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:4px;flex:none}
+.fc{perspective:1200px;height:240px;margin:10px 0;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;direction:ltr;font-size:19px;font-weight:600;overflow:auto}
+.fc .front{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff}
+.fc .back{background:#fff;border:3px solid #c4b5fd;transform:rotateY(180deg);color:#3b0764}
+.timer{position:sticky;top:6px;z-index:5;background:#111827;color:#fff;border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800;text-align:center;margin-bottom:10px}
+.timer.low{background:#dc2626}
+.cert{border:6px double #a855f7;background:linear-gradient(135deg,#fffbeb,#fdf4ff);text-align:center;padding:30px 18px}
+.cert h2{font-size:28px;margin:6px 0;color:#7c3aed}
+.cert .nm{font-size:30px;font-weight:900;color:#be185d;margin:10px 0}
+.medal{font-size:64px}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+.center{text-align:center}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:14px;margin:3px}
+.pill.g{background:#dcfce7;color:#166534}.pill.r{background:#fee2e2;color:#991b1b}.pill.y{background:#fef3c7;color:#92400e}
+.navq{display:flex;justify-content:space-between;gap:6px;margin-top:12px;flex-wrap:wrap}
+@media print{.noprint{display:none!important}body{background:#fff}}
+.sheet{background:#fff}
+.sheet-st{border-top:3px solid #a78bfa;padding-top:10px;margin-top:18px}
+.sheet h2{color:#5b21b6;margin:4px 0}
+.sheet table.t{min-width:0;font-size:13.5px}
+.lm-st{border-right:5px solid #a78bfa;background:#faf5ff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.lm-st ul{margin:6px 0 0;padding-left:20px;direction:ltr;text-align:left}
+.lm-st li{margin:3px 0}
+@media print{.sheet-st{page-break-before:always}.sheet-st:first-of-type{page-break-before:auto}.card{box-shadow:none}.wrap{max-width:none;padding:0}}
+
+@media (max-width:520px){body{font-size:16px}.qtext{font-size:17px}.hero h1{font-size:21px}.btn{padding:11px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===================== DATA ===================== */
+function M(p,q,o,a,h,w){return{t:"mcq",p,q,o,a,h,w}}
+function C(p,q,ans,h,w){return{t:"complete",p,q,ans,h,w}}
+function X(p,q,items,h,w){return{t:"match",p,q,items,h,w}}
+function D(p,q,steps,blanks,h,w){return{t:"diagram",p,q,steps,blanks,h,w}}
+function E(p,q,points){return{t:"essay",p,q,points}}
+function P(y,p,q,o,a,h,w){return{t:"mcq",y,p,q,o,a,h,w}}
+
+const DATA={
+id:"bio01_aminoacids_v1",
+title:"Amino Acids",
+sub:"بايوكيمستري — المحاضرة 1 (د. هشام عصمت — Zatoona)",
+stations:[
+{ id:"s1", title:"Structure of Amino Acids", ar:"تركيب الأحماض الأمينية", pages:"3",
+ideas:[
+["Proteins: organic compounds with high molecular weight = polymer of L-α-amino acids linked by peptide bonds.","البروتين = سلسلة أحماض أمينية مربوطة بروابط ببتيدية."],
+["L-α-amino acid: amino group (−NH₂) + carboxyl group (−COOH) + side chain (R) on the same carbon.","مجموعة أمين وكربوكسيل وسلسلة جانبية على نفس الكربون."],
+["α = amino group on the α-carbon (first C after −COOH). L = amino group to the left.","α يعني أول كربون بعد الكربوكسيل، وL يعني الأمين ناحية الشمال."],
+["20 amino acids in proteins (> 300 in nature). The R side chain differs between them.","20 حمض أميني في البروتينات."],
+["α-carbon is asymmetric in all amino acids EXCEPT glycine (symmetric carbon, R = H).","الجلايسين بس كربونه مش asymmetric."],
+["Proline has an imino group (NH) instead of amino group.","البرولين فيه imino مش amino."],
+["COOH = acid (proton donor → COO⁻, −ve). NH₂ = base (proton acceptor → NH₃⁺, +ve). Zwitter ion = H₃N⁺−CHR−COO⁻.","الكربوكسيل حمض والأمين قاعدة."]
+],
+diagram:`<h3 class="dg">L-α-amino acid</h3>
+<div class="flow"><div class="b">Amino group<small>−NH₂ (base → NH₃⁺)</small></div><span class="x">—</span><div class="b">α-Carbon<small>asymmetric (except glycine)</small></div><span class="x">—</span><div class="b">Carboxyl group<small>−COOH (acid → COO⁻)</small></div></div>
+<div class="flow"><div class="b">R side chain<small>differs: 20 aas</small></div></div>
+<div class="boxes"><div>L<small>amino group to the left</small></div><div>α<small>NH₂ on first C after COOH</small></div><div>Glycine<small>symmetric carbon</small></div><div>Proline<small>imino group (NH)</small></div></div>
+<div class="tblw"><table class="t"><tr><th>Question in the summary</th><th>Answer</th></tr><tr><td>H₂N−CH₂−CH₂−COOH: is it an amino acid?</td><td>Yes (has NH₂ + COOH)</td></tr><tr><td>Is it an α-amino acid?</td><td>No — NH₂ is not on the first carbon after COOH</td></tr></table></div>`,
+cards:[
+["Define proteins","Organic compounds with high MW = polymer of L-α-amino acids linked by peptide bonds"],
+["Meaning of α in α-amino acid","Amino group on the α-carbon (first C after COOH)"],
+["Meaning of L in L-amino acid","Amino group directed to the left"],
+["Amino acid with a symmetric carbon","Glycine"],
+["Amino acid with imino group","Proline"],
+["Number of amino acids in proteins","20 (more than 300 in nature)"]
+],
+qs:[
+M(3,"Proteins are polymers of:",["D-α-amino acids linked by hydrogen bonds","L-α-amino acids linked by peptide bonds","L-β-amino acids linked by ionic bonds","Nucleotides linked by phosphodiester bonds"],1,"تعريف البروتين في الخريطة.","Polymer of L-α-amino acids linked by peptide bonds."),
+M(3,"The amino acid that has a symmetric (non-asymmetric) α-carbon is:",["Alanine","Glycine","Serine","Proline"],1,"دوّر على Asymmetric carbon.","الجلايسين: الـ R فيه H، فالكربون مش asymmetric."),
+M(3,"An amino acid that contains an imino group instead of an amino group is:",["Lysine","Proline","Histidine","Arginine"],1,"Amino group — #.","البرولين فيه NH (imino)."),
+M(3,"The term α in α-amino acid means that the amino group is attached to:",["The last carbon","The first carbon after the carboxyl group","The side chain","Any carbon"],1,"رقم 3 في الخريطة.","α-carbon = أول كربون بعد الـ COOH."),
+M(3,"The compound H₂N−CH₂−CH₂−COOH is:",["Not an amino acid","An amino acid but not an α-amino acid","An α-amino acid","A peptide"],1,"سؤال بخطوتين: فيه NH₂ وCOOH؟ والـ NH₂ على أنهي كربون؟","فيه أمين وكربوكسيل فهو amino acid، بس الأمين مش على أول كربون بعد الكربوكسيل."),
+M(3,"In an amino acid, the carboxyl group acts as a:",["Proton acceptor (base)","Proton donor (acid)","Neutral group","Methyl donor"],1,"جدول Acid / Base في الخريطة.","COOH بيدّي بروتون فيبقى COO⁻."),
+M(3,"The amino group of an amino acid acts as:",["Proton donor","Proton acceptor and becomes +ve charged","Negative charge carrier","Hydroxyl donor"],1,"اعكس المعلومة.","NH₂ بياخد بروتون فيبقى NH₃⁺."),
+M(3,"The number of amino acids that enter in protein structure is:",["10","20","50","300"],1,"رقم 1 في الخريطة.","20 في البروتينات، وأكتر من 300 في الطبيعة."),
+M(3,"L-amino acid means that:",["The carboxyl group is to the left","The amino group is to the left","The side chain is to the left","It is levorotatory only"],1,"رقم 2 في الخريطة.","L = الأمين ناحية الشمال."),
+X(3,"Match each part of the amino acid with its description:",[["Carboxyl group","Proton donor (acid)"],["Amino group","Proton acceptor (base)"],["R side chain","Differs between the 20 amino acids"],["α-carbon","First carbon after COOH"]],"الخريطة في صفحة 3.","تمام."),
+C(3,"The simplest amino acid with a symmetric carbon is ________.",["glycine","gly"],"Asymmetric carbon.","Glycine."),
+E(3,"Describe the structure of L-α-amino acids.",["Amino group (−NH₂) + carboxyl group (−COOH) + side chain (R) on the α-carbon","α: amino group on the first carbon after COOH; L: amino group to the left","α-carbon is asymmetric except in glycine","20 amino acids in proteins differ in R; proline has imino group"])
+]},
+
+{ id:"s2", title:"Chemical Classification: Aliphatic Amino Acids", ar:"التصنيف الكيميائي: الأحماض الأمينية الأليفاتية", pages:"4, 1 – 2",
+ideas:[
+["Aliphatic (no ring) → A. Neutral, B. Acidic, C. Basic.","أليفاتي = من غير حلقة، وبيتقسم 3 أنواع."],
+["Neutral: 1) Simple: glycine (simplest), alanine. 2) Branched chain: valine, leucine, isoleucine. (all non-polar)","البسيطة والمتفرعة: non-polar."],
+["3) Hydroxyl (alcoholic): serine (1ry alcohol), threonine (2ry alcohol), tyrosine (aromatic) — polar uncharged.","مجموعة OH: سيرين وثريونين وتيروسين."],
+["4) Sulfur: cysteine (thiol SH, polar uncharged), methionine (methyl donor, non-polar). 2 cysteines by disulfide bond = cystine.","الكبريت: سيستين وميثيونين."],
+["5) Amide: asparagine & glutamine — polar uncharged. Asparagine = amide of aspartic acid.","الأميد: أسباراجين وجلوتامين."],
+["B. Acidic (mono-amino dicarboxylic): aspartic acid (aspartate), glutamic acid (glutamate) — polar −ve.","الحمضية: أسبارتيك وجلوتاميك."],
+["C. Basic (di-amino mono-carboxylic): lysine, arginine (guanidine group), histidine — polar +ve.","القاعدية: ليسين وأرجينين وهستيدين."],
+["Selenocysteine: 21st amino acid, Se replaces S in cysteine (aliphatic neutral non-polar).","السيلينوسيستين الحمض رقم 21."]
+],
+diagram:`<h3 class="dg">Aliphatic amino acids (no ring)</h3>
+<div class="tblw"><table class="t"><tr><th>Group</th><th>Amino acids</th><th>Polarity</th></tr>
+<tr><td>Simple short chain</td><td>Glycine (simplest), Alanine</td><td>Non-polar</td></tr>
+<tr><td>Branched chain</td><td>Valine, Leucine, Isoleucine</td><td>Non-polar</td></tr>
+<tr><td>Hydroxyl (alcoholic)</td><td>Serine (1ry alcohol), Threonine (2ry alcohol), Tyrosine (aromatic)</td><td>Polar uncharged</td></tr>
+<tr><td>Sulfur</td><td>Cysteine (SH, thiol) — Methionine (methyl donor)</td><td>Cys: polar uncharged — Met: non-polar</td></tr>
+<tr><td>Amide</td><td>Asparagine, Glutamine</td><td>Polar uncharged</td></tr>
+<tr><td>Acidic (mono-amino di-carboxylic)</td><td>Aspartic acid, Glutamic acid</td><td>Polar −ve</td></tr>
+<tr><td>Basic (di-amino mono-carboxylic)</td><td>Lysine, Arginine (guanidine), Histidine</td><td>Polar +ve</td></tr></table></div>
+<div class="flow"><div class="b">Cysteine</div><span class="x">+</span><div class="b">Cysteine</div><span class="x">→</span><div class="b">Cystine<small>disulfide bond (oxidation)</small></div></div>`,
+cards:[
+["Two hydroxyl-containing amino acids","Serine, threonine (and tyrosine)"],
+["Two sulfur-containing amino acids","Cysteine (non-essential) & methionine (essential)"],
+["Two cysteines joined by disulfide bond form","Cystine"],
+["Amino acids with amide group","Asparagine & glutamine"],
+["Acidic amino acids","Aspartic acid & glutamic acid (mono-amino dicarboxylic)"],
+["Basic amino acids","Lysine, arginine, histidine (di-amino mono-carboxylic)"],
+["Branched chain amino acids","Valine, leucine, isoleucine"]
+],
+qs:[
+P(2020,1,"One of the following is NOT a hydroxy-containing amino acid:",["Serine","Threonine","Valine","Tyrosine"],2,"افتكر عمود Hydroxyl containing aa.","الفالين branched chain مفيهوش OH."),
+P(2021,1,"Sulfur containing amino acid is:",["Methionine","Leucine","Valine","Asparagine"],0,"عمود Sulfur containing aa.","Methionine وCysteine."),
+P(2022,1,"The two amino acids that contain sulfur atoms are:",["Cysteine and methionine","Cysteine and serine","Methionine and threonine","Methionine and serine"],0,"عمود Sulfur.","Cysteine وMethionine."),
+P(2022,1,"One of the following is a hydroxyl-containing amino acid:",["Serine","Aspartate","Valine","Arginine"],0,"عمود Hydroxyl.","Serine."),
+P(2024,1,"Two sulfur containing amino acids are:",["Cysteine and serine","Cysteine and threonine","Methionine and serine","Methionine and cysteine"],3,"عمود Sulfur.","Methionine وCysteine."),
+P(2024,1,"Binding of 2 cysteines together results in formation of:",["Methionine","Cystine","Homocysteine","Arginine"],1,"الرسمة تحت Cysteine.","Cystine (disulfide bond)."),
+P(2025,1,"One of the following is amide of acidic amino acid:",["Asparagine","Alanine","Methionine","Valine"],0,"عمود AA with amide group.","Asparagine = amide of aspartic acid."),
+P(2025,1,"Which of the following is formed when 2 cysteines are conjugated by disulfide bond?",["Homocysteine","Acetyl cysteine","Cystine","Methionine"],2,"نفس فكرة السؤال اللي قبله.","Cystine."),
+P(2025,1,"Which one of the following is OH-containing amino acid?",["Lysine","Serine","Aspartic acid","Phenylalanine"],1,"عمود Hydroxyl.","Serine."),
+M(4,"Serine contains a ____ alcohol group while threonine contains a ____ alcohol group:",["2ry / 1ry","1ry / 2ry","3ry / 1ry","1ry / 1ry"],1,"اللي مكتوب تحت كل واحد.","Serine 1ry alcohol، وThreonine 2ry alcohol."),
+M(4,"The amino acid that acts as a methyl donor is:",["Cysteine","Methionine","Serine","Glycine"],1,"المرة دي الوظيفة جالك وإنت تقول الاسم.","Methionine."),
+M(4,"Arginine contains a:",["Thiol group","Guanidine group","Indole ring","Imidazole ring"],1,"تحت Arginine.","Guanidine group."),
+M(4,"Basic amino acids are described as:",["Mono-amino dicarboxylic","Di-amino mono-carboxylic","Mono-amino mono-carboxylic","Imino acids"],1,"عنوان C. Aliphatic basic.","Di-amino mono-carboxylic. والحمضية mono-amino di-carboxylic."),
+M(4,"Glutamic acid is classified as:",["Basic, polar +ve","Acidic, polar −ve","Neutral, non-polar","Aromatic"],1,"B. Aliphatic acidic.","Mono-amino dicarboxylic، polar −ve."),
+M(4,"Selenocysteine is formed by replacement of ____ in cysteine by selenium:",["Oxygen","Sulfur","Nitrogen","Carbon"],1,"N.B. في صفحة 4.","الـ S بيتبدل بـ Se، وده الحمض رقم 21."),
+M(4,"Branched chain amino acids include all EXCEPT:",["Valine","Leucine","Isoleucine","Alanine"],3,"عمود 2.","Alanine بسيط مش متفرع."),
+M(1,"Serine and cysteine are uncharged polar amino acids because:",["They have charged R groups","Serine has OH group and cysteine has SH group that give polarity","They are aromatic","They form zwitter ions"],1,"On biochemical basis explain رقم 1.","OH في السيرين وSH في السيستين بيدّوا polarity."),
+X(4,"Match each amino acid with its group:",[["Glycine","Simple short chain"],["Leucine","Branched chain"],["Threonine","Hydroxyl containing"],["Methionine","Sulfur containing"],["Glutamine","Amide group"],["Aspartate","Acidic"],["Lysine","Basic"]],"جدول التصنيف الكيميائي.","ممتاز."),
+X(2,"Match (from Match 1 in the file):",[["Arginine","Semi-essential amino acid"],["Aspartate","Acidic amino acid"],["Methionine","Sulfur containing amino acid"],["Tryptophan","Heterocyclic amino acid"]],"Match (1) في صفحة 2.","تمام."),
+C(4,"Cysteine contains a thiol group, also called ________ group (SH).",["sulfhydryl","sulphydryl"],"تحت Cysteine.","Sulfhydryl (SH)."),
+E(4,"Classify aliphatic amino acids with examples.",["Neutral: simple (glycine, alanine), branched (valine, leucine, isoleucine)","Neutral: hydroxyl (serine, threonine), sulfur (cysteine, methionine), amide (asparagine, glutamine)","Acidic (mono-amino dicarboxylic): aspartic & glutamic acids","Basic (di-amino mono-carboxylic): lysine, arginine, histidine"])
+]},
+
+{ id:"s3", title:"Aromatic, Heterocyclic & Derived Amino Acids", ar:"الأحماض الأمينية العطرية والحلقية والمشتقة", pages:"4, 1 – 2",
+ideas:[
+["Aromatic (benzene = phenyl ring): phenylalanine (non-polar), tyrosine (polar uncharged), tryptophan (non-polar).","العطرية: فينيل ألانين وتيروسين وتريبتوفان."],
+["Tyrosine = hydroxy-phenylalanine; can be synthesized from phenylalanine → dietary non-essential.","التيروسين بيتعمل من الفينيل ألانين."],
+["Heterocyclic (ring other than phenyl): histidine (imidazole ring, polar +ve), tryptophan (indole ring, non-polar), proline (pyrrolidine ring, non-polar).","الحلقية غير البنزين: هستيدين وتريبتوفان وبرولين."],
+["Proline is not a true amino acid = imino acid (contains NH = imino group).","البرولين imino acid."],
+["Derived amino acids → no codon: 4-OH proline & 5-OH lysine formed by hydroxylation after protein synthesis (collagen); cystine by oxidation (disulfide bond).","المشتقة: ملهاش codon."],
+["OH-proline is polar uncharged; OH-lysine is polar charged.","الهيدروكسي برولين polar uncharged."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Group</th><th>Amino acid</th><th>Feature</th><th>Polarity</th></tr>
+<tr><td rowspan="3">Aromatic (phenyl ring)</td><td>Phenylalanine</td><td>Benzene ring</td><td>Non-polar</td></tr>
+<tr><td>Tyrosine</td><td>Hydroxy-phenylalanine; made from Phe</td><td>Polar uncharged</td></tr>
+<tr><td>Tryptophan</td><td>Indole ring</td><td>Non-polar</td></tr>
+<tr><td rowspan="3">Heterocyclic</td><td>Histidine</td><td>Imidazole ring</td><td>Polar +ve</td></tr>
+<tr><td>Tryptophan</td><td>Indole ring</td><td>Non-polar</td></tr>
+<tr><td>Proline</td><td>Pyrrolidine ring — imino acid</td><td>Non-polar</td></tr></table></div>
+<h3 class="dg">Derived amino acids (no codon)</h3>
+<div class="flow"><div class="b">Proline & lysine in protein</div><span class="x">→</span><div class="b">Hydroxylation<small>after protein synthesis</small></div><span class="x">→</span><div class="b">4-OH proline, 5-OH lysine<small>collagen</small></div></div>
+<div class="flow"><div class="b">2 Cysteine</div><span class="x">→</span><div class="b">Oxidation</div><span class="x">→</span><div class="b">Cystine<small>disulfide bond</small></div></div>`,
+cards:[
+["Three aromatic amino acids","Phenylalanine, tyrosine, tryptophan"],
+["Ring in histidine","Imidazole ring"],
+["Ring in tryptophan","Indole ring"],
+["Ring in proline","Pyrrolidine ring (imino acid)"],
+["How are hydroxyproline & hydroxylysine formed?","By hydroxylation after protein synthesis (no codon) — in collagen"],
+["Why is tyrosine dietary non-essential?","Can be synthesized from phenylalanine"]
+],
+qs:[
+P(2021,1,"Which of the following is NOT an aromatic amino acid?",["Threonine","Phenylalanine","Tryptophan","Tyrosine"],0,"Aromatic amino acids.","Threonine hydroxyl aliphatic."),
+P(2025,1,"An example of heterocyclic amino acid:",["Histidine","Cysteine","Tyrosine","Methionine"],0,"3- Heterocyclic aa.","Histidine (imidazole)."),
+P(2026,1,"Hydroxyproline and hydroxylysine are formed:",["During transcription","Before incorporation into the polypeptide chain","By hydroxylation after protein synthesis","Only in high biological value proteins"],2,"α-aa in protein.","Hydroxylation بعد تصنيع البروتين، فملهمش codon."),
+M(4,"Histidine contains a(n):",["Indole ring","Imidazole ring","Pyrrolidine ring","Benzene ring"],1,"تحت Histidine.","Imidazole."),
+M(4,"Tryptophan contains a(n):",["Imidazole ring","Indole ring","Guanidine group","Thiol group"],1,"تحت Tryptophan.","Indole ring."),
+M(4,"An amino acid containing a pyrrolidine ring and classified as imino acid is:",["Histidine","Tryptophan","Proline","Tyrosine"],2,"المرة دي الوصف جالك وإنت تقول الاسم.","Proline."),
+M(4,"Tyrosine is dietary non-essential because it:",["Is not found in proteins","Can be synthesized from phenylalanine","Is formed from tryptophan","Is a derived amino acid"],1,"تحت Tyrosine.","بيتعمل من الفينيل ألانين."),
+M(4,"Derived amino acids are characterized by:",["Having specific codons","Having no codons","Being essential","Being aromatic"],1,"4- Derived amino acids.","No codon."),
+M(4,"4-hydroxyproline and 5-hydroxylysine are important components of:",["Hemoglobin","Collagen","Keratin","Insulin"],1,"α-aa in protein.","Collagen."),
+M(4,"Which amino acid is both aromatic and heterocyclic?",["Phenylalanine","Tyrosine","Tryptophan","Histidine"],2,"دوّر على حمض موجود في العمودين.","Tryptophan: indole ring."),
+M(3,"Hydroxyproline is ____ while hydroxylysine is ____:",["Polar charged / polar uncharged","Polar uncharged / polar charged","Non-polar / polar","Both non-polar"],1,"آخر مربع في الخريطة.","OH proline polar uncharged، OH lysine polar charged."),
+M(4,"Regarding phenylalanine, which is correct?",["Polar uncharged","Contains imidazole ring","Aromatic non-polar amino acid","Derived amino acid"],2,"عمود Aromatic.","Phenylalanine aromatic non-polar."),
+X(2,"Match (from Match 2 in the file):",[["Proline","Imino acid"],["Lysine","Basic amino acid"],["Leucine","Branched chain amino acid"],["Tyrosine","Aromatic amino acid"]],"Match (2) في صفحة 2.","ممتاز."),
+X(4,"Match each amino acid with its ring:",[["Histidine","Imidazole"],["Tryptophan","Indole"],["Proline","Pyrrolidine"],["Phenylalanine","Benzene (phenyl)"]],"صفحة 4.","تمام."),
+C(4,"Proline is not a true amino acid; it is an ________ acid.",["imino"],"تحت Proline.","Imino acid."),
+E(4,"Write short notes on aromatic and heterocyclic amino acids.",["Aromatic (phenyl ring): phenylalanine (non-polar), tyrosine (hydroxy-Phe, polar uncharged, made from Phe), tryptophan (non-polar)","Heterocyclic: histidine (imidazole, polar +ve), tryptophan (indole), proline (pyrrolidine — imino acid, non-polar)"])
+]},
+
+{ id:"s4", title:"Classification According to Polarity", ar:"التصنيف حسب القطبية", pages:"3, 1 – 2",
+ideas:[
+["Based on polarity of the R side chain (formation of hydrogen bonds).","حسب قطبية السلسلة الجانبية."],
+["Polar: R is charged (+ve/−ve) OR contains SH, NH, OH. Non-polar: R not charged and has no SH, NH, OH.","القطبي فيه شحنة أو SH/NH/OH."],
+["Non-polar (hydrophobic): Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro.","غير القطبية."],
+["Polar charged: −ve (acidic): Asp, Glu; +ve (basic): Lys, Arg, His.","القطبية المشحونة."],
+["Polar uncharged: OH (Ser, Thr, Tyr), SH (Cys), NH (Asn, Gln).","القطبية غير المشحونة."],
+["Valine & proline are uncharged non-polar; proline is an imino acid and can't form hydrogen bonds.","البرولين والفالين non-polar."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Non-polar (hydrophobic)</th><th>Polar charged −ve</th><th>Polar charged +ve</th><th>Polar uncharged</th></tr>
+<tr><td>Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro</td><td>Asp, Glu (acidic)</td><td>Lys, Arg, His (basic)</td><td>OH: Ser, Thr, Tyr<br>SH: Cys<br>NH: Asn, Gln</td></tr></table></div>
+<div class="boxes"><div>Polar<small>charged OR has SH / NH / OH</small></div><div>Non-polar<small>no charge, no SH / NH / OH</small></div></div>`,
+cards:[
+["Polar amino acids are those whose R","Is charged or contains SH, NH or OH"],
+["Non-polar (hydrophobic) amino acids","Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro"],
+["Polar uncharged amino acids","Ser, Thr, Tyr (OH) — Cys (SH) — Asn, Gln (NH)"],
+["Polar −ve charged","Aspartate, glutamate"],
+["Polar +ve charged","Lysine, arginine, histidine"],
+["Uncharged non-polar imino acid that can't form H bonds","Proline"]
+],
+qs:[
+M(3,"Polarity classification of amino acids is based on:",["Number of carboxyl groups","Polarity of the R side chain","Metabolic fate","Synthesis in the body"],1,"II- Polarity.","Polarity of R side chain."),
+M(3,"An amino acid is polar if its R group:",["Has no charge and no OH","Is charged or contains SH, NH or OH","Contains a benzene ring only","Contains methyl group"],1,"Polar vs Non-polar في الخريطة.","مشحون أو فيه SH أو NH أو OH."),
+M(3,"Which of the following is a non-polar amino acid?",["Serine","Leucine","Glutamine","Lysine"],1,"قائمة Non Polar.","Leucine."),
+M(3,"Which of the following is polar with a negative charge?",["Lysine","Glutamate","Serine","Valine"],1,"Charged −ve.","Asp وGlu."),
+M(3,"Histidine is classified by polarity as:",["Non-polar","Polar uncharged","Polar +ve charged","Polar −ve charged"],2,"Charged +ve.","Lys وArg وHis."),
+M(3,"Cysteine is polar uncharged because it contains:",["OH group","SH group","NH group","Charged R"],1,"Uncharged SH.","SH."),
+M(3,"Asparagine and glutamine are polar uncharged because they contain:",["OH","SH","NH (amide)","Negative charge"],2,"Uncharged NH.","NH."),
+M(2,"An uncharged non-polar amino acid that is an imino acid and cannot form hydrogen bonds is:",["Valine","Proline","Serine","Tyrosine"],1,"Cases رقم 7 في صفحة 2.","Proline."),
+M(4,"Methionine is classified as:",["Polar uncharged","Non-polar","Polar +ve","Polar −ve"],1,"رغم إن فيه كبريت!","Methionine non-polar (مفيهوش SH حر)، أما Cysteine فـ polar uncharged."),
+M(3,"Tyrosine is polar uncharged while phenylalanine is non-polar because tyrosine contains:",["SH group","OH group","Imidazole","Charge"],1,"سؤال بخطوتين: إيه الفرق في التركيب؟","التيروسين فيه OH."),
+X(2,"Match (from Match 4 in the file):",[["Uncharged non-polar A.A.","Valine"],["Uncharged polar A.A.","Cysteine"],["Charged amino acid","Histidine"],["A.A. that contains disulfide bond","Cystine"]],"Match (4) في صفحة 2.","ممتاز."),
+X(3,"Match each amino acid with its polarity:",[["Glycine","Non-polar"],["Threonine","Polar uncharged"],["Aspartate","Polar −ve"],["Arginine","Polar +ve"],["Tryptophan","Non-polar"]],"الخريطة في صفحة 3.","تمام."),
+C(1,"Valine is classified as an uncharged ________ amino acid.",["nonpolar","non-polar","non polar"],"Enumerate: two non-polar.","Non-polar."),
+E(3,"Classify amino acids according to polarity with examples.",["Non-polar (hydrophobic): Gly, Ala, Val, Leu, Ile, Met, Phe, Trp, Pro","Polar charged −ve (acidic): Asp, Glu","Polar charged +ve (basic): Lys, Arg, His","Polar uncharged: Ser, Thr, Tyr (OH), Cys (SH), Asn, Gln (NH)"])
+]},
+
+{ id:"s5", title:"Nutritional & Metabolic Classification", ar:"التصنيف الغذائي والأيضي", pages:"3, 1 – 2",
+ideas:[
+["Nutritional = whether amino acid can be synthesized in the body.","حسب هل الجسم يقدر يصنعه."],
+["Essential: not formed in body → must be taken in diet; deficiency → ↓ protein synthesis & growth (−ve N₂ balance). Ile, Leu, Thr, Val, Met, Phe, Trp, Lys, His (I Love Toto Very Much Perhaps Toto Loves Hisham).","الأساسية لازم من الأكل."],
+["Semi-essential: arginine — formed at a rate enough for adults but not for growing children.","شبه الأساسي: الأرجينين."],
+["Non-essential: formed at a rate enough for adults & growing children (the rest, e.g. glycine, serine, alanine).","غير الأساسية."],
+["High biological value proteins: contain all essential amino acids (milk, meat, egg). Low: deficient in ≥ 1 essential amino acid (most plant proteins, e.g. zein of maize deficient in Trp).","قيمة البروتين الحيوية."],
+["Metabolic: pure ketogenic (Leu, Lys → ketone bodies); pure glucogenic (14 aa, e.g. glycine, methionine → glucose); mixed (Trp, Ile, Phe, Tyr → both).","حسب المصير الأيضي."]
+],
+diagram:`<div class="tblw"><table class="t"><tr><th>Essential</th><th>Semi-essential</th><th>Non-essential</th></tr>
+<tr><td>Not formed → must be in diet<br>Ile, Leu, Thr, Val, Met, Phe, Trp, Lys, His</td><td>Enough for adults, not for growing children<br><b>Arginine</b></td><td>Enough for adults & growing children<br>Gly, Ser, Ala… (rest)</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th>Pure ketogenic</th><th>Mixed</th><th>Pure glucogenic</th></tr>
+<tr><td>Give ketone bodies<br><b>Leucine, Lysine</b></td><td>Give glucose & ketone bodies<br>Trp, Ile, Phe, Tyr</td><td>Give glucose<br>14 aa (e.g. glycine, methionine)</td></tr></table></div>
+<div class="tblw"><table class="t"><tr><th>High biological value protein</th><th>Low biological value protein</th></tr>
+<tr><td>Contains all essential aa — milk, meat, egg</td><td>Deficient in ≥ 1 essential aa — most plant proteins (zein of maize: ↓ Trp)</td></tr></table></div>`,
+cards:[
+["Define essential amino acids","Not formed in the body → must be supplied in diet"],
+["Semi-essential amino acid","Arginine — enough for adults, not for growing children"],
+["Pure ketogenic amino acids","Leucine & lysine"],
+["Mixed amino acids","Tryptophan, isoleucine, phenylalanine, tyrosine"],
+["High biological value proteins","Contain all essential amino acids — milk, meat, egg"],
+["Deficiency of essential amino acids causes","↓ protein synthesis & growth (−ve nitrogen balance)"]
+],
+qs:[
+P(2022,1,"Which of the following is NOT an essential amino acid?",["Tryptophan","Methionine","Lysine","Serine"],3,"I Love Toto…","Serine non-essential."),
+P(2022,1,"The semi-essential (half-essential) amino acid is:",["Glutamate","Tyrosine","Arginine","Cysteine"],2,"Semi essential.","Arginine."),
+P(2024,1,"Proteins containing all the essential amino acids have:",["High biological value","Moderate biological value","Low biological value","Low molecular weight"],0,"HBV protein.","High biological value."),
+P(2024,1,"Amino acids that are formed in the body at a rate enough for adults but not enough for growing animals:",["Essential amino acids","Semi-essential amino acids","Non-essential amino acids","Glucogenic amino acids"],1,"المرة دي التعريف جالك وإنت تقول الاسم.","Semi-essential."),
+P(2024,1,"One of the following is a pure ketogenic amino acid:",["Tyrosine","Methionine","Leucine","Tryptophan"],2,"Pure ketogenic.","Leucine وLysine بس."),
+P(2025,1,"Phenylalanine is:",["Pure galactogenic amino acid","Pure glucogenic amino acid","Pure ketogenic amino acid","Glucogenic and ketogenic amino acid"],3,"Mixed aa.","Mixed: بيدّي glucose وketone bodies."),
+P(2025,1,"Which of the following is semi-essential amino acid?",["Alanine","Valine","Arginine","Histidine"],2,"Semi essential.","Arginine."),
+P(2026,1,"Examples of essential amino acids include:",["Valine and methionine","Alanine and phenylalanine","Lysine and serine","Cysteine and glycine"],0,"I Love Toto Very Much…","Valine وMethionine."),
+P(2026,1,"The following are purely ketogenic amino acids:",["Leucine and lysine","Isoleucine and tyrosine","Valine and threonine","Phenylalanine and tryptophan"],0,"Pure ketogenic.","Leucine وLysine."),
+M(2,"A child on a diet rich in maize (low biological value protein) has delayed growth. Lysine and leucine are:",["Non-essential amino acids","Essential amino acids","Semi-essential amino acids","Expensive amino acids"],1,"Cases في صفحة 2.","Essential: لازم تيجي من الأكل."),
+M(2,"The dietary advice for a child with delayed growth due to low biological value protein diet is:",["Increase maize","High biological value proteins (milk, egg) or a mixture of low biological value proteins","Avoid all proteins","Give glucose only"],1,"Cases — سؤال 4.","بروتين عالي القيمة أو خليط من بروتينات منخفضة القيمة."),
+M(3,"Zein of maize is a low biological value protein deficient in:",["Lysine only","Tryptophan","Glycine","Alanine"],1,"جدول Proteins في الخريطة.","Deficient in tryptophan."),
+M(1,"Tryptophan is metabolically classified as mixed amino acid because:",["It gives ketone bodies only","It can give glucose and ketone bodies","It gives glucose only","It is essential"],1,"Explain رقم 7.","بيدّي glucose وketone bodies."),
+M(1,"Glycine is classified as pure glucogenic amino acid because:",["It gives ketone bodies","It can give glucose inside the body","It is essential","It is symmetric"],1,"Explain رقم 10.","بيدّي glucose بس."),
+M(3,"Deficiency of essential amino acids leads to:",["Positive nitrogen balance","Negative nitrogen balance with ↓ protein synthesis & growth","Increased growth","Ketosis only"],1,"تحت Essential في الخريطة.","−ve N₂ balance."),
+M(3,"An essential, glucogenic, non-polar, sulfur-containing amino acid is:",["Cysteine","Methionine","Leucine","Tyrosine"],1,"Question في آخر الخريطة — سؤال بخطوتين.","Methionine."),
+M(3,"A non-essential, mixed, polar, aromatic, OH-containing amino acid is:",["Phenylalanine","Tyrosine","Serine","Tryptophan"],1,"Question في آخر الخريطة.","Tyrosine."),
+X(2,"Match (from Match 3 in the file):",[["Tryptophan","Mixed amino acid"],["Lysine","Ketogenic amino acid"],["Alanine","Glucogenic amino acid"],["Tyrosine","Hydroxyl aromatic amino acid"]],"Match (3) في صفحة 2.","ممتاز."),
+X(3,"Match each amino acid with its nutritional class:",[["Valine","Essential"],["Arginine","Semi-essential"],["Serine","Non-essential"],["Histidine","Essential"],["Glycine","Non-essential"]],"III- Nutritional.","تمام."),
+C(1,"Arginine is semi-essential because it is formed at a rate enough for adults but not for growing ________.",["children","child"],"Explain رقم 3.","Children (and adolescents)."),
+E(2,"Compare essential and non-essential amino acids (definition & examples).",["Essential: not formed in the body → must be supplied in diet","Examples: isoleucine, leucine, threonine, valine, methionine, phenylalanine, tryptophan, lysine, histidine","Non-essential: formed in body in sufficient amounts for adults & growing children","Examples: glycine, serine, alanine (the rest except arginine)"]),
+E(2,"Compare pure ketogenic and mixed amino acids (definition & example).",["Pure ketogenic: give ketone bodies inside the body — leucine & lysine","Mixed: give glucose and ketone bodies — phenylalanine, tyrosine, tryptophan, isoleucine"])
+]},
+
+{ id:"s6", title:"Properties of Amino Acids & Peptide Bond", ar:"خواص الأحماض الأمينية والرابطة الببتيدية", pages:"5, 1 – 2",
+ideas:[
+["Amphoteric: amino acids react with both acids and bases → ampholytes (have both amino & carboxyl groups).","بيتفاعل كحمض وكقاعدة."],
+["In acidic medium: positively charged (R−NH₃⁺) → cationic, moves to cathode (act as base, + H⁺).","في الوسط الحمضي: موجب."],
+["In alkaline medium: negatively charged (R−COO⁻) → anionic, moves to anode (act as acid, − H⁺).","في الوسط القلوي: سالب."],
+["At isoelectric point (IEP): equal +ve & −ve charges → dipolar ion (zwitter ion), at pH 6.02 for monoamino monocarboxylic aa → cannot migrate in electric field.","عند الـ IEP مش بيتحرك في المجال الكهربي."],
+["Peptide bond: condensation reaction (H₂O removed) between COOH of one aa and NH₂ of another = covalent bond.","الرابطة الببتيدية covalent."],
+["2 aa → dipeptide (1 peptide bond); 3 → tripeptide; 2–10 → oligopeptide; 11–49 → polypeptide; > 50 → protein.","أسماء الببتيدات حسب العدد."]
+],
+diagram:`<h3 class="dg">Amphoteric property</h3>
+<div class="flow"><div class="b">Alkaline medium<small>− H⁺ (acts as acid)</small></div><span class="x">←</span><div class="b">Zwitter ion<small>at IEP pH 6.02</small></div><span class="x">→</span><div class="b">Acidic medium<small>+ H⁺ (acts as base)</small></div></div>
+<div class="flow"><div class="b">−ve (anionic)<small>→ anode</small></div><div class="b">No migration</div><div class="b">+ve (cationic)<small>→ cathode</small></div></div>
+<h3 class="dg">Peptides</h3>
+<div class="tblw"><table class="t"><tr><th>Number of aa</th><th>Name</th></tr><tr><td>2</td><td>Dipeptide (1 peptide bond)</td></tr><tr><td>3</td><td>Tripeptide</td></tr><tr><td>2–10</td><td>Oligopeptide</td></tr><tr><td>11–49</td><td>Polypeptide</td></tr><tr><td>&gt; 50</td><td>Protein</td></tr></table></div>`,
+cards:[
+["Why are amino acids amphoteric?","They have both amino & carboxyl groups → react with acids & bases"],
+["Charge of amino acid in acidic medium","+ve (cationic) → moves to cathode"],
+["Charge of amino acid in alkaline medium","−ve (anionic) → moves to anode"],
+["Isoelectric point (IEP)","pH 6.02: equal charges → zwitter ion → no migration in electric field"],
+["Type of reaction forming the peptide bond","Condensation (water removed) — covalent bond"],
+["Oligopeptide vs polypeptide","2–10 aa vs 11–49 aa (> 50 = protein)"]
+],
+qs:[
+P(2021,1,"The zwitter ion is:",["The dipolar ion","Positively charged ions","Negatively charged ions","Non charged ion"],0,"Zwitter ion في صفحة 5.","Dipolar ion: شحنة موجبة وسالبة متساويين."),
+P(2026,1,"At the isoelectric point (IEP), the amino acids:",["Have a net positive charge","Have a net negative charge","Have dipolar ions (zwitterions)","Exist only in uncharged form"],2,"In IEP.","Dipolar ions (zwitterions)."),
+M(5,"In acidic medium, amino acids:",["Act as acids and become −ve","Act as bases (gain H⁺) and become +ve charged","Become zwitter ions","Do not change"],1,"In Acidic medium.","+ H⁺ → cationic."),
+M(5,"In an electric field at alkaline pH, an amino acid migrates toward the:",["Cathode","Anode","Does not migrate","Both"],1,"سؤال بخطوتين: الشحنة إيه في القلوي؟","سالب → يروح للـ anode."),
+M(5,"The isoelectric point of monoamino monocarboxylic amino acids is at pH:",["5.02","6.02","7.4","8.02"],1,"In IEP.","pH 6.02."),
+M(1,"At the isoelectric point, amino acids cannot migrate in an electric field because:",["They are uncharged","They carry equal negative and positive charges","They are precipitated","They are hydrolyzed"],1,"Explain رقم 6 و9.","شحنات متساوية."),
+M(5,"The peptide bond is formed by:",["Hydrolysis reaction","Condensation reaction with removal of water","Oxidation","Addition of water"],1,"Peptide bond formation.","Condensation: بيطلع H₂O."),
+M(5,"The peptide bond is a:",["Hydrogen bond","Ionic bond","Covalent bond","Disulfide bond"],2,"Peptide bond = …","Covalent bond."),
+M(5,"A peptide formed of 25 amino acids is called:",["Oligopeptide","Polypeptide","Protein","Tripeptide"],1,"الجدول تحت Peptide bond formation.","11–49 = polypeptide."),
+M(5,"A dipeptide contains:",["2 amino acids and 2 peptide bonds","2 amino acids and 1 peptide bond","3 amino acids","1 amino acid"],1,"2 ← aa / 1 ← peptide bond.","2 aa و1 peptide bond."),
+M(5,"Amino acids are called ampholytes because they:",["Are only acids","Act as acid and as base","Are only bases","Are neutral"],1,"Amphoteric.","بيشتغلوا كحمض وكقاعدة."),
+X(5,"Match each medium with the state of the amino acid:",[["Acidic medium","Cationic, moves to cathode"],["Alkaline medium","Anionic, moves to anode"],["Isoelectric point","Zwitter ion, no migration"]],"صفحة 5.","تمام."),
+X(5,"Match each number of amino acids with the name:",[["2 amino acids","Dipeptide"],["2–10 amino acids","Oligopeptide"],["11–49 amino acids","Polypeptide"],["More than 50","Protein"]],"جدول الببتيدات.","ممتاز."),
+C(5,"The isoelectric point of monoamino monocarboxylic amino acids is at pH ____.",["6.02","6,02"],"In IEP.","6.02."),
+E(1,"Give an account on the amphoteric properties of amino acids.",["Amino acids react with both acids and bases → ampholytes","In acidic medium: positively charged (R−NH₃⁺)","In alkaline medium: negatively charged (R−COO⁻)","At IEP: equal charges → dipolar ions (zwitterions) at pH 6.02 for monoamino monocarboxylic aa","At IEP the amino acid cannot migrate in electric field"])
+]}
+]};
+
+/* ===================== ENGINE ===================== */
+const KEY="medrev_"+DATA.id;
+const SESSION=Date.now();
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.st=S.st||{};S.q=S.q||{};S.mock=S.mock||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+DATA.stations.forEach(s=>s.qs.forEach((q,i)=>{q.id=s.id+"-"+i;q.sid=s.id}));
+const ALLQ=DATA.stations.flatMap(s=>s.qs);
+const SBY={};DATA.stations.forEach((s,i)=>{SBY[s.id]=s;s.n=i+1});
+const app=document.getElementById("app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const PRAISE=["عاش يا دكتور! 👏","برافو عليك! إجابة دكتور بجد 🩺","كده الدكتور الشرير مش هيعرف يوقعك 😎","ممتاز! المعلومة دي ثبتت 💪","تحفة! كمّل كده 🌟","الله ينور! 🔥","صح الصح ✅ إنت جاهز"];
+const RETRY=["قربت… فكر تاني 🤔","لأ، ركّز في التفاصيل وجرب كمان مرة","مش دي، بس إنت قادر 💪 حاول تاني"];
+const SHOWN=["مش مشكلة خالص، السؤال ده دخل بنك أغلاطك وهيرجعلك لحد ما يثبت 📌","ولا يهمك، الغلط هنا أحسن من الامتحان. اتسجل في بنك الأغلاط 📌"];
+const TYPE={mcq:"اختار الإجابة",complete:"أكمل (اكتب الكلمة)",match:"وصّل",diagram:"أكمل المخطط",essay:"سؤال مقالي قصير"};
+
+function qr(id){return S.q[id]||(S.q[id]={att:0,ok:0})}
+function record(q,ok,sure){if(sure===undefined)sure=true;const r=qr(q.id);r.att=(r.att||0)+1;if(ok)r.ok=(r.ok||0)+1;
+ if(ok&&sure){r.misc=0;if(r.wrong&&!r.mastered){r.okS=r.okS||[];if(!r.okS.includes(SESSION))r.okS.push(SESSION);if(r.okS.length>=2)r.mastered=true}}
+ else if(ok&&!sure){r.wrong=(r.wrong||0)+1;r.guess=(r.guess||0)+1;r.okS=[];r.mastered=false}
+ else{r.wrong=(r.wrong||0)+1;r.okS=[];r.mastered=false;if(sure)r.misc=(r.misc||0)+1}save()}
+const inBank=id=>{const r=S.q[id];return !!(r&&r.wrong&&!r.mastered)};
+const bankAll=()=>ALLQ.filter(q=>inBank(q.id));
+const bankToday=()=>bankAll().filter(q=>!((S.q[q.id].okS||[]).includes(SESSION)));
+function stAcc(sid){let a=0,o=0;SBY[sid].qs.forEach(q=>{const r=S.q[q.id];if(r&&r.att){a+=r.att;o+=r.ok||0}});return a?Math.round(o/a*100):null}
+function confetti(){const e=["🎉","⭐","✨","🩺","💜","🌟","🎊"];for(let i=0;i<26;i++){const s=document.createElement("span");s.className="conf";s.textContent=pick(e);s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function normal(s){return String(s).toLowerCase().replace(/[\s'’`\-–_.,]/g,"")}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return m[a.length][b.length]}
+
+/* ---------- Guides ---------- */
+const GUIDE={
+ map:["🧭 إزاي تستخدم الداشبورد؟","الهدف: إنك تطلّع المعلومة من دماغك بدقة، بكل الأشكال اللي ممكن تيجي بيها في الامتحان، وتعرف نقط ضعفك وتشتغل عليها لحد ما تثبت.",["امشي على المحطات بالترتيب. في كل محطة: الأفكار والمخططات ← البطاقات ← الأسئلة.","كل سؤال تغلط فيه أو تجاوبه بالتخمين بيدخل «بنك أغلاطي». راجعه كل يوم.","لما تخلص المحطات اعمل «اختبار محاكاة» بالوقت.","افتح «تقريري» عشان تعرف تشتغل على إيه وإزاي."]],
+ ideas:["💡 الأفكار والمخططات","الهدف: تشوف خلاصة المحطة كلها قبل ما تتسأل فيها.",["اقرا كل فكرة بالإنجليزي، والسطر العربي تحتها بيوضحها.","ركّز في المخططات والجداول، معظم الأسئلة جاية منها.","مش لازم تحفظ هنا. ده تمهيد، وكمان مرجع ترجعله لما تغلط.","لو حاجة مش واضحة، افتح الملف على الصفحات المكتوبة فوق."]],
+ cards:["🃏 البطاقات","الهدف: تدرّب نفسك تطلّع المعلومة من دماغك (استدعاء) وتقيس نفسك بدقة.",["فوق كل بطاقة مكتوب المطلوب في ظهرها: تعريف، سبب، رقم، عدّد، مقارنة، مكان… عشان تعرف بتدوّر على إيه.","اكتب اللي فاكره في المربع (أو قوله بصوت عالي) قبل ما تقلب.","العدّاد بيحسب وقت تفكيرك: أخضر لحد 30 ثانية، وبعدها أصفر، وبعد الدقيقة أحمر.","بعد ما تقلب قارن وقيّم نفسك بأمانة: كاملة، ناقصة، معرفتهاش. الناقصة والمش معروفة بيرجعولك تاني.","«البطاقات الأساسية» أهم المعلومات، و«كل البطاقات» فيها كمان كل أسئلة المحطة كبطاقات."]],
+ quiz:["📝 الأسئلة","الهدف: تتسأل في نفس المعلومة بأشكال مختلفة زي الامتحان: مباشر، ومن الاتجاه العكسي، وحالة مريض، و«أنهي عبارة صح»، وأرقام، ومسارات.",["قبل ما تعرف الإجابة اختار «متأكد» أو «بخمّن» بأمانة. ده اللي بيكشف المعلومات الغلط اللي ثابتة في دماغك.","لو غلطت: هيديك تلميح ورقم الصفحة. ارجع للصفحة فعلًا قبل ما تجاوب تاني.","لو غلطت مرتين: الإجابة الصح هتظهر، والسؤال يدخل بنك الأغلاط.","النجوم على حسب إجاباتك الصح من أول مرة: 90% = 3 نجوم، 70% = نجمتين."]],
+ bank:["📌 بنك أغلاطي","الهدف: تشتغل على أغلاطك بس، لحد ما تتأكد إنها ثبتت فعلًا.",["فيه الأسئلة اللي غلطت فيها، واللي جاوبتها صح بالتخمين.","السؤال بيخرج لما تجاوبه صح وإنت متأكد، في جلستين مختلفتين (النهارده ومرة بعدين).","«بطاقات أغلاطي من الاتجاهين» بتسمّعلك كل غلطة من السؤال للإجابة ومن الإجابة للسؤال.","راجع البنك كل يوم لحد ما يفضى."]],
+ mock:["⏱️ اختبار المحاكاة","الهدف: تتدرب على الامتحان الحقيقي: دقيقة لكل سؤال، ومن غير أي مساعدة.",["فوق هتلاقي الوقت الكلي، ووقت السؤال اللي إنت فيه. لو عدّى دقيقة بيبقى أحمر.","لو سؤال واخد وقت، علّم «بخمّن» وكمّل، وارجعله في الآخر.","في النتيجة هتعرف درجتك، ومتوسط وقتك، والأسئلة اللي أخدت فيها وقت أكتر من دقيقة.","الأغلاط بتدخل بنك الأغلاط لوحدها."]],
+ lmap:["🗺️ خريطة الدرس","الهدف: تشوف الدرس كله مترتب في دماغك: محاور رئيسية، وتحت كل محور أهم النقط، عشان المعلومة تدخل مترتبة وتعرف تستدعيها.",["ابدأ بيها قبل المحطات، وارجعلها بعد ما تخلص.","جرّب تقفل الشاشة وتقول المحاور بالترتيب من دماغك، وبعدين قول نقط كل محور.","لو محور منهم مش واضح، ادخل محطته من الخريطة الرئيسية."]],
+ sheet:["🖨️ ورقة المراجعة","الهدف: خلاصة الدرس كله في ورق تطبعه أو تحفظه PDF، وتبص فيه قبل الامتحان.",["اضغط «طباعة / حفظ PDF». كل محطة بتبدأ في صفحة جديدة.","فيها: الأفكار الرئيسية، والجداول والمخططات، وأهم الأسئلة بإجاباتها.","استخدمها للمراجعة السريعة، مش بدل الأسئلة."]],
+ report:["📊 تقريري","الهدف: تعرف إنت فين، وتشتغل على إيه، وإزاي.",["«حالة معلوماتك»: المعلومات الثابتة، واللي محتاجة تثبيت، والغلط اللي إنت متأكد منه.","«حسب نوع السؤال»: أنهي شكل سؤال بيوقعك.","«خطة الشغل»: نقط ضعفك متقسمة على حسب طريقة المذاكرة (حفظ، استدعاء، ربط، من الاتجاهين…)، ومع كل واحدة الطريقة والصفحات.","ابدأ دايمًا بـ ⚠️ «غلط وإنت متأكد»."]]
+};
+function guide(k,open){const g=GUIDE[k];return `<details class="card" style="background:#fffbeb;border:2px solid #fde68a" ${open?"open":""}><summary style="cursor:pointer;font-weight:800">${g[0]} — إزاي أستخدم الجزء ده؟</summary><p style="margin:8px 0 4px"><b>🎯 ${g[1]}</b></p><ul style="margin:0;padding-right:20px">${g[2].map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
+
+/* ---------- Home / Name ---------- */
+function home(){
+ if(!S.name){app.innerHTML=`<div class="card hero"><h1 class="en">🩺 ${DATA.title}</h1><p>${DATA.sub}</p></div>
+ <div class="card center"><div class="medal">👋</div><h2>أهلًا يا دكتور!</h2><p>اكتب اسمك عشان نبدأ الرحلة</p>
+ <input class="tx name" id="nm" placeholder="اسمك" maxlength="40"><br><br><button class="btn" id="go">يلا نبدأ 🚀</button></div>`;
+ document.getElementById("go").onclick=()=>{const v=document.getElementById("nm").value.trim();if(!v)return;S.name=v;save();home()};return}
+ map();
+}
+
+/* ---------- Map ---------- */
+function map(){goTop();
+ const done=DATA.stations.filter(s=>S.st[s.id]&&S.st[s.id].done).length;
+ const stars=DATA.stations.reduce((t,s)=>t+((S.st[s.id]||{}).stars||0),0);
+ const bank=bankAll().length,all=done===DATA.stations.length;
+ let h=`<div class="card hero"><h1 class="en">🩺 ${DATA.title}</h1><p>أهلًا يا دكتور <b>${esc(S.name)}</b> — ${DATA.sub}</p>
+ <div style="margin-top:10px" class="row"><span class="pill" style="background:#ffffff33;color:#fff">⭐ ${stars} / ${DATA.stations.length*3}</span><span class="pill" style="background:#ffffff33;color:#fff">✅ ${done} / ${DATA.stations.length} محطات</span><span class="pill" style="background:#ffffff33;color:#fff">📌 بنك الأغلاط: ${bank}</span></div>
+ <div class="bar" style="margin-top:10px;background:#ffffff44"><i style="width:${done/DATA.stations.length*100}%;background:#fff"></i></div></div>
+${guide("map",!done)}
+ <div class="card"><div class="row" style="justify-content:center">
+ <button class="btn orange" onclick="bankView()">📌 بنك أغلاطي (${bank})</button>
+ <button class="btn pink" onclick="mockIntro()">⏱️ اختبار محاكاة</button>
+ <button class="btn green" onclick="report()">📊 تقريري</button>
+ <button class="btn" onclick="lessonMap()">🗺️ خريطة الدرس</button>
+ <button class="btn sec" onclick="sheet()">🖨️ ورقة المراجعة</button>
+ <button class="btn" ${all?"":"disabled"} onclick="cert()">🏅 الشهادة</button><a class="btn sec" href="index.html" style="text-decoration:none">🏠 أولى طب</a></div>
+ <p class="mut center" style="margin:6px 0 0">كل محطة فيها: الأفكار والمخططات ← البطاقات ← الأسئلة. الشهادة بتتفتح لما تخلص كل المحطات.</p></div>
+ <div class="grid">`;
+ DATA.stations.forEach(s=>{const st=S.st[s.id]||{};const acc=stAcc(s.id);const nb=s.qs.filter(q=>inBank(q.id)).length;
+ h+=`<div class="card st ${st.done?"done":""}" onclick="station('${s.id}')"><div class="row" style="justify-content:space-between"><span class="num">${s.n}</span><span class="stars">${"⭐".repeat(st.stars||0)}${"☆".repeat(3-(st.stars||0))}</span></div>
+ <div class="en" style="font-weight:800;margin-top:6px">${s.title}</div><div class="mut">${s.ar}</div>
+ <div style="margin-top:6px"><span class="pg">📖 صفحات ${s.pages}</span> ${nb?`<span class="pill r">📌 ${nb}</span>`:""} ${acc!==null?`<span class="pill ${acc>=80?"g":acc>=60?"y":"r"}">${acc}%</span>`:""}</div></div>`});
+ h+=`</div><div class="card noprint"><b>💾 حفظ التقدم</b><p class="mut" style="margin:4px 0">التقدم بيتحفظ لوحده على الجهاز ده. لو هتنقل لجهاز تاني أو هتمسح بيانات المتصفح، نزّل ملف التقدم الأول.</p>
+ <div class="row"><button class="btn sec" onclick="exportP()">⬇️ تنزيل ملف التقدم</button><label class="btn sec">⬆️ استرجاع التقدم<input type="file" accept=".json" style="display:none" onchange="importP(this)"></label><button class="btn sec" onclick="rename()">✏️ تغيير الاسم</button></div></div>`;
+ app.innerHTML=h;
+}
+function rename(){const v=prompt("اكتب اسمك",S.name||"");if(v&&v.trim()){S.name=v.trim();save();map()}}
+function exportP(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progress-"+DATA.id+".json";a.click()}
+function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.q){S=d;S.st=S.st||{};S.mock=S.mock||[];save();map()}}catch(e){alert("الملف ده مش ملف تقدم صحيح")}};r.readAsText(f)}
+
+/* ---------- Station ---------- */
+function station(sid,tab){goTop();tab=tab||"ideas";const s=SBY[sid];
+ let h=`<div class="card"><div class="row" style="justify-content:space-between"><button class="btn sec" onclick="map()">→ الخريطة</button><span class="pg">📖 راجع صفحات ${s.pages} في الملف</span></div>
+ <h2 class="en" style="margin:8px 0 0">${s.n}. ${s.title}</h2><div class="mut">${s.ar}</div></div>
+ <div class="tabs"><button class="${tab=="ideas"?"on":""}" onclick="station('${sid}','ideas')">💡 الأفكار والمخططات</button><button class="${tab=="cards"?"on":""}" onclick="station('${sid}','cards')">🃏 البطاقات</button><button class="${tab=="quiz"?"on":""}" onclick="station('${sid}','quiz')">📝 الأسئلة</button></div><div id="body"></div>`;
+ app.innerHTML=h;const b=document.getElementById("body");
+ if(tab=="ideas"){b.innerHTML=guide("ideas",s.n==1&&!S.st[s.id])+`<div class="card"><h3 style="margin-top:0">💡 الأفكار الرئيسية</h3>${s.ideas.map(i=>`<div class="idea"><div class="e">${i[0]}</div><div class="a">${i[1]}</div></div>`).join("")}</div>
+ <div class="card"><h3 style="margin-top:0">🗺️ المخططات</h3>${s.diagram}</div><div class="center"><button class="btn" onclick="station('${sid}','cards')">يلا على البطاقات 🃏</button></div>`}
+ else if(tab=="cards"){b.insertAdjacentHTML("beforebegin",guide("cards",s.n==1&&!S.st[s.id]));cards(s,b)}else{b.insertAdjacentHTML("beforebegin",guide("quiz",s.n==1&&!S.st[s.id]));quiz(s.qs.slice().sort((a,b)=>(a.t=="essay")-(b.t=="essay")),"station",b,s)}
+}
+
+/* ---------- Flashcards ---------- */
+function cardKind(f){
+ if(/patient|case|diagnos|presents|develops/i.test(f))return"🩺 تشخيص / حالة";
+ if(/^Why|cause of|because|reason|How does|How is|How are/i.test(f))return"❓ تعليل / سبب / آلية";
+ if(/ vs |compare|differ|versus/i.test(f))return"⚖️ مقارنة / فرق";
+ if(/^Define|^Meaning|^What is|is called|^Term|definition/i.test(f))return"📖 تعريف";
+ if(/\b(is|are) an?$/i.test(f.trim())||/belongs to|classified as|is classified|class of|is an example of|example of|type of|kind of|is a:|is an:|is the:/i.test(f))return"🏷️ تصنيف / نوع";
+ if(/\b(number|value|count|how many|concentration|level|life span|ratio|requirements?|diameter|normal|percentage|duration)\b|%|°C|temperature/i.test(f)||/\bpH\b/.test(f))return"🔢 رقم / قيمة";
+ if(/^(Two|Three|Four|Five|2 |3 |4 |5 |6 )|examples|types|causes|factors|contents|effects|steps|classes|forms|conditions|signs|organs|include|list/i.test(f))return"📋 عدّد / أمثلة";
+ if(/site|source|origin|located|formed in|produced by|arise|relay|nucleus|found in|where/i.test(f))return"📍 مكان / مصدر";
+ if(/function|action|role|effect|acts|inhibits|activates|used|stimulat/i.test(f))return"⚙️ وظيفة / تأثير";
+ if(/____|______/.test(f))return"✍️ أكمل المصطلح";
+ return"💡 معلومة / اسم";}
+function qCards(qs){return qs.filter(q=>(q.t=="mcq"||q.t=="complete")&&!/EXCEPT|\bNOT\b|INCORRECT|which is correct|Regarding|following statements|which of the following is correct/i.test(q.q)).map(q=>({f:q.q,b:(q.t=="mcq"?q.o[q.a]:q.ans[0])+(q.w?"\n\n"+q.w:""),k:q.t=="complete"?"✍️ أكمل المصطلح":cardKind(q.q)}))}
+let CT=null;
+function cardRun(deck,b,again){deck=shuffle(deck);const total=deck.length;let res={full:0,part:0,no:0},times=[],weak=[],seen=new Set();
+ function draw(){clearInterval(CT);if(!deck.length){const avg=times.length?Math.round(times.reduce((x,y)=>x+y,0)/times.length):0;
+  if(res.full>=total*0.8)confetti();
+  b.innerHTML=`<div class="card center"><div class="medal">🎯</div><h3>خلصت البطاقات!</h3>
+  <div class="row" style="justify-content:center"><span class="pill g">✅ افتكرتها كاملة: ${res.full}</span><span class="pill y">🟡 ناقصة: ${res.part}</span><span class="pill r">❌ معرفتهاش: ${res.no}</span></div>
+  <p>من أول مرة، من ${total} بطاقة. ومتوسط وقت التفكير ${avg} ثانية.</p>
+  ${weak.length?`<p class="mut">${weak.length} بطاقة ما افتكرتهاش كاملة من أول مرة. أعدهم دلوقتي لحد ما يثبتوا.</p><button class="btn orange" id="rw">🔁 أعيد البطاقات دي بس (${weak.length})</button>`:"<p>كله ثابت! 👑</p>"}
+  <div class="row" style="justify-content:center;margin-top:6px">${again||""}</div></div>`;
+  const rw=document.getElementById("rw");if(rw)rw.onclick=()=>cardRun(weak.map(c=>({f:c.f,b:c.b,k:c.k})),b,again);return}
+  const c=deck[0];let sec=0;goTop();
+  b.innerHTML=`<div class="card"><div class="qhead"><span class="tag">بطاقة ${total-deck.length+1} من ${total}</span><span id="ct" class="pill g">⏱️ 0:00</span></div>
+  <div class="idea" style="margin:6px 0"><b>🎯 المطلوب في ظهر البطاقة: ${c.k}</b></div>
+  <div class="fc" id="fc" style="height:auto;min-height:200px"><div class="in" style="min-height:200px"><div class="face front" style="flex-direction:column;gap:4px">${c.f.split("\n").filter(x=>x.trim()).map(l=>`<div dir="auto" style="unicode-bidi:plaintext">${esc(l)}</div>`).join("")}</div><div class="face back" style="font-size:16.5px;flex-direction:column;gap:4px">${c.b.split("\n").filter(x=>x.trim()).map(l=>`<div dir="auto" style="unicode-bidi:plaintext">${esc(l)}</div>`).join("")}</div></div></div>
+  <div id="pre"><textarea class="tx" id="mine" style="min-height:70px" placeholder="اكتب اللي فاكره هنا قبل ما تقلب (أو قوله بصوت عالي)…"></textarea>
+  <div class="center"><button class="btn" id="fl">اقلب البطاقة 🔄</button></div></div><div id="post"></div></div>`;
+  CT=setInterval(()=>{sec++;const e=document.getElementById("ct");if(e){e.textContent="⏱️ "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");e.className="pill "+(sec>60?"r":sec>30?"y":"g")}},1000);
+  document.getElementById("fl").onclick=()=>{clearInterval(CT);times.push(sec);const mine=document.getElementById("mine").value.trim();document.getElementById("fc").classList.add("flip");
+   document.getElementById("pre").innerHTML=mine?`<div class="fb" style="background:#f8fafc;border:2px dashed #c7d2fe"><b>✍️ إنت كتبت:</b><div class="en" style="white-space:pre-line">${esc(mine)}</div></div>`:"";
+   document.getElementById("post").innerHTML=`<p class="center" style="margin:10px 0 4px"><b>قارن بأمانة وقيّم نفسك:</b></p><div class="row" style="justify-content:center"><button class="btn green" data-r="full">✅ افتكرتها كاملة</button><button class="btn orange" data-r="part">🟡 ناقصة</button><button class="btn pink" data-r="no">❌ معرفتهاش</button></div>`;
+   document.querySelectorAll("#post [data-r]").forEach(x=>x.onclick=()=>{const r=x.dataset.r;const first=!seen.has(c);seen.add(c);if(first){res[r]++;if(r!="full")weak.push(c)}
+    deck.shift();if(r=="part")deck.push(c);else if(r=="no")deck.splice(Math.min(2,deck.length),0,c);draw()})}}
+ draw()}
+function cards(s,b){const core=s.cards.map(c=>({f:c[0],b:c[1],k:cardKind(c[0])}));const extra=qCards(s.qs);
+ const again=`<button class="btn" onclick="station('${s.id}','cards')">🃏 البطاقات تاني</button><button class="btn green" onclick="station('${s.id}','quiz')">يلا على الأسئلة 📝</button>`;
+ b.innerHTML=`<div class="card center"><h3 style="margin-top:0">🃏 اختار مجموعة البطاقات</h3><p class="mut">كل بطاقة فوقها مكتوب المطلوب في ظهرها (تعريف، سبب، رقم…). اكتب أو قول اللي فاكره، اقلب، وقيّم نفسك. العدّاد بيوريك وقت تفكيرك.</p>
+ <button class="btn" id="c1">⭐ البطاقات الأساسية (${core.length})</button><button class="btn sec" id="c2">📚 كل بطاقات المحطة (${core.length+extra.length})</button></div>`;
+ document.getElementById("c1").onclick=()=>cardRun(core,b,again);document.getElementById("c2").onclick=()=>cardRun(core.concat(extra),b,again)}
+
+/* ---------- Question builders ---------- */
+function build(q,area){
+ const head=`<div class="qtext">${esc(q.q)}</div>`;
+ if(q.t=="mcq"){const ord=shuffle(q.o.map((_,i)=>i));let sel=null;
+ area.innerHTML=head+ord.map((i,k)=>`<button class="opt" data-i="${i}"><b>${"abcd"[k]}.</b> ${esc(q.o[i])}</button>`).join("");
+ const bs=[...area.querySelectorAll(".opt")];bs.forEach(x=>x.onclick=()=>{if(x.disabled)return;bs.forEach(y=>y.classList.remove("sel"));x.classList.add("sel");sel=+x.dataset.i});
+ return{ready:()=>sel!==null,check:()=>{const ok=sel===q.a;bs.forEach(x=>{if(+x.dataset.i===sel){x.classList.remove("sel");x.classList.add(ok?"ok":"bad");if(!ok)x.disabled=true}});if(ok)lock();return ok},reveal:()=>{bs.forEach(x=>{if(+x.dataset.i===q.a)x.classList.add("ok")});lock()}};
+ function lock(){bs.forEach(x=>x.disabled=true)}}
+ if(q.t=="complete"){area.innerHTML=head+`<input class="tx" id="cin" placeholder="Type your answer…" autocomplete="off" autocapitalize="off">`;const inp=area.querySelector("#cin");
+ return{ready:()=>inp.value.trim().length>0,check:()=>{const v=normal(inp.value);const ok=q.ans.some(a=>{const n=normal(a);return v===n||(n.length>5&&lev(v,n)<=1)});inp.style.borderColor=ok?"var(--ok)":"var(--bad)";if(ok)inp.disabled=true;return ok},reveal:()=>{inp.value=q.ans[0];inp.disabled=true;inp.style.borderColor="var(--ok)"}}}
+ if(q.t=="match"){const opts=shuffle([...new Set(q.items.map(i=>i[1]))]);
+ area.innerHTML=head+q.items.map((it,k)=>`<div class="mrow"><div class="l">${esc(it[0])}</div><select data-k="${k}"><option value="">— choose —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`).join("");
+ const ss=[...area.querySelectorAll("select")];
+ return{ready:()=>ss.every(s=>s.value),check:()=>{let ok=true;ss.forEach(s=>{const r=s.value===q.items[+s.dataset.k][1];s.className=r?"ok":"bad";if(!r)ok=false});if(ok)ss.forEach(s=>s.disabled=true);return ok},reveal:()=>ss.forEach(s=>{s.value=q.items[+s.dataset.k][1];s.className="ok";s.disabled=true})}}
+ if(q.t=="diagram"){const ans=q.blanks.map(i=>q.steps[i]);const opts=shuffle(ans);
+ area.innerHTML=head+`<div class="flow">${q.steps.map((st,i)=>(i?'<span class="x">→</span>':"")+(q.blanks.includes(i)?`<select data-i="${i}"><option value="">?</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:`<div class="b">${esc(st)}</div>`)).join("")}</div>`;
+ const ss=[...area.querySelectorAll("select")];
+ return{ready:()=>ss.every(s=>s.value),check:()=>{let ok=true;ss.forEach(s=>{const r=s.value===q.steps[+s.dataset.i];s.className=r?"ok":"bad";if(!r)ok=false});if(ok)ss.forEach(s=>s.disabled=true);return ok},reveal:()=>ss.forEach(s=>{s.value=q.steps[+s.dataset.i];s.className="ok";s.disabled=true})}}
+}
+
+/* ---------- Quiz runner ---------- */
+function quiz(list,mode,b,s){let i=0,firstOk=0,wrongs=[];const n=list.length;
+ function next(){if(i>=n)return finish();const q=list[i];goTop();
+ b.innerHTML=`<div class="card"><div class="qhead"><span><span class="tag">${TYPE[q.t]}</span>${q.y?` <span class="tag" style="background:#fef3c7;color:#92400e">📅 امتحان ${q.y}</span>`:""}</span><span class="mut">سؤال ${i+1} من ${n}</span></div>
+ <div class="bar" style="margin-bottom:10px"><i style="width:${i/n*100}%"></i></div>${mode=="bank"?`<div class="mut">من محطة: ${SBY[q.sid].ar}</div>`:""}
+ <div id="qa"></div><div id="fb"></div><div class="navq" id="nav"></div></div>`;
+ const qa=b.querySelector("#qa"),fb=b.querySelector("#fb"),nav=b.querySelector("#nav");
+ if(q.t=="essay")return essay(q,qa,fb,nav,ok=>{if(ok)firstOk++;else wrongs.push(q);i++;next()});
+ const h=build(q,qa);let tries=0;
+ function askBtns(){nav.innerHTML=`<div style="width:100%"><div class="mut center" style="margin-bottom:4px">${tries?"جرّب تاني:":"قبل ما تتحقق: إنت متأكد من إجابتك ولا بتخمّن؟"}</div><div class="row" style="justify-content:center">${tries?`<button class="btn" id="cs">تحقق ✔️</button>`:`<button class="btn green" id="cs">✅ متأكد</button><button class="btn orange" id="cg">🤔 بخمّن</button>`}</div></div>`;
+ nav.querySelector("#cs").onclick=()=>go(true);const g=nav.querySelector("#cg");if(g)g.onclick=()=>go(false)}
+ askBtns();
+ function go(sure){if(!h.ready()){fb.innerHTML=`<div class="fb bad">اختار/اكتب إجابة الأول 🙂</div>`;return}
+ const ok=h.check();
+ if(ok){if(tries===0){firstOk++;record(q,true,sure);if(sure)confettiSmall()}
+ if(tries===0&&!sure){wrongs.push(q);fb.innerHTML=`<div class="fb bad"><div class="big">صح 👍 بس إنت كنت بتخمّن</div><div>${esc(q.w||"")}</div><div style="margin-top:6px">المعلومة لسه مش ثابتة، فالسؤال دخل بنك الأغلاط لحد ما تجاوبه وإنت متأكد 📌</div></div>`}
+ else fb.innerHTML=`<div class="fb ok"><div class="big">${tries===0?pick(PRAISE):"أيوه كده! صححتها 👍"}</div><div>${esc(q.w||"")}</div></div>`;done()}
+ else{tries++;if(tries===1){record(q,false,sure);wrongs.push(q);fb.innerHTML=sure?`<div class="fb show"><div class="big">⚠️ انتبه! إنت كنت متأكد والإجابة غلط</div><div>ده أخطر نوع غلط: معلومة غلط ثابتة في دماغك. ركّز فيها كويس.</div><div style="margin-top:6px">💡 ${esc(q.h||"")}</div><div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`:`<div class="fb bad"><div class="big">${pick(RETRY)}</div><div>💡 ${esc(q.h||"")}</div><div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`;askBtns()}
+ else{h.reveal();fb.innerHTML=`<div class="fb show"><div class="big">الإجابة الصح ظهرت ✅</div><div>${esc(q.w||"")}</div><div style="margin-top:6px">${pick(SHOWN)}</div><div class="pg" style="margin-top:6px">📖 ارجع لصفحة ${q.p}</div></div>`;done()}}}
+ function done(){nav.innerHTML=`<button class="btn" id="nx">${i+1<n?"التالي ←":"النتيجة 🏁"}</button>`;nav.querySelector("#nx").onclick=()=>{i++;next()}}}
+ function finish(){goTop();const pct=n?Math.round(firstOk/n*100):0;
+ if(mode=="station"){const stars=pct>=90?3:pct>=70?2:1;const prev=S.st[s.id]||{};S.st[s.id]={done:true,stars:Math.max(prev.stars||0,stars),last:pct};save();
+ if(stars>=2)confetti();
+ const msg=pct>=90?"أداء دكتور جامد! المحطة دي بقت في جيبك 🏆":pct>=70?"شغل حلو جدًا! شوية مراجعة على الأغلاط وتبقى ممتاز 💪":"البداية دايمًا كده، المهم إنك عرفت نقط ضعفك. راجع الصفحات وجرب تاني 🌱";
+ b.innerHTML=`<div class="card center"><div class="medal">${stars==3?"🏆":stars==2?"🥈":"🌱"}</div><div class="stars" style="font-size:34px">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+ <h2>${pct}% من أول محاولة</h2><p>${msg}</p><p class="mut">${wrongs.length?`${wrongs.length} سؤال دخلوا بنك الأغلاط — راجع صفحات ${s.pages}`:"ولا غلطة! 👑"}</p>
+ <button class="btn" onclick="station('${s.id}','quiz')">🔁 أعيد المحطة</button>${wrongs.length?`<button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button>`:""}<button class="btn green" onclick="map()">🗺️ الخريطة</button></div>`}
+ else{b.innerHTML=`<div class="card center"><div class="medal">📌</div><h2>خلصت جولة بنك الأغلاط</h2><p>جاوبت ${firstOk} من ${n} صح من أول مرة.</p>
+ <p class="mut">الأسئلة اللي جاوبتها صح النهارده محتاجة تتجاوب صح كمان مرة في جلسة تانية (يوم تاني أو بعد ما تقفل وتفتح الصفحة) عشان تخرج من البنك نهائيًا.</p>
+ <p><b>فاضل في البنك: ${bankAll().length}</b></p><button class="btn green" onclick="map()">🗺️ الخريطة</button></div>`;if(firstOk==n&&n)confetti()}}
+ next()}
+function confettiSmall(){const s=document.createElement("span");s.className="conf";s.textContent=pick(["⭐","✨","🌟"]);s.style.left=(30+Math.random()*40)+"vw";document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}
+
+/* ---------- Essay ---------- */
+function essay(q,qa,fb,nav,cb){
+ qa.innerHTML=`<div class="qtext">${esc(q.q)}</div><p class="mut">اكتب إجابتك من دماغك الأول (أو قولها بصوت عالي)، وبعدين قارنها بالنقط.</p><textarea class="tx" id="ta" placeholder="Write your answer…"></textarea>`;
+ nav.innerHTML=`<button class="btn" id="sh">اعرض الإجابة النموذجية 👀</button>`;
+ nav.querySelector("#sh").onclick=()=>{fb.innerHTML=`<div class="fb ok" style="background:#f5f3ff;border-color:#c4b5fd"><div class="big">علّم على كل نقطة ذكرتها ✔️</div>${q.points.map((p,k)=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${esc(p)}</span></label>`).join("")}<div class="pg" style="margin-top:6px">📖 صفحة ${q.p} في الملف</div></div>`;
+ nav.innerHTML=`<button class="btn green" id="sv">سجّل ✔️</button>`;
+ nav.querySelector("#sv").onclick=()=>{const c=[...fb.querySelectorAll("input")];const got=c.filter(x=>x.checked).length;const ok=got===c.length;record(q,ok);
+ fb.insertAdjacentHTML("beforeend",`<div class="fb ${ok?"ok":"show"}"><div class="big">${ok?pick(PRAISE):`ذكرت ${got} من ${c.length} نقط`}</div>${ok?"":"<div>النقط اللي نسيتها: اكتبها مرتين بإيدك دلوقتي. السؤال دخل بنك الأغلاط 📌</div>"}</div>`);
+ nav.innerHTML=`<button class="btn" id="nx">التالي ←</button>`;nav.querySelector("#nx").onclick=()=>cb(ok)}}}
+
+/* ---------- Bank ---------- */
+function bankView(){goTop();const all=bankAll(),today=bankToday();
+ let h=guide("bank",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>📌 بنك أغلاطي</h2>
+ <p>كل سؤال تغلط فيه بيتسجل هنا، ومش بيخرج غير لما تجاوبه <b>صح من أول مرة في جلستين مختلفتين</b>. يعني مرة النهارده، ومرة تانية بعدين (يوم تاني أو بعد ما تقفل وتفتح الصفحة). كده تتأكد إن المعلومة ثبتت فعلًا ومش فاكرها من شوية. والإجابة الصح بالتخمين برضه بتدخل البنك.</p>
+ <div class="row"><span class="pill r">في البنك: ${all.length}</span><span class="pill y">متاح دلوقتي: ${today.length}</span><span class="pill g">مستني جلسة جاية: ${all.length-today.length}</span></div></div>`;
+ if(!all.length)h+=`<div class="card center"><div class="medal">👑</div><h3>البنك فاضي!</h3><p>يا إما لسه ما بدأتش، يا إما ثبّت كل أغلاطك. عاش!</p></div>`;
+ else{h+=`<div class="card">`;DATA.stations.forEach(s=>{const c=all.filter(q=>q.sid==s.id).length;if(c)h+=`<div class="row" style="justify-content:space-between;margin:6px 0"><span>${s.n}. ${s.ar}</span><span><span class="pill r">${c}</span><span class="pg">📖 ${s.pages}</span></span></div>`});
+ h+=`</div><div class="center"><button class="btn orange" ${today.length?"":"disabled"} onclick="bankRun()">ابدأ مراجعة الأغلاط (${today.length}) 💪</button><button class="btn" onclick="bankCards()">🔁 بطاقات أغلاطي من الاتجاهين</button></div>`}
+ app.innerHTML=h}
+function bankRun(){app.innerHTML=`<div class="card"><button class="btn sec" onclick="bankView()">→ رجوع</button> <b>📌 مراجعة الأغلاط</b></div><div id="body"></div>`;quiz(shuffle(bankToday()),"bank",document.getElementById("body"))}
+
+/* ---------- Mock exam ---------- */
+function mockIntro(){goTop();const pool=ALLQ.filter(q=>q.t=="mcq");const n=Math.min(30,pool.length);
+ app.innerHTML=`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>⏱️ اختبار محاكاة</h2>
+ <p>${n} سؤال MCQ من كل المحطات، و<b>${n} دقيقة</b> (دقيقة لكل سؤال زي الامتحان الحقيقي).</p>
+ <p>مع كل سؤال علّم إنت <b>متأكد ولا بتخمّن</b>، بأمانة. مفيش أي تصحيح أو مساعدة لحد ما تسلّم. في الآخر هيطلعلك تقرير بالدرجة ونقط القوة والضعف، والأسئلة اللي غلطت فيها هتدخل بنك الأغلاط.</p>
+ <div class="center"><button class="btn pink" onclick="mockRun(${n})">ابدأ الاختبار 🚀</button></div></div>`+guide("mock",true)}
+let MT=null;
+function mockRun(n){const qs=shuffle(ALLQ.filter(q=>q.t=="mcq")).slice(0,n).map(q=>({q,ord:shuffle(q.o.map((_,i)=>i)),sel:null}));let i=0,left=n*60;
+ qs.forEach(x=>x.t=0);
+ clearInterval(MT);MT=setInterval(()=>{left--;qs[i].t++;const qt=document.getElementById("qt");if(qt){const v=qs[i].t;qt.textContent="⏳ السؤال ده: "+Math.floor(v/60)+":"+String(v%60).padStart(2,"0");qt.className="pill "+(v>60?"r":v>45?"y":"g")}const t=document.getElementById("tm");if(t){t.textContent="⏱️ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=120)t.classList.add("low")}if(left<=0){clearInterval(MT);mockEnd(qs)}},1000);
+ function draw(){goTop();const it=qs[i],q=it.q;const ans=qs.filter(x=>x.sel!==null).length;
+ app.innerHTML=`<div class="timer" id="tm">⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</div><div class="card"><div class="qhead"><span class="tag">سؤال ${i+1} من ${n}${q.y?" · 📅 "+q.y:""}</span><span id="qt" class="pill ${it.t>60?"r":it.t>45?"y":"g"}">⏳ السؤال ده: ${Math.floor(it.t/60)}:${String(it.t%60).padStart(2,"0")}</span><span class="mut">اتجاوب: ${ans} / ${n}</span></div>
+ <div class="qtext">${esc(q.q)}</div>${it.ord.map((o,k)=>`<button class="opt ${it.sel===o?"sel":""}" data-i="${o}"><b>${"abcd"[k]}.</b> ${esc(q.o[o])}</button>`).join("")}
+ <div class="row" style="justify-content:center;margin-top:6px"><span class="mut">إنت:</span><button class="btn ${it.sure===false?"sec":"green"}" id="ms">✅ متأكد</button><button class="btn ${it.sure===false?"orange":"sec"}" id="mg">🤔 بخمّن</button></div>
+ <div class="navq"><button class="btn sec" id="pv" ${i?"":"disabled"}>→ السابق</button>${i+1<n?`<button class="btn" id="nx">التالي ←</button>`:""}<button class="btn pink" id="sb">سلّم 📤</button></div></div>`;
+ app.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{it.sel=+x.dataset.i;app.querySelectorAll(".opt").forEach(y=>y.classList.toggle("sel",y===x))});
+ document.getElementById("ms").onclick=()=>{it.sure=true;draw()};document.getElementById("mg").onclick=()=>{it.sure=false;draw()};
+ document.getElementById("pv").onclick=()=>{if(i){i--;draw()}};const nx=document.getElementById("nx");if(nx)nx.onclick=()=>{i++;draw()};
+ document.getElementById("sb").onclick=()=>{const un=qs.filter(x=>x.sel===null).length;if(un&&!confirm("فيه "+un+" سؤال لسه ما اتجاوبش. تسلّم برضه؟"))return;clearInterval(MT);mockEnd(qs)}}
+ draw()}
+function mockEnd(qs){goTop();const n=qs.length;let sc=0;const per={};
+ qs.forEach(x=>{const ok=x.sel===x.q.a;if(ok)sc++;record(x.q,ok,x.sel===null?false:x.sure!==false);const p=per[x.q.sid]||(per[x.q.sid]={a:0,o:0});p.a++;if(ok)p.o++});
+ const pct=Math.round(sc/n*100);const tt=qs.reduce((a,x)=>a+(x.t||0),0),avg=Math.round(tt/n),slow=qs.filter(x=>x.t>60);
+ S.mock.push({d:new Date().toLocaleDateString("ar-EG"),s:sc,n,pct,avg,slow:slow.length});save();
+ const rate=pct>=85?["ممتاز 🏆","g"]:pct>=75?["جيد جدًا 🌟","g"]:pct>=65?["جيد 👍","y"]:pct>=50?["مقبول — محتاج شد شوية","y"]:["محتاج مراجعة جامدة 💪","r"];
+ if(pct>=75)confetti();
+ const str=[],wk=[];Object.keys(per).forEach(k=>{const p=per[k],v=Math.round(p.o/p.a*100);(v>=80?str:v<60?wk:[]).push(`${SBY[k].ar} (${v}%)`)});
+ let h=`<div class="card center"><div class="medal">📋</div><h2>نتيجة اختبار المحاكاة</h2><div style="font-size:40px;font-weight:900;color:var(--pri)">${sc} / ${n}</div><span class="pill ${rate[1]}" style="font-size:18px">${pct}% — ${rate[0]}</span></div>
+ <div class="card"><h3 style="margin-top:0">⏱️ إدارة الوقت</h3><p>الوقت الكلي: <b>${Math.floor(tt/60)}:${String(tt%60).padStart(2,"0")}</b> — متوسط وقت السؤال: <b>${avg} ثانية</b> <span class="pill ${avg<=60?"g":"r"}">${avg<=60?"في حدود الدقيقة 👍":"أبطأ من المطلوب"}</span></p>
+ <p>${slow.length?`⚠️ <b>${slow.length}</b> سؤال أخدوا أكتر من دقيقة. دول غالبًا معلومات مش ثابتة، فبتقعد تفكر فيها. هتلاقيهم متعلّمين بـ 🐢 تحت.`:"ولا سؤال عدّى الدقيقة. سرعتك ممتازة 🚀"}</p>
+ <p class="mut">في الامتحان الحقيقي عندك دقيقة لكل سؤال. لو سؤال وقّفك، علّم عليه وكمّل وارجعله في الآخر.</p></div>
+ <div class="card"><h3 style="margin-top:0">📊 أداءك في كل محطة</h3>`;
+ DATA.stations.forEach(s=>{const p=per[s.id];if(!p)return;const v=Math.round(p.o/p.a*100);h+=`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${s.n}. ${s.ar}</span><b>${p.o}/${p.a}</b></div><div class="bar ${v>=80?"g":v>=60?"y":"r"}"><i style="width:${v}%"></i></div></div>`});
+ h+=`</div><div class="card"><h3 style="margin-top:0">💪 نقط القوة</h3><p>${str.length?str.join("، "):"لسه — كمّل وهتظهر 🌱"}</p><h3>🎯 محتاج تركيز</h3><p>${wk.length?wk.join("، "):"مفيش نقط ضعف واضحة 👑"}</p></div>`;
+ const sw=qs.filter(x=>x.sel!==null&&x.sel!==x.q.a&&x.sure!==false),gr=qs.filter(x=>x.sel===x.q.a&&x.sure===false);
+ h+=`<div class="card"><h3 style="margin-top:0">🧠 متأكد ولا بتخمّن؟</h3><p>⚠️ <b>${sw.length}</b> سؤال غلطت فيهم وإنت متأكد: دول معلومات غلط ثابتة في دماغك، ولازم تصححها الأول.</p><p>🤔 <b>${gr.length}</b> سؤال جاوبتهم صح بس كنت بتخمّن: دخلوا بنك الأغلاط عشان تثبتهم.</p></div>`;
+ const wr=qs.filter(x=>x.sel!==x.q.a||x.t>60);
+ if(wr.length){h+=`<div class="card"><h3 style="margin-top:0">❌🐢 الأسئلة اللي غلطت فيها أو أخدت وقت (${wr.length})</h3><p class="mut">الأغلاط دخلت بنك الأغلاط.</p>`;
+ wr.forEach(x=>{const ok=x.sel===x.q.a;h+=`<div style="border-bottom:1px dashed #ddd;padding:10px 0">${x.t>60?`<span class="pill y">🐢 ${x.t} ثانية</span>`:""}${ok?'<span class="pill g">✓ صح بس أخدت وقت</span>':""}<div class="en" style="font-weight:600">${esc(x.q.q)}</div>
+ ${x.sure!==false&&x.sel!==null?'<span class="pill r">⚠️ كنت متأكد</span>':""}${ok?"":`<div class="en" style="color:var(--bad)">✗ Your answer: ${x.sel===null?"(no answer)":esc(x.q.o[x.sel])}</div>`}<div class="en" style="color:var(--ok)">✓ ${esc(x.q.o[x.q.a])}</div><div class="mut">${esc(x.q.w)}</div><span class="pg">📖 صفحة ${x.q.p}</span></div>`});h+=`</div>`}
+ h+=`<div class="center"><button class="btn green" onclick="report()">🛠️ خطة الشغل في تقريري</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button><button class="btn sec" onclick="map()">🗺️ الخريطة</button></div>`;app.innerHTML=h}
+
+/* ---------- Skills & status ---------- */
+const SK={
+ misc0:0,
+ num:{n:"حفظ أرقام ونسب",i:"🔢",how:"اكتب كل الأرقام والنسب في ورقة واحدة، وسمّعها بصوت عالي من غير ما تبص. كررها 3 مرات في اليوم لحد الامتحان."},
+ seq:{n:"ربط وتسلسل (مسارات وترتيب)",i:"🔗",how:"ارسم المسار أو الترتيب بإيدك من غير ما تبص، وبعدين قارنه بالمخطط في الملف. كرر لحد ما ترسمه صح مرتين ورا بعض."},
+ dir:{n:"استرجاع مباشر للمعلومة",i:"🧠",how:"غطّي الصفحة واسأل نفسك السؤال بصوت عالي، وجاوب من دماغك قبل ما تبص. استخدم بطاقات المحطة وبطاقات أغلاطي."},
+ two:{n:"حفظ من الاتجاهين (الوصف ← الاسم)",i:"🔁",how:"سمّع المعلومة من الناحيتين: من الاسم للوصف، ومن الوصف للاسم. استخدم «بطاقات أغلاطي من الاتجاهين»."},
+ cas:{n:"تطبيق على حالة (سؤال بخطوتين)",i:"🩺",how:"في كل حالة اسأل نفسك سؤالين: الوصف ده بيشاور على إيه؟ وبعدين: المطلوب إيه عنه؟ اربط كل عَرَض بسببه بصوت عالي."},
+ det:{n:"تفاصيل دقيقة («أنهي عبارة صح»)",i:"🔍",how:"افتح الجدول في الصفحة، غطّي عمود وسمّعه، وركّز على الكلمات اللي بتقلب المعنى زي relaxation وcontraction أو only وall."},
+ rec:{n:"استدعاء دقيق للمصطلح",i:"✍️",how:"اكتب المصطلح بالإنجليزي 3 مرات وإنت بتقوله، وبعدين اقفل الملف واكتبه من دماغك."},
+ con:{n:"تمييز المتشابهات",i:"⚖️",how:"اعمل جدول مقارنة صغير بإيدك بين الحاجتين اللي بتتلخبط فيهم، وسمّع الفرق بصوت عالي."},
+ ess:{n:"الإجابة المقالية",i:"📝",how:"اكتب النقط كعناوين بس، وسمّعها بالترتيب، وبعدين اكتب الإجابة كاملة مرة واحدة من غير ما تبص."}
+};
+function skill(q){if(q.t=="essay")return"ess";if(q.t=="diagram")return"seq";if(q.t=="match")return"two";if(q.t=="complete")return"rec";
+ const t=q.q;if(/patient|student|lesion|drug|blocks|frightened/i.test(t)||/بخطوتين/.test(q.h||""))return"cas";if(q.o.filter(o=>/\d/.test(o)).length>=3)return"num";
+ if(/EXCEPT|\bNOT\b|Compared|differ/i.test(t))return"con";if(/Regarding|which is correct/i.test(t))return"det";if(/جالك|اعكس|بالعكس/.test(q.h||""))return"two";return"dir"}
+function qStatus(q){const r=S.q[q.id];if(!r||!r.att)return"none";if(!inBank(q.id))return"solid";if(r.misc)return"misc";if(r.guess)return"guess";return"unk"}
+const ST={misc:{n:"غلط وإنت متأكد",i:"⚠️",c:"r",d:"معلومة غلط ثابتة في دماغك. دي أول حاجة تشتغل عليها: افتح الصفحة، اقرا المعلومة الصح، واكتبها بإيدك جنب الغلط اللي كان في دماغك عشان تفرق بينهم."},
+ unk:{n:"غلط وإنت بتخمّن",i:"❓",c:"y",d:"المعلومة مش موجودة أصلًا. محتاج تذاكرها من الأول: اقرا الصفحة، وبعدين البطاقات، وبعدين بنك الأغلاط."},
+ guess:{n:"صح بس بالتخمين",i:"🤔",c:"y",d:"المعلومة موجودة بس مش ثابتة. ثبّتها بالاستدعاء: سمّعها من غير ما تبص، ومن الاتجاهين."},
+ solid:{n:"ثابتة",i:"✅",c:"g",d:"عرفتها وإنت متأكد. حافظ عليها باختبار محاكاة كل شوية."}};
+function ansText(q){if(q.t=="mcq")return q.o[q.a];if(q.t=="complete")return q.ans[0];if(q.t=="match")return q.items.map(i=>i[0]+" → "+i[1]).join("\n");if(q.t=="diagram")return q.steps.join(" → ");return q.points.map(p=>"• "+p).join("\n")}
+function bankCards(){goTop();const qs=bankAll();let deck=[];
+ qs.forEach(q=>{const a=ansText(q);deck.push({f:q.q,b:a+(q.w?"\n\n"+q.w:""),k:q.t=="complete"?"✍️ أكمل المصطلح":q.t=="match"?"🔗 ربط":q.t=="diagram"?"🔗 ترتيب / مسار":q.t=="essay"?"📝 نقط الإجابة":cardKind(q.q)});
+ if(q.t=="match")deck.push({f:"↩️ Reverse:\n"+shuffle(q.items).map(i=>i[1]+" → ?").join("\n"),b:q.items.map(i=>i[1]+" → "+i[0]).join("\n"),k:"🔁 بالعكس: ربط"});
+ else if(q.t!="essay"&&q.t!="diagram")deck.push({f:"↩️ "+a+"\n\nده إجابة لإيه؟ قول المعلومة كاملة",b:q.q,k:"🔁 بالعكس: قول السؤال"})});
+ app.innerHTML=`<div class="card"><button class="btn sec" onclick="report()">→ التقرير</button> <b>🔁 بطاقات أغلاطي من الاتجاهين</b><p class="mut" style="margin:4px 0">كل غلطة ليها بطاقتين: من السؤال للإجابة، ومن الإجابة للسؤال (↩️).</p></div><div id="body"></div>`;
+ const b=document.getElementById("body");
+ if(!deck.length){b.innerHTML=`<div class="card center"><div class="medal">👑</div><p>مفيش أغلاط في البنك دلوقتي!</p></div>`;return}
+ cardRun(deck,b,`<button class="btn" onclick="bankCards()">🔁 مرة كمان</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button>`)}
+
+/* ---------- Report ---------- */
+function report(){goTop();const str=[],mid=[],wk=[],no=[];
+ let h=guide("report",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>📊 تقرير د. ${esc(S.name)}</h2><p class="mut">النسبة محسوبة من الإجابات اللي من أول محاولة في كل الأسئلة اللي حليتها (المحطات وبنك الأغلاط والمحاكاة).</p>`;
+ DATA.stations.forEach(s=>{const v=stAcc(s.id);const nb=s.qs.filter(q=>inBank(q.id)).length;
+ if(v===null)no.push(s);else if(v>=80)str.push(s);else if(v>=60)mid.push(s);else wk.push(s);
+ h+=`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${s.n}. ${s.ar}</span><b>${v===null?"لسه":v+"%"}</b></div><div class="bar ${v===null?"":v>=80?"g":v>=60?"y":"r"}"><i style="width:${v||0}%"></i></div>${nb?`<span class="mut">📌 ${nb} في بنك الأغلاط</span>`:""}</div>`});
+ const cnt={misc:[],unk:[],guess:[],solid:[]};ALLQ.forEach(q=>{const k=qStatus(q);if(cnt[k])cnt[k].push(q)});
+ h+=`</div><div class="card"><h3 style="margin-top:0">🧠 حالة معلوماتك</h3><p class="mut">على حسب إجاباتك وهل كنت متأكد ولا بتخمّن.</p>`;
+ ["misc","unk","guess","solid"].forEach(k=>{const v=ST[k];h+=`<div class="idea" style="border-right-color:${v.c=="r"?"#dc2626":v.c=="g"?"#16a34a":"#f59e0b"}"><div class="row" style="justify-content:space-between"><b>${v.i} ${v.n}</b><span class="pill ${v.c}">${cnt[k].length} سؤال</span></div><div class="a" style="color:#374151">${v.d}</div></div>`});
+ h+=`</div>`;
+ const sk={};ALLQ.forEach(q=>{const r=S.q[q.id];if(!r||!r.att)return;const k=skill(q);const o=sk[k]||(sk[k]={a:0,o:0});o.a+=r.att;o.o+=r.ok||0});
+ if(Object.keys(sk).length){h+=`<div class="card"><h3 style="margin-top:0">🎯 قوتك وضعفك حسب نوع السؤال</h3><p class="mut">نفس المعلومة بتيجي في الامتحان بأشكال مختلفة. هنا تعرف أنهي شكل بيوقعك.</p>`;
+ Object.keys(sk).sort((x,y)=>sk[x].o/sk[x].a-sk[y].o/sk[y].a).forEach(k=>{const v=Math.round(sk[k].o/sk[k].a*100);h+=`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${SK[k].i} ${SK[k].n}</span><b>${v}%</b></div><div class="bar ${v>=80?"g":v>=60?"y":"r"}"><i style="width:${v}%"></i></div></div>`});
+ h+=`</div>`}
+ const weak=[...cnt.misc,...cnt.unk,...cnt.guess];
+ if(weak.length){const g={};weak.forEach(q=>{const k=skill(q);(g[k]=g[k]||[]).push(q)});
+ h+=`<div class="card"><h3 style="margin-top:0">🛠️ خطة الشغل: تشتغل على إيه وإزاي</h3><p class="mut">نقط ضعفك متقسمة على حسب نوع المهارة اللي محتاجها، ولكل نوع طريقة شغل.</p>`;
+ Object.keys(g).sort((a,b)=>g[b].length-g[a].length).forEach(k=>{const v=SK[k],qs=g[k],m=qs.filter(q=>qStatus(q)=="misc").length;const pages=[...new Set(qs.map(q=>q.p))].sort((a,b)=>a-b);
+ h+=`<div class="idea"><div class="row" style="justify-content:space-between"><b>${v.i} ${v.n}</b><span><span class="pill r">${qs.length}</span>${m?`<span class="pill r">⚠️ ${m} متأكد وغلط</span>`:""}</span></div>
+ <div class="a" style="color:#374151">👈 ${v.how}</div><div style="margin-top:4px"><span class="pg">📖 صفحات: ${pages.join("، ")}</span></div>
+ <details style="margin-top:4px"><summary class="mut" style="cursor:pointer">اعرض الأسئلة</summary>${qs.map(q=>`<div class="en" style="font-size:14.5px;border-bottom:1px dashed #ddd;padding:4px 0">${ST[qStatus(q)].i} ${esc(q.q)}</div>`).join("")}</details></div>`});
+ h+=`<div class="row" style="justify-content:center"><button class="btn" onclick="bankCards()">🔁 بطاقات أغلاطي من الاتجاهين</button><button class="btn orange" onclick="bankView()">📌 بنك الأغلاط</button></div></div>`}
+ h+=`<div class="card"><h3 style="margin-top:0">💪 نقط القوة</h3><p>${str.length?str.map(s=>s.ar).join("، "):"لسه — كمّل وهتظهر 🌱"}</p>
+ <h3>🟡 كويس ومحتاج تثبيت</h3><p>${mid.length?mid.map(s=>s.ar).join("، "):"—"}</p>
+ <h3>🎯 نقط الضعف (ابدأ بيها)</h3>${wk.length?wk.map(s=>`<p>• ${s.ar} — راجع <span class="pg">📖 صفحات ${s.pages}</span></p>`).join(""):"<p>مفيش 👑</p>"}
+ ${no.length?`<h3>⏳ لسه ما اتحلتش</h3><p>${no.map(s=>s.ar).join("، ")}</p>`:""}</div>
+ <div class="card"><h3 style="margin-top:0">⏱️ اختبارات المحاكاة</h3>${S.mock.length?S.mock.map((m,k)=>`<div class="row" style="justify-content:space-between"><span>محاولة ${k+1} — ${m.d}</span><b>${m.s}/${m.n} (${m.pct}%)${m.avg!==undefined?` — ⏳ ${m.avg} ث/سؤال`:""}</b></div>`).join(""):"<p class='mut'>لسه ما عملتش اختبار محاكاة.</p>"}</div>
+ <div class="card"><h3 style="margin-top:0">🧭 الخطوة الجاية</h3><p>${cnt.misc.length?`ابدأ بالـ ${cnt.misc.length} معلومة اللي غلطت فيها وإنت متأكد (شوف خطة الشغل فوق)، وبعدين بطاقات أغلاطي من الاتجاهين.`:bankToday().length?`عندك ${bankToday().length} سؤال في بنك الأغلاط متاحين دلوقتي، ابدأ بيهم.`:wk.length?`ابدأ بمراجعة "${wk[0].ar}" من الملف، وبعدين أعد المحطة.`:no.length?`كمّل محطة "${no[0].ar}".`:"اعمل اختبار محاكاة جديد وشوف هتجيب كام 🔥"}</p></div>`;
+ app.innerHTML=h}
+
+/* ---------- Lesson map & review sheet ---------- */
+function lessonMap(){goTop();let h=guide("lmap",false)+`<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><h2>🗺️ خريطة الدرس</h2><h3 class="en" style="margin:0">${DATA.title}</h3><p class="mut">${DATA.stations.length} محاور. كل محور تحته أهم نقطه بالترتيب.</p>`;
+ DATA.stations.forEach(s=>{h+=`<div class="lm-st"><div class="row" style="justify-content:space-between"><b class="en">${s.n}. ${s.title}</b><span class="pg">📖 ${s.pages}</span></div><div class="mut">${s.ar}</div><ul>${s.ideas.map(i=>`<li>${i[0]}</li>`).join("")}</ul>
+ <div class="row" style="margin-top:6px"><button class="btn sec" onclick="station('${s.id}','ideas')">افتح المحطة ←</button></div></div>`});
+ h+=`</div>`;app.innerHTML=h}
+function sheet(){goTop();let h=`<div class="noprint">${guide("sheet",false)}<div class="card"><button class="btn sec" onclick="map()">→ الخريطة</button><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div></div>
+ <div class="card sheet"><h1 class="en" style="margin:0;color:#3730a3">${DATA.title}</h1><div class="mut">ورقة المراجعة — ${DATA.sub}</div>
+ <div class="lm-st" style="margin-top:10px"><b>المحاور:</b><ul>${DATA.stations.map(s=>`<li>${s.n}. ${s.title} — p. ${s.pages}</li>`).join("")}</ul></div>`;
+ DATA.stations.forEach(s=>{h+=`<div class="sheet-st"><h2 class="en">${s.n}. ${s.title}</h2><div class="mut">${s.ar} — 📖 ${s.pages}</div>
+ <ul class="en" style="padding-left:20px">${s.ideas.map(i=>`<li>${i[0]}</li>`).join("")}</ul>${s.diagram}
+ <h3 class="dg">Key Q&A</h3><div class="tblw"><table class="t">${s.cards.map(c=>`<tr><td style="width:45%"><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></div></div>`});
+ h+=`</div>`;app.innerHTML=h}
+
+/* ---------- Certificate ---------- */
+function cert(){goTop();const stars=DATA.stations.reduce((t,s)=>t+((S.st[s.id]||{}).stars||0),0);const master=!bankAll().length;
+ app.innerHTML=`<div class="card noprint"><button class="btn sec" onclick="map()">→ الخريطة</button><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div>
+ <div class="card cert"><div class="medal">${master?"🏅":"🎖️"}</div><h2>شهادة إنجاز</h2><p>تشهد هذه الشهادة بأن الدكتور</p><div class="nm">${esc(S.name)}</div>
+ <p>أنهى جميع محطات مراجعة</p><h3 class="en" style="text-align:center">${DATA.title}</h3><div class="stars" style="font-size:30px">⭐ ${stars} / ${DATA.stations.length*3}</div>
+ ${master?`<p style="font-size:20px;font-weight:800;color:#16a34a">🏅 وسام الإتقان: بنك الأغلاط فاضي!</p>`:`<p class="mut">فاضل ${bankAll().length} سؤال في بنك الأغلاط عشان تاخد وسام الإتقان 🏅</p>`}
+ <p class="mut">${new Date().toLocaleDateString("ar-EG")}</p></div>`;confetti()}
+
+home();
+</script>
+</body>
+</html>
